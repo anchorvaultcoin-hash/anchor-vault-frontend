@@ -1,38 +1,6 @@
 [
   {
     "source": "Cointelegraph",
-    "title": "EIP-7702 didn’t cause Binance hack, but may have amplified losses",
-    "link": "https://cointelegraph.com/news/binance-hack-security-ethereum-eip-7702-role?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "date": "Fri, 30 Oct 2026 11:00:20 +0000",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
-    "source": "Cointelegraph",
-    "title": "Binance hacker’s Bitcoin haul tops Coinbase’s corporate treasury",
-    "link": "https://cointelegraph.com/news/binance-hacker-bitcoin-holdings-exceed-coinbase-btc-treasury?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "date": "Fri, 30 Oct 2026 10:56:04 +0000",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
-    "source": "Cointelegraph",
-    "title": "THORChain’s RUNE jumps 13% after Binance’s record $6.3B hack",
-    "link": "https://cointelegraph.com/markets/rune-token-surges-binance-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "date": "Fri, 30 Oct 2026 10:21:45 +0000",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
-    "source": "Cointelegraph",
-    "title": "Live updates: Binance says $6.34B set aside to cover hack losses",
-    "link": "https://cointelegraph.com/news/live-updates-binance-63b-hack-linked-to-north-koreas-tradertraitor?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "date": "Fri, 30 Oct 2026 11:40:14 +0000",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
-    "source": "Cointelegraph",
     "title": "North Korea’s TraderTraitor linked to $6.3B Binance hack",
     "link": "https://cointelegraph.com/news/north-korea-linked-to-63b-binance-hack-by-crypto-investigators?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "date": "Fri, 30 Oct 2026 07:36:32 +0000",
@@ -1597,6 +1565,38 @@
     "link": "https://cointelegraph.com/news/pots-money-ibs-exploit-drains-571m-in-usdt-on-bnb-chain?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "date": "Sun, 29 Nov 2026 10:46:39 +0000",
     "collected": "2026-11-29",
+    "used": false
+  },
+  {
+    "source": "CoinDesk",
+    "title": "Las Vegas fraudster gets 12 years in prison for $24 million fake AI crypto mining scheme",
+    "link": "https://www.coindesk.com/policy/2026/12/01/las-vegas-fraudster-gets-12-years-in-prison-for-usd24-million-fake-ai-crypto-mining-scheme",
+    "date": "Tue, 01 Dec 2026 14:05:47 +0000",
+    "collected": "2026-12-02",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "Judge backs six-week deadline to return crypto from Binance hack",
+    "link": "https://cointelegraph.com/news/binance-explores-singapore-legal-route-recover-63b-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Tue, 01 Dec 2026 13:27:15 +0000",
+    "collected": "2026-12-02",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "French bank’s $133M hack tops November crypto-linked thefts: PeckShield",
+    "link": "https://cointelegraph.com/news/french-banks-133m-hack-tops-crypto-theft-charts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Tue, 01 Dec 2026 09:56:11 +0000",
+    "collected": "2026-12-02",
+    "used": false
+  },
+  {
+    "source": "The Defiant",
+    "title": "Frozen USD1 From Binance Hack Moves to Binance-Tagged Wallet",
+    "link": "https://thedefiant.io/news/hacks/frozen-usd1-from-binance-hack-moves-to-binance-tagged-wallet",
+    "date": "Tue, 01 Dec 2026 21:38:22 GMT",
+    "collected": "2026-12-02",
     "used": false
   }
 ]
