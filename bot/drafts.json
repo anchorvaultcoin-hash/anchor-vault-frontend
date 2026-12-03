@@ -1,53 +1,5 @@
 [
   {
-    "source": "Cointelegraph",
-    "title": "North Korea’s TraderTraitor linked to $6.3B Binance hack",
-    "link": "https://cointelegraph.com/news/north-korea-linked-to-63b-binance-hack-by-crypto-investigators?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "date": "Fri, 30 Oct 2026 07:36:32 +0000",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
-    "source": "Cointelegraph",
-    "title": "Binance hack could accelerate shift to DEXs: Standard Chartered",
-    "link": "https://cointelegraph.com/news/binance-hack-could-accelerate-shift-to-dexs-standard-chartered?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "date": "Fri, 30 Oct 2026 09:12:35 +0000",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
-    "source": "Cointelegraph",
-    "title": "Binance points to engineer’s hacked laptop in $6.3B breach",
-    "link": "https://cointelegraph.com/news/binance-hack-may-involve-private-key-misuse-not-theft-blockaid-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "date": "Fri, 30 Oct 2026 04:52:16 +0000",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
-    "source": "Cointelegraph",
-    "title": "Binance hack rattles markets as BNB falls 8%, Bitcoin nears $77K",
-    "link": "https://cointelegraph.com/markets/binance-hack-rattles-crypto-markets-bnb-bitcoin-slide?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "date": "Fri, 30 Oct 2026 10:47:23 +0000",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
-    "source": "Decrypt",
-    "title": "Binance Finds 'Additional Points of Breach' in $6.3B Hack",
-    "link": "https://decrypt.co/382203/binance-finds-additional-points-of-breach-in-6-3b-hack",
-    "date": "Fri, 30 Oct 2026 09:31:59 +0000",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
-    "source": "Decrypt",
-    "title": "Binance Hacker Hunts for Exit Ramps as DeFi Exchanges Pause Markets",
-    "link": "https://decrypt.co/382194/binance-hack-exit-ramps-defi-exchange-ethereum",
-    "date": "Thu, 29 Oct 2026 22:57:48 +0000",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
     "source": "Decrypt",
     "title": "Binance Drained of $5.5 Billion in Suspected Hack, Tether and Circle Freeze $1.8 Billion",
     "link": "https://decrypt.co/382191/binance-suspected-hack-5-billion-tether-circle-freeze-crypto",
@@ -1597,6 +1549,54 @@
     "link": "https://thedefiant.io/news/hacks/frozen-usd1-from-binance-hack-moves-to-binance-tagged-wallet",
     "date": "Tue, 01 Dec 2026 21:38:22 GMT",
     "collected": "2026-12-02",
+    "used": false
+  },
+  {
+    "source": "CoinDesk",
+    "title": "Binance CEO Teng apologizes for $6.3 billion North Korea hack, leaves safety fund timeline open",
+    "link": "https://www.coindesk.com/business/2026/12/02/binance-ceo-teng-apologizes-for-usd6-3-billion-north-korea-hack-leaves-safety-fund-timeline-open",
+    "date": "Wed, 02 Dec 2026 16:54:36 +0000",
+    "collected": "2026-12-03",
+    "used": false
+  },
+  {
+    "source": "CoinDesk",
+    "title": "Trump-linked USD1’s administrator moves $28 million out of Binance hacker’s wallet",
+    "link": "https://www.coindesk.com/markets/2026/12/02/trump-linked-usd1-s-administrator-moves-usd28-million-out-of-binance-hacker-s-wallet",
+    "date": "Wed, 02 Dec 2026 13:45:23 +0000",
+    "collected": "2026-12-03",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "Frozen USD1 from Binance hack returned to exchange",
+    "link": "https://cointelegraph.com/news/frozen-usd1-binance-hack-returned-exchange?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Thu, 03 Dec 2026 05:41:14 +0000",
+    "collected": "2026-12-03",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "Dutch cop jailed for stealing crypto using police records",
+    "link": "https://cointelegraph.com/news/dutch-police-sentenced-six-months-stealing-crypto?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Wed, 02 Dec 2026 13:26:10 +0000",
+    "collected": "2026-12-03",
+    "used": false
+  },
+  {
+    "source": "Decrypt",
+    "title": "You've Been Served: Binance Sends Court Orders to Hackers Using Bitcoin Dust",
+    "link": "https://decrypt.co/384432/binance-sends-court-orders-hackers-using-bitcoin-dust",
+    "date": "Wed, 02 Dec 2026 17:36:03 +0000",
+    "collected": "2026-12-03",
+    "used": false
+  },
+  {
+    "source": "Decrypt",
+    "title": "FBI Warns Fake European VCs Are Luring US Startups Into Crypto Scams",
+    "link": "https://decrypt.co/384410/fbi-warns-fake-european-vcs-are-luring-us-startups-into-crypto-scams",
+    "date": "Wed, 02 Dec 2026 11:56:48 +0000",
+    "collected": "2026-12-03",
     "used": false
   }
 ]
