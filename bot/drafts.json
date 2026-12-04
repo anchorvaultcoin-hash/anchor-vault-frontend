@@ -1,13 +1,5 @@
 [
   {
-    "source": "Decrypt",
-    "title": "Binance Drained of $5.5 Billion in Suspected Hack, Tether and Circle Freeze $1.8 Billion",
-    "link": "https://decrypt.co/382191/binance-suspected-hack-5-billion-tether-circle-freeze-crypto",
-    "date": "Thu, 29 Oct 2026 21:36:24 +0000",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
     "source": "The Defiant",
     "title": "Binance Says It Has Reserved Over $6.34 Billion to Cover Hack Losses",
     "link": "https://thedefiant.io/news/hacks/binance-says-it-has-reserved-over-6-34-billion-to-cover-hack-losses",
@@ -1597,6 +1589,14 @@
     "link": "https://decrypt.co/384410/fbi-warns-fake-european-vcs-are-luring-us-startups-into-crypto-scams",
     "date": "Wed, 02 Dec 2026 11:56:48 +0000",
     "collected": "2026-12-03",
+    "used": false
+  },
+  {
+    "source": "The Hacker News",
+    "title": "Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware",
+    "link": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+    "date": "Thu, 03 Dec 2026 22:34:49 +0530",
+    "collected": "2026-12-04",
     "used": false
   }
 ]
