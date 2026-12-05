@@ -1,22 +1,6 @@
 [
   {
     "source": "The Defiant",
-    "title": "Binance Says It Has Reserved Over $6.34 Billion to Cover Hack Losses",
-    "link": "https://thedefiant.io/news/hacks/binance-says-it-has-reserved-over-6-34-billion-to-cover-hack-losses",
-    "date": "Fri, 30 Oct 2026 11:02:14 GMT",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
-    "source": "The Defiant",
-    "title": "Synthetix Recovers 8.4 Million SNX Stolen in Binance Hack",
-    "link": "https://thedefiant.io/news/hacks/synthetix-recovers-8-4-million-snx-stolen-in-binance-hack",
-    "date": "Fri, 30 Oct 2026 10:53:40 GMT",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
-    "source": "The Defiant",
     "title": "Chainalysis Says Binance Hacker Swapped $325 Million to Evade Freezes",
     "link": "https://thedefiant.io/news/hacks/chainalysis-says-binance-hacker-swapped-325-million-to-evade-freezes",
     "date": "Fri, 30 Oct 2026 09:51:59 GMT",
@@ -1597,6 +1581,22 @@
     "link": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
     "date": "Thu, 03 Dec 2026 22:34:49 +0530",
     "collected": "2026-12-04",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "Bronx man charged with $6M crypto theft in Coinbase impersonation fraud",
+    "link": "https://cointelegraph.com/news/bronx-man-charged-with-6m-crypto-theft-in-coinbase-impersonation-fraud?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Sat, 05 Dec 2026 10:30:41 +0000",
+    "collected": "2026-12-05",
+    "used": false
+  },
+  {
+    "source": "The Defiant",
+    "title": "NFTStrategy Exploit Drains Three Vaults, 344 Chimpers Frozen",
+    "link": "https://thedefiant.io/news/hacks/nftstrategy-exploit-drains-three-vaults-344-chimpers-frozen",
+    "date": "Sat, 05 Dec 2026 08:23:08 GMT",
+    "collected": "2026-12-05",
     "used": false
   }
 ]
