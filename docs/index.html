@@ -623,7 +623,7 @@ Full checksums: CHECKSUMS.txt</code></pre>
       heroDesc:"Даже если злоумышленник перехватил твой приватный ключ — он уйдёт ни с чем. Стандартный вывод средств защищён независимой двухфакторной авторизацией. А если дорога каждая секунда — сверхсрочный вывод мгновенно эвакуирует 80% на заранее заданный резервный адрес владельца. Кошелёк могут взломать — сейф устоит.",
       heroBtn:"🚀 Открыть сейф за 2 минуты",
       heroCompat:"Ethereum: MetaMask, Trust Wallet, Rabby, Ledger и любой Web3-кошелёк · Bitcoin и Litecoin: настольное приложение",
-      videoTitle:"Видео-обзор", videoSoon:"Видео-обзор скоро появится здесь",
+      videoTitle:"Видео-обзор",
       utxoTitle1:"Bitcoin и Litecoin — ", utxoTitle2:"тот же сейф",
       utxoDesc:"Сейфы для BTC и LTC работают в настольном приложении AnchorVaultCoin, без своего узла и без посредников. Деньги остаются в сети Bitcoin или Litecoin — под вашими ключами.",
       utxo1Title:"Вывод в два шага", utxo1Desc:"Сначала вывод начинается, затем идёт ожидание (1, 3 или 7 суток — по уровню сейфа), и только потом деньги уходят. За это время вывод можно отменить.",
@@ -698,7 +698,7 @@ Full checksums: CHECKSUMS.txt</code></pre>
       heroDesc:"Even if an attacker steals your private key, they walk away with nothing. Standard withdrawals are protected by independent two-factor authorization. And when seconds matter, panic withdraw evacuates 80% to your pre-set emergency address instantly. Your wallet can be compromised — your vault still holds.",
       heroBtn:"🚀 Open your vault in 2 minutes",
       heroCompat:"Ethereum: MetaMask, Trust Wallet, Rabby, Ledger and any Web3 wallet · Bitcoin and Litecoin: desktop app",
-      videoTitle:"Video overview", videoSoon:"The video overview is coming here soon",
+      videoTitle:"Video overview",
       utxoTitle1:"Bitcoin and Litecoin — ", utxoTitle2:"the same vault",
       utxoDesc:"BTC and LTC vaults run in the AnchorVaultCoin desktop app, with no node of your own and no middlemen. The money stays on the Bitcoin or Litecoin network — under your keys.",
       utxo1Title:"Two-step withdrawal", utxo1Desc:"A withdrawal is started, then there is a wait (1, 3 or 7 days depending on the vault level), and only then the money leaves. During the wait the withdrawal can be cancelled.",
@@ -771,7 +771,7 @@ Full checksums: CHECKSUMS.txt</code></pre>
       heroDesc:"即使攻击者窃取了你的私钥，他们也会空手而归。标准提款受独立双因素授权保护。当争分夺秒时，紧急提款会立即将80%撤至你预设的紧急地址。钱包可能被攻破——保险库依然稳固。",
       heroBtn:"🚀 2分钟开设保险库",
       heroCompat:"以太坊：MetaMask、Trust Wallet、Rabby、Ledger 及任何 Web3 钱包 · 比特币和莱特币：桌面应用",
-      videoTitle:"视频介绍", videoSoon:"视频介绍即将在此上线",
+      videoTitle:"视频介绍",
       utxoTitle1:"比特币和莱特币 — ", utxoTitle2:"同样的保险库",
       utxoDesc:"BTC 和 LTC 保险库在 AnchorVaultCoin 桌面应用中运行，无需自建节点，也没有中间人。资金留在比特币或莱特币网络上——由您的密钥掌控。",
       utxo1Title:"两步提款", utxo1Desc:"先发起提款，然后等待（按保险库级别为 1、3 或 7 天），之后资金才会转出。等待期间可以取消提款。",
@@ -974,7 +974,7 @@ Full checksums: CHECKSUMS.txt</code></pre>
     if(t.ancrTitleText) setText('ancrTitleText', t.ancrTitleText);
     if(t.ancrContractText) setText('ancrContractText', t.ancrContractText);
     // Видео, Bitcoin и Litecoin, факты, лимиты
-    ['videoTitle','videoSoon','utxoDesc','utxo1Title','utxo1Desc','utxo2Title','utxo2Desc','utxo3Title','utxo3Desc','utxoDl','dlNew',
+    ['videoTitle','utxoDesc','utxo1Title','utxo1Desc','utxo2Title','utxo2Desc','utxo3Title','utxo3Desc','utxoDl','dlNew',
      'teamTitle','teamDesc','teamRole','contactTitle','contactNote','factsTitle','factSiteL','factTokL','factTok','factNetL','factNet','factNet2','factAuditL','factAudit','factAuditLink','factResL','factNotAff','fLimits']
       .forEach(function(k){ if(t[k]) setText(k, t[k]); });
     if(t.utxoTitle1) setGold('utxoTitle', t.utxoTitle1, t.utxoTitle2);
