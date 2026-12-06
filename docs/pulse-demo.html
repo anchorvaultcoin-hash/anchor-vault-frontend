@@ -292,7 +292,26 @@ pre.code{font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,'Rob
 </style>
 </head>
 <body>
-<div style="background:#b45309;color:#fff;text-align:center;padding:8px 12px;font:600 14px system-ui;position:sticky;top:0;z-index:99999">🧪 ДЕМО / DEMO — тестовая сеть Sepolia, тестовые токены без стоимости. Настоящий пульт: <a href="pulse.html" style="color:#fff;text-decoration:underline">pulse.html</a></div>
+<div id="demoBar" style="background:#b45309;color:#fff;text-align:center;padding:8px 12px;font:600 14px system-ui;position:sticky;top:0;z-index:99999">🧪 ДЕМО / DEMO — тестовая сеть Sepolia, тестовые токены без стоимости. Настоящий пульт: <a href="pulse.html" style="color:#fff;text-decoration:underline">pulse.html</a> &nbsp;|&nbsp; <button id="faucetBtn" style="background:#fff;color:#b45309;border:0;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer">💧 Получить 1000 тестовых ANCR / Get 1000 test ANCR</button> <span id="faucetMsg" style="margin-left:6px"></span> &nbsp;<a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Sepolia ETH (газ)</a></div>
+<script>
+(function(){
+  var F='0x6afcd0c42441ad7C626001aD48b153CEDD321BC3', MSG=function(t){document.getElementById('faucetMsg').textContent=t;};
+  document.getElementById('faucetBtn').onclick=async function(){
+    try{
+      if(!window.ethereum){MSG('Нужен MetaMask / MetaMask required');return;}
+      MSG('…');
+      await window.ethereum.request({method:'eth_requestAccounts'});
+      try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0xaa36a7'}]});}
+      catch(e){if(e.code===4902){await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:'0xaa36a7',chainName:'Sepolia',nativeCurrency:{name:'Sepolia ETH',symbol:'ETH',decimals:18},rpcUrls:['https://ethereum-sepolia-rpc.publicnode.com'],blockExplorerUrls:['https://sepolia.etherscan.io']}]});}else throw e;}
+      var p=new ethers.BrowserProvider(window.ethereum), sg=await p.getSigner();
+      var c=new ethers.Contract(F,['function claim()','function nextClaimAt(address) view returns(uint256)'],sg);
+      var nx=Number(await c.nextClaimAt(await sg.getAddress()));
+      if(nx>Date.now()/1000){MSG('Уже получали. Следующий раз: '+new Date(nx*1000).toLocaleString());return;}
+      var tx=await c.claim(); MSG('Отправлено… / Sent…'); await tx.wait(); MSG('✅ 1000 ANCR получено / received');
+    }catch(e){MSG('Ошибка: '+((e&&(e.shortMessage||e.message))||e).toString().slice(0,90));}
+  };
+})();
+</script>
 
 <div id="tb"></div>
 
@@ -479,13 +498,13 @@ pre.code{font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,'Rob
    ██████████████████████████████████████████████████████████████
    ================================================================ */
 const DEPLOY = {
-  CONTRACT: '0x8E1F46fC913c4928303BbCEB92ccb7c54cD95BA4',  // DEMO: тестовый контракт AnchorVault V45 в Sepolia
+  CONTRACT: '0xbE5546e9BB99C4f9769d1Ae38F6E56FA56dE5BFB',  // DEMO: тестовый контракт AnchorVaultCoin V45 в Sepolia (тот же код, что и в основной сети)
   RPC: 'https://ethereum-sepolia-rpc.publicnode.com',  // Sepolia RPC
   /* Адреса Creator и Guardian здесь не хранятся: пульт читает их из
      контракта — creator() и guardian(). Так они всегда актуальны после
      передачи роли, и в исходниках нет постоянной ссылки на владельца. */
   TOKENS: {
-    ANCR:   { address:'0x6a837125eeB63cc4D3d38E93e2adCd30a2603cF7', symbol:'ANCR',   decimals:18, native:true },
+    ANCR:   { address:'0xa867828b458B35060e6241919e9DA77bA59471Da', symbol:'ANCR',   decimals:18, native:true },
   },
 };
 
@@ -660,7 +679,7 @@ const C = Object.freeze({
   CHAIN:    11155111,
   CHEX:     '0xaa36a7',
   EXP:      'https://sepolia.etherscan.io',
-  DOM_NAME: 'AnchorVault',   /* DEMO: в тестовом контракте Sepolia имя домена EIP-712 'AnchorVault' */
+  DOM_NAME: 'AnchorVaultCoin',
   DOM_VER:  '45',
 });
 
@@ -1454,7 +1473,7 @@ async function getLogsAdaptive(prov, address, topic, from, to, depth){
    публичные узлы почти все неархивные и историю не отдают, поиск возвращал
    ноль, и скан уходил на 3,6 млн блоков вслепую. С этой константой читать
    нужно лишь блоки от деплоя до текущего. */
-const DEPLOY_BLOCK = 12273991;   // DEMO: Sepolia, ранние блоки у публичных RPC недоступны
+const DEPLOY_BLOCK = 12284142;   // DEMO: Sepolia, ранние блоки у публичных RPC недоступны
 
 async function findDeployBlock(prov, head){
   if(DEPLOY_BLOCK > 0 && DEPLOY_BLOCK <= head) return DEPLOY_BLOCK;
