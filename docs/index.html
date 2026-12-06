@@ -255,6 +255,8 @@ a.hexbadge:hover{background:rgba(0,243,167,.14);border-color:rgba(0,243,167,.7)}
 <body>
 <canvas id="coinRain" aria-hidden="true"></canvas>
 
+<a href="test.html" id="testBar" style="display:block;text-align:center;padding:9px 12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);font-weight:700;font-size:.95rem;text-decoration:none;position:relative;z-index:50">🧪 <span id="testBarText">Ищем тестировщиков: попробуйте сейф бесплатно на тестовых сетях →</span></a>
+
 <header>
   <div class="container">
     <div class="logo">
@@ -659,7 +661,7 @@ Full checksums: CHECKSUMS.txt</code></pre>
       ctaBtn:"🚀 Открыть сейф за 2 минуты",
       ctaFootnote:"Ethereum · Bitcoin · Litecoin · Работает сейчас",
       teamTitle:"Команда и контакты", teamDesc:"Проект ведётся открыто: исходный код, отчёт аудита и контакты доступны всем.", teamRole:"Основатель и разработчик", contactTitle:"Связаться с проектом", contactNote:"Этот адрес указан в заявках обозревателям и подтверждает, что сайт и токен принадлежат одному проекту.",
-      fLinkTest:"Тесты и отзывы", fLinkVault:"Пульт управления", fLinkContract:"Контракт (код проверен)", fLinkLicense:"Лицензия", fLinkAudit:"Отчёт аудита (PDF, 3.2 МБ)",
+      fLinkTest:"Тесты и отзывы", testBarText:"Ищем тестировщиков: попробуйте сейф бесплатно на тестовых сетях →", fLinkVault:"Пульт управления", fLinkContract:"Контракт (код проверен)", fLinkLicense:"Лицензия", fLinkAudit:"Отчёт аудита (PDF, 3.2 МБ)",
       st1sub:"Открыть отчёт · PDF, 3.2 МБ", hexBadgeTitle:"Открыть отчёт об аудите Hexens (PDF)",
       ancrDesc:"ANCR — токен проекта AnchorVaultCoin. Выпущено 2 000 000 ANCR один раз, допечатать нельзя. Для открытия сейфа ANCR не нужен: сейф открывается в любом поддерживаемом токене, комиссия берётся в том же токене. ANCR можно хранить в сейфе, как и другие токены.",
       ancr1Title:"Приветственный бонус", ancr1Desc:"Когда пользователь открывает первый сейф, контракт выдаёт ему немного ANCR из пула наград, если Creator включил бонус и в пуле хватает токенов. Вывести пул наград Creator не может.",
@@ -733,7 +735,7 @@ Full checksums: CHECKSUMS.txt</code></pre>
       ctaBtn:"🚀 Open your vault in 2 minutes",
       ctaFootnote:"Ethereum · Bitcoin · Litecoin · Live now",
       teamTitle:"Team and contacts", teamDesc:"The project runs in the open: source code, the audit report and contacts are public.", teamRole:"Founder and developer", contactTitle:"Contact the project", contactNote:"This address is used in submissions to explorers and proves that the site and the token belong to the same project.",
-      fLinkTest:"Test & feedback", fLinkVault:"Control panel", fLinkContract:"Contract (verified)", fLinkLicense:"License", fLinkAudit:"Audit report (PDF, 3.2 MB)",
+      fLinkTest:"Test & feedback", testBarText:"Looking for testers: try the vault for free on test networks →", fLinkVault:"Control panel", fLinkContract:"Contract (verified)", fLinkLicense:"License", fLinkAudit:"Audit report (PDF, 3.2 MB)",
       st1sub:"Open the report · PDF, 3.2 MB", hexBadgeTitle:"Open the Hexens audit report (PDF)",
       ancrDesc:"ANCR is the AnchorVaultCoin project token. 2,000,000 ANCR were minted once; no more can ever be minted. You do not need ANCR to open a vault: a vault opens in any supported token, and the fee is taken in that same token. ANCR can be kept in a vault like any other token.",
       ancr1Title:"Welcome bonus", ancr1Desc:"When a user opens their first vault, the contract gives them a little ANCR from the reward pool, if the Creator has turned the bonus on and the pool has enough. The Creator cannot withdraw the reward pool.",
@@ -806,7 +808,7 @@ Full checksums: CHECKSUMS.txt</code></pre>
       ctaBtn:"🚀 2分钟开设保险库",
       ctaFootnote:"以太坊 · 比特币 · 莱特币 · 已上线",
       teamTitle:"团队与联系方式", teamDesc:"项目公开运作：源代码、审计报告和联系方式均可查阅。", teamRole:"创始人兼开发者", contactTitle:"联系项目方", contactNote:"该邮箱用于向区块浏览器提交资料，可证明网站与代币属于同一项目。",
-      fLinkTest:"测试与反馈", fLinkVault:"控制面板", fLinkContract:"合约（已验证）", fLinkLicense:"许可证", fLinkAudit:"审计报告（PDF，3.2 MB）",
+      fLinkTest:"测试与反馈", testBarText:"招募测试者：在测试网络上免费试用保险库 →", fLinkVault:"控制面板", fLinkContract:"合约（已验证）", fLinkLicense:"许可证", fLinkAudit:"审计报告（PDF，3.2 MB）",
       st1sub:"打开报告 · PDF，3.2 MB", hexBadgeTitle:"打开 Hexens 审计报告（PDF）",
       ancrDesc:"ANCR 是 AnchorVaultCoin 项目代币。一次性发行 2,000,000 枚，永远无法增发。开设保险库不需要 ANCR：保险库可使用任何受支持的代币开设，费用以同一代币收取。ANCR 也可以像其他代币一样存入保险库。",
       ancr1Title:"欢迎奖励", ancr1Desc:"用户开设第一个保险库时，如果 Creator 已开启奖励且奖励池余额充足，合约会从奖励池发放少量 ANCR。Creator 无法提取奖励池。",
@@ -974,6 +976,7 @@ Full checksums: CHECKSUMS.txt</code></pre>
 
     // Footer
     setText('fLinkTest', t.fLinkTest);
+    setText('testBarText', t.testBarText);
     setText('fLinkVault', t.fLinkVault);
     setText('fLinkContract', t.fLinkContract);
     setText('fLinkLicense', t.fLinkLicense);
