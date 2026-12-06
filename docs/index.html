@@ -859,6 +859,15 @@ Full checksums: CHECKSUMS.txt</code></pre>
     if(!t) return;
     document.documentElement.lang = code === 'zh' ? 'zh' : (code === 'en' ? 'en' : 'ru');
 
+    // Видео-обзор: русская озвучка для RU, английская для остальных языков
+    const vf = document.querySelector('#videoBox iframe');
+    if(vf){
+      const vid = code === 'ru' ? 'xBUwaPHiyR8' : 'Dqsqx3xIGIA';
+      const vsrc = 'https://www.youtube-nocookie.com/embed/' + vid;
+      if(vf.getAttribute('src') !== vsrc){ vf.setAttribute('src', vsrc); }
+      vf.setAttribute('title', code === 'ru' ? 'AnchorVaultCoin — видео-обзор' : 'AnchorVaultCoin — video review');
+    }
+
     // SEO: заголовок и описание под выбранный язык (иначе hreflang обещает
     // en/zh, а робот видит один русский документ по трём адресам)
     const META = {
