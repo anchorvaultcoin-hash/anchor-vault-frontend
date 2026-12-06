@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AnchorVaultCoin — Тесты и отзывы / Testing & Feedback</title>
-<meta name="description" content="Бесплатно попробуйте AnchorVaultCoin на тестовых сетях: Ethereum Sepolia, Bitcoin signet, Litecoin testnet4. Реальные деньги не нужны.">
+<title>AnchorVaultCoin — Тесты и отзывы</title>
+<meta name="description" content="Бесплатно попробуйте AnchorVaultCoin на тестовых сетях: Ethereum Sepolia, Bitcoin signet, Litecoin testnet4.">
 <link rel="icon" href="favicon.png">
 <style>
 :root{--bg:#0f1318;--card:#171c26;--bd:#252d3e;--tx:#e8ecf3;--mut:#9aa6bb;--gold:#e6b450}
@@ -13,39 +13,69 @@ h1{font-size:1.7rem;margin:.2em 0}h2{font-size:1.2rem;margin:1.6em 0 .5em;color:
 a{color:var(--gold)}code{background:rgba(127,127,127,.15);padding:1px 5px;border-radius:4px;word-break:break-all;font-size:.88em}
 .btn{display:inline-block;background:var(--gold);color:#111;border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:700;margin:4px 6px 4px 0}
 .mut{color:var(--mut)}table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-top:1px solid var(--bd);vertical-align:top}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.lang button{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:4px 10px;cursor:pointer;margin-left:4px}
+.lang button.on{background:var(--gold);color:#111;border-color:var(--gold)}
 </style></head><body><main>
-<p><a href="index.html">← AnchorVaultCoin</a></p>
-<h1>🧪 Тесты и отзывы</h1>
-<p>Попробуйте сейф бесплатно: на тестовых сетях, с токенами без стоимости. <b>Реальные деньги не нужны и не используются.</b></p>
-<p class="mut">Try the vault for free on test networks with worthless test tokens. No real funds needed.</p>
+<div class="top"><a href="index.html" data-i="back"></a><span class="lang"><button data-l="ru">RU</button><button data-l="en">EN</button><button data-l="zh">中文</button></span></div>
+<h1>🧪 <span data-i="h1"></span></h1>
+<p data-i="intro"></p>
 
-<div class="card"><b>Честно о демо.</b> Демо-пульт работает на отдельной копии того же контракта в сети Sepolia (код тот же, 24 152 байта, версия 45). Это тест: ничего здесь не является инвестицией, обещанием дохода или советом. Первое полное прохождение уже снято на видео: <a href="https://youtu.be/xBUwaPHiyR8" target="_blank" rel="noopener">RU</a> · <a href="https://youtu.be/Dqsqx3xIGIA" target="_blank" rel="noopener">EN</a> (видео сделано исполнителем по ТЗ). <span class="mut">Demo runs on a separate copy of the same contract on Sepolia. The video was produced by a contractor by brief.</span></div>
+<div class="card"><b data-i="honestT"></b> <span data-i="honest"></span> <a href="https://youtu.be/xBUwaPHiyR8" target="_blank" rel="noopener">RU</a> · <a href="https://youtu.be/Dqsqx3xIGIA" target="_blank" rel="noopener">EN</a></div>
 
-<h2>1. Ethereum (Sepolia)</h2>
+<h2 data-i="h_eth"></h2>
 <div class="card"><ol>
-<li>Поставьте MetaMask и переключите его на сеть <b>Sepolia</b>.</li>
-<li>Возьмите немного Sepolia ETH на комиссии — бесплатно: <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener">Google Cloud faucet</a> или <a href="https://sepolia-faucet.pk910.de/" target="_blank" rel="noopener">PoW faucet</a> (без VPN).</li>
-<li>Откройте <a class="btn" href="pulse-demo.html">Демо-пульт (Sepolia)</a> и нажмите «💧 Получить 1000 тестовых ANCR» (раз в сутки).</li>
-<li>Создайте сейф, внесите тестовые ANCR, попробуйте вывод и экстренный сценарий.</li></ol>
-<p class="mut">Open the demo pulse, press «Get 1000 test ANCR» (once a day), create a vault, deposit, withdraw.</p></div>
+<li data-i="eth1"></li>
+<li><span data-i="eth2"></span> <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener">Google Cloud faucet</a> · <a href="https://sepolia-faucet.pk910.de/" target="_blank" rel="noopener">PoW faucet</a> <span class="mut" data-i="novpn"></span></li>
+<li><span data-i="eth3"></span> <a class="btn" href="pulse-demo.html" data-i="demoBtn"></a></li>
+<li data-i="eth4"></li></ol></div>
 
-<h2>2. Bitcoin и Litecoin</h2>
-<div class="card">
-<p>В приложениях для компьютера и Android есть <b>режим тренировки 🧪</b>: бесплатные тестовые сети Bitcoin signet и Litecoin testnet4. Скачайте приложение на <a href="index.html#download">главной странице</a>, включите тренировку и пройдите весь путь.</p>
-<p>Тестовые BTC (signet) и LTC (testnet4): бесплатных кранов мало и они часто падают — напишите в <a href="https://discord.gg/ydKjw4pAwH" target="_blank" rel="noopener">Discord</a>, подскажем.</p>
-<p class="mut">Apps have a training mode on Bitcoin signet and Litecoin testnet4. Download from the main page.</p></div>
+<h2 data-i="h_utxo"></h2>
+<div class="card"><p><span data-i="utxo1"></span> <a href="index.html#download" data-i="utxoLink"></a>.</p>
+<p><span data-i="utxo2"></span> <a href="https://discord.gg/ydKjw4pAwH" target="_blank" rel="noopener">Discord</a>.</p></div>
 
-<h2>3. Адреса тестовой сети Sepolia</h2>
+<h2 data-i="h_addr"></h2>
 <div class="card"><table>
-<tr><td>Сейф / Vault</td><td><a href="https://sepolia.etherscan.io/address/0xbE5546e9BB99C4f9769d1Ae38F6E56FA56dE5BFB" target="_blank" rel="noopener"><code>0xbE5546e9BB99C4f9769d1Ae38F6E56FA56dE5BFB</code></a></td></tr>
-<tr><td>Тестовый ANCR</td><td><a href="https://sepolia.etherscan.io/address/0xa867828b458B35060e6241919e9DA77bA59471Da" target="_blank" rel="noopener"><code>0xa867828b458B35060e6241919e9DA77bA59471Da</code></a></td></tr>
-<tr><td>Кран ANCR / Faucet</td><td><a href="https://sepolia.etherscan.io/address/0x6afcd0c42441ad7C626001aD48b153CEDD321BC3" target="_blank" rel="noopener"><code>0x6afcd0c42441ad7C626001aD48b153CEDD321BC3</code></a></td></tr>
-</table>
-<p class="mut">Настоящий ANCR существует только в основной сети Ethereum. Тестовый токен — не он. / The real ANCR exists only on Ethereum mainnet.</p></div>
+<tr><td data-i="aVault"></td><td><a href="https://sepolia.etherscan.io/address/0xbE5546e9BB99C4f9769d1Ae38F6E56FA56dE5BFB" target="_blank" rel="noopener"><code>0xbE5546e9BB99C4f9769d1Ae38F6E56FA56dE5BFB</code></a></td></tr>
+<tr><td data-i="aAncr"></td><td><a href="https://sepolia.etherscan.io/address/0xa867828b458B35060e6241919e9DA77bA59471Da" target="_blank" rel="noopener"><code>0xa867828b458B35060e6241919e9DA77bA59471Da</code></a></td></tr>
+<tr><td data-i="aFaucet"></td><td><a href="https://sepolia.etherscan.io/address/0x6afcd0c42441ad7C626001aD48b153CEDD321BC3" target="_blank" rel="noopener"><code>0x6afcd0c42441ad7C626001aD48b153CEDD321BC3</code></a></td></tr>
+</table><p class="mut" data-i="realAncr"></p></div>
 
-<h2>4. Отзывы и ошибки</h2>
-<div class="card"><p>Что непонятно, что сломалось, чего не хватает — напишите. Это самое ценное, что вы можете сделать.</p>
-<a class="btn" href="https://github.com/anchorvaultcoin-hash/anchor-vault-frontend/issues/new" target="_blank" rel="noopener">Написать на GitHub</a>
-<a class="btn" href="https://discord.gg/ydKjw4pAwH" target="_blank" rel="noopener">Обсудить в Discord</a>
-<p class="mut">Open an issue on GitHub or discuss in Discord. We never ask for seed phrases or private keys. / Мы никогда не просим сид-фразу и ключи.</p></div>
-</main></body></html>
+<h2 data-i="h_fb"></h2>
+<div class="card"><p data-i="fb1"></p>
+<a class="btn" href="https://github.com/anchorvaultcoin-hash/anchor-vault-frontend/issues/new" target="_blank" rel="noopener" data-i="fbGh"></a>
+<a class="btn" href="https://discord.gg/ydKjw4pAwH" target="_blank" rel="noopener" data-i="fbDc"></a>
+<p class="mut" data-i="fbSeed"></p></div>
+</main>
+<script>
+var T={
+ru:{back:"← AnchorVaultCoin",h1:"Тесты и отзывы",intro:"Попробуйте сейф бесплатно: на тестовых сетях, с токенами без стоимости. Реальные деньги не нужны и не используются.",
+honestT:"Честно о демо.",honest:"Демо-пульт работает на отдельной копии того же контракта в сети Sepolia (тот же код, 24 152 байта, версия 45). Это тест: ничего здесь не является инвестицией, обещанием дохода или советом. Первое полное прохождение снято на видео (его сделал исполнитель по ТЗ):",
+h_eth:"1. Ethereum (Sepolia)",eth1:"Поставьте MetaMask и переключите его на сеть Sepolia.",eth2:"Возьмите немного Sepolia ETH на комиссии — бесплатно:",novpn:"(без VPN)",eth3:"Откройте демо-пульт и нажмите «💧 Получить 1000 тестовых ANCR» (раз в сутки):",demoBtn:"Демо-пульт (Sepolia)",eth4:"Создайте сейф, внесите тестовые ANCR, попробуйте вывод и экстренный сценарий.",
+h_utxo:"2. Bitcoin и Litecoin",utxo1:"В приложениях для компьютера и Android есть режим тренировки 🧪: бесплатные тестовые сети Bitcoin signet и Litecoin testnet4. Скачайте приложение на главной странице, включите тренировку и пройдите весь путь:",utxoLink:"перейти к загрузке",utxo2:"Тестовые BTC (signet) и LTC (testnet4): бесплатных кранов мало и они часто падают — напишите в",
+h_addr:"3. Адреса тестовой сети Sepolia",aVault:"Сейф",aAncr:"Тестовый ANCR",aFaucet:"Кран ANCR",realAncr:"Настоящий ANCR существует только в основной сети Ethereum. Тестовый токен — не он.",
+h_fb:"4. Отзывы и ошибки",fb1:"Что непонятно, что сломалось, чего не хватает — напишите. Это самое ценное, что вы можете сделать.",fbGh:"Написать на GitHub",fbDc:"Обсудить в Discord",fbSeed:"Мы никогда не просим сид-фразу и ключи."},
+en:{back:"← AnchorVaultCoin",h1:"Testing & feedback",intro:"Try the vault for free on test networks with worthless test tokens. No real funds are needed or used.",
+honestT:"Honest note on the demo.",honest:"The demo pulse runs on a separate copy of the same contract on Sepolia (same code, 24,152 bytes, version 45). It is a test: nothing here is an investment, a promise of income or advice. The first full walkthrough is on video (made by a contractor by brief):",
+h_eth:"1. Ethereum (Sepolia)",eth1:"Install MetaMask and switch it to the Sepolia network.",eth2:"Get some free Sepolia ETH for fees:",novpn:"(without VPN)",eth3:"Open the demo pulse and press “💧 Get 1000 test ANCR” (once a day):",demoBtn:"Demo pulse (Sepolia)",eth4:"Create a vault, deposit test ANCR, try a withdrawal and the emergency scenario.",
+h_utxo:"2. Bitcoin and Litecoin",utxo1:"The desktop and Android apps have a training mode 🧪: free test networks Bitcoin signet and Litecoin testnet4. Download the app from the main page, switch on training and go through the whole flow:",utxoLink:"go to downloads",utxo2:"Test BTC (signet) and LTC (testnet4): free faucets are rare and often down — write to us on",
+h_addr:"3. Sepolia test network addresses",aVault:"Vault",aAncr:"Test ANCR",aFaucet:"ANCR faucet",realAncr:"The real ANCR exists only on Ethereum mainnet. The test token is not it.",
+h_fb:"4. Feedback and bugs",fb1:"What is unclear, what broke, what is missing — tell us. It is the most valuable thing you can do.",fbGh:"Write on GitHub",fbDc:"Discuss on Discord",fbSeed:"We never ask for seed phrases or private keys."},
+zh:{back:"← AnchorVaultCoin",h1:"测试与反馈",intro:"在测试网络上免费试用保险库，使用没有价值的测试代币。无需也不会使用真实资金。",
+honestT:"关于演示的说明：",honest:"演示面板运行在 Sepolia 上同一合约的独立副本（代码相同，24,152 字节，版本 45）。这只是测试：此处任何内容都不是投资、收益承诺或建议。第一次完整流程已制成视频（由承包方按需求制作）：",
+h_eth:"1. 以太坊（Sepolia）",eth1:"安装 MetaMask 并切换到 Sepolia 网络。",eth2:"免费领取少量 Sepolia ETH 用于手续费：",novpn:"（请勿使用 VPN）",eth3:"打开演示面板并点击「💧 领取 1000 测试 ANCR」（每天一次）：",demoBtn:"演示面板（Sepolia）",eth4:"创建保险箱，存入测试 ANCR，试试提取和紧急流程。",
+h_utxo:"2. 比特币和莱特币",utxo1:"桌面版和 Android 应用有训练模式 🧪：免费的 Bitcoin signet 和 Litecoin testnet4 测试网络。请从主页下载应用，开启训练并完成整个流程：",utxoLink:"前往下载",utxo2:"测试 BTC（signet）和 LTC（testnet4）：免费水龙头很少且常常不可用——请在以下渠道联系我们：",
+h_addr:"3. Sepolia 测试网地址",aVault:"保险库",aAncr:"测试 ANCR",aFaucet:"ANCR 水龙头",realAncr:"真正的 ANCR 仅存在于以太坊主网。测试代币不是它。",
+h_fb:"4. 反馈与问题",fb1:"哪里不清楚、哪里出错、缺少什么——请告诉我们。这是您能做的最有价值的事。",fbGh:"在 GitHub 反馈",fbDc:"在 Discord 讨论",fbSeed:"我们绝不会索取助记词或私钥。"}
+};
+function apply(c){var t=T[c]||T.ru;document.documentElement.lang=c;
+ document.querySelectorAll('[data-i]').forEach(function(e){var v=t[e.getAttribute('data-i')];if(v!==undefined)e.textContent=v;});
+ document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===c);});
+ document.title="AnchorVaultCoin — "+t.h1;}
+function start(){var q=(location.search.match(/[?&]lang=(ru|en|zh)/)||[])[1],s=null;
+ try{s=localStorage.getItem('av_lang');}catch(e){}
+ var n=(navigator.language||'en').toLowerCase().slice(0,2);
+ var c=q||(T[s]?s:null)||(T[n]?n:'en');return c;}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){var c=b.getAttribute('data-l');try{localStorage.setItem('av_lang',c);}catch(e){}apply(c);};});
+apply(start());
+</script></body></html>
