@@ -392,11 +392,11 @@ a.hexbadge:hover{background:rgba(0,243,167,.14);border-color:rgba(0,243,167,.7)}
 <section id="utxo">
   <div class="container">
     <h2 id="utxoTitle">Bitcoin и Litecoin — <span class="gold">тот же сейф</span></h2>
-    <p style="text-align:center;color:var(--text2);max-width:680px;margin:-25px auto 38px" id="utxoDesc">Сейфы для BTC и LTC работают в настольном приложении AnchorVaultCoin, без своего узла и без посредников. Деньги остаются в сети Bitcoin или Litecoin — под вашими ключами.</p>
+    <p style="text-align:center;color:var(--text2);max-width:680px;margin:-25px auto 38px" id="utxoDesc">Сейфы для BTC и LTC работают в настольном приложении AnchorVaultCoin, без своего узла и без посредников. Деньги остаются в сети Bitcoin или Litecoin — под вашими ключами. На время запуска вклад в один сейф ограничен: 0.001–0.01 BTC или 0.1–10 LTC.</p>
     <div class="grid grid3">
-      <div class="card"><div class="icon">₿</div><h3 id="utxo1Title">Вывод в два шага</h3><p id="utxo1Desc">Сначала вывод начинается, затем идёт ожидание (1, 3 или 7 суток — по уровню сейфа), и только потом деньги уходят. За это время вывод можно отменить.</p></div>
+      <div class="card"><div class="icon">₿</div><h3 id="utxo1Title">Вывод в два шага</h3><p id="utxo1Desc">Сначала вывод начинается, затем идёт ожидание (1, 3 или 7 суток — по уровню сейфа), и только потом деньги уходят. За это время вывод можно отменить. На уровне FORTRESS вывод подтверждается ещё и бумажной фразой revault.</p></div>
       <div class="card"><div class="icon">🔑</div><h3 id="utxo2Title">Кошелёк по своей фразе</h3><p id="utxo2Desc">Входите по фразе своего кошелька — Trust, Exodus, Sparrow и других. Одна фраза восстанавливает кошельки Ethereum, Bitcoin и Litecoin.</p></div>
-      <div class="card"><div class="icon">🛡</div><h3 id="utxo3Title">Сторож и отмена</h3><p id="utxo3Desc">Если вывод начал не владелец, приложение само отменит его заранее подписанной отменой и вернёт деньги в сейф.</p></div>
+      <div class="card"><div class="icon">🛡</div><h3 id="utxo3Title">Сторож и отмена</h3><p id="utxo3Desc">Если вывод начал не владелец, приложение (пока оно открыто) само отменит его заранее подписанной отменой и вернёт деньги в сейф.</p></div>
     </div>
     <p style="text-align:center;margin-top:26px"><a href="https://github.com/anchorvaultcoin-hash/anchor-vault-frontend/tree/desktop-downloads" target="_blank" rel="noopener noreferrer" class="btn ghost" id="utxoDl">⬇️ Скачать приложение — Windows, macOS, Linux</a></p>
   </div>
@@ -628,10 +628,10 @@ Full checksums: CHECKSUMS.txt</code></pre>
       heroCompat:"Ethereum: MetaMask, Trust Wallet, Rabby, Ledger и любой Web3-кошелёк · Bitcoin и Litecoin: настольное приложение",
       videoTitle:"Видео-обзор",
       utxoTitle1:"Bitcoin и Litecoin — ", utxoTitle2:"тот же сейф",
-      utxoDesc:"Сейфы для BTC и LTC работают в настольном приложении AnchorVaultCoin, без своего узла и без посредников. Деньги остаются в сети Bitcoin или Litecoin — под вашими ключами.",
-      utxo1Title:"Вывод в два шага", utxo1Desc:"Сначала вывод начинается, затем идёт ожидание (1, 3 или 7 суток — по уровню сейфа), и только потом деньги уходят. За это время вывод можно отменить.",
+      utxoDesc:"Сейфы для BTC и LTC работают в настольном приложении AnchorVaultCoin, без своего узла и без посредников. Деньги остаются в сети Bitcoin или Litecoin — под вашими ключами. На время запуска вклад в один сейф ограничен: 0.001–0.01 BTC или 0.1–10 LTC.",
+      utxo1Title:"Вывод в два шага", utxo1Desc:"Сначала вывод начинается, затем идёт ожидание (1, 3 или 7 суток — по уровню сейфа), и только потом деньги уходят. За это время вывод можно отменить. На уровне FORTRESS вывод подтверждается ещё и бумажной фразой revault.",
       utxo2Title:"Кошелёк по своей фразе", utxo2Desc:"Входите по фразе своего кошелька — Trust, Exodus, Sparrow и других. Одна фраза восстанавливает кошельки Ethereum, Bitcoin и Litecoin.",
-      utxo3Title:"Сторож и отмена", utxo3Desc:"Если вывод начал не владелец, приложение само отменит его заранее подписанной отменой и вернёт деньги в сейф.",
+      utxo3Title:"Сторож и отмена", utxo3Desc:"Если вывод начал не владелец, приложение (пока оно открыто) само отменит его заранее подписанной отменой и вернёт деньги в сейф.",
       utxoDl:"⬇️ Скачать приложение — Windows, macOS, Linux",
       dlNew:"Все файлы, архив для Windows без установки и контрольные суммы SHA-256 — страница загрузки",
       factSiteL:"Официальный сайт:", factTokL:"Токен:", factTok:"ANCR — только в основной сети Ethereum (в Etherscan называется AnchorCoin)", factsTitle:"Коротко о проекте", factNetL:"Сети:", factNet:"Ethereum Mainnet — контракт сейфов", factNet2:"Bitcoin и Litecoin — сейфы в настольном приложении",
@@ -703,10 +703,10 @@ Full checksums: CHECKSUMS.txt</code></pre>
       heroCompat:"Ethereum: MetaMask, Trust Wallet, Rabby, Ledger and any Web3 wallet · Bitcoin and Litecoin: desktop app",
       videoTitle:"Video overview",
       utxoTitle1:"Bitcoin and Litecoin — ", utxoTitle2:"the same vault",
-      utxoDesc:"BTC and LTC vaults run in the AnchorVaultCoin desktop app, with no node of your own and no middlemen. The money stays on the Bitcoin or Litecoin network — under your keys.",
-      utxo1Title:"Two-step withdrawal", utxo1Desc:"A withdrawal is started, then there is a wait (1, 3 or 7 days depending on the vault level), and only then the money leaves. During the wait the withdrawal can be cancelled.",
+      utxoDesc:"BTC and LTC vaults run in the AnchorVaultCoin desktop app, with no node of your own and no middlemen. The money stays on the Bitcoin or Litecoin network — under your keys. During launch one vault holds 0.001–0.01 BTC or 0.1–10 LTC.",
+      utxo1Title:"Two-step withdrawal", utxo1Desc:"A withdrawal is started, then there is a wait (1, 3 or 7 days depending on the vault level), and only then the money leaves. During the wait the withdrawal can be cancelled. At the FORTRESS level a withdrawal is also confirmed with the paper revault phrase.",
       utxo2Title:"Your own wallet phrase", utxo2Desc:"Sign in with your wallet phrase — Trust, Exodus, Sparrow and others. One phrase restores your Ethereum, Bitcoin and Litecoin wallets.",
-      utxo3Title:"Watcher and cancel", utxo3Desc:"If someone other than the owner starts a withdrawal, the app cancels it by itself with a pre-signed cancel and returns the money to the vault.",
+      utxo3Title:"Watcher and cancel", utxo3Desc:"If someone other than the owner starts a withdrawal, the app (while it is open) cancels it by itself with a pre-signed cancel and returns the money to the vault.",
       utxoDl:"⬇️ Download the app — Windows, macOS, Linux",
       dlNew:"All files, a no-install Windows archive and SHA-256 checksums — download page",
       factSiteL:"Official website:", factTokL:"Token:", factTok:"ANCR — Ethereum mainnet only (named AnchorCoin on Etherscan)", factsTitle:"The project in brief", factNetL:"Networks:", factNet:"Ethereum Mainnet — vault contract", factNet2:"Bitcoin and Litecoin — vaults in the desktop app",
@@ -776,10 +776,10 @@ Full checksums: CHECKSUMS.txt</code></pre>
       heroCompat:"以太坊：MetaMask、Trust Wallet、Rabby、Ledger 及任何 Web3 钱包 · 比特币和莱特币：桌面应用",
       videoTitle:"视频介绍",
       utxoTitle1:"比特币和莱特币 — ", utxoTitle2:"同样的保险库",
-      utxoDesc:"BTC 和 LTC 保险库在 AnchorVaultCoin 桌面应用中运行，无需自建节点，也没有中间人。资金留在比特币或莱特币网络上——由您的密钥掌控。",
-      utxo1Title:"两步提款", utxo1Desc:"先发起提款，然后等待（按保险库级别为 1、3 或 7 天），之后资金才会转出。等待期间可以取消提款。",
+      utxoDesc:"BTC 和 LTC 保险库在 AnchorVaultCoin 桌面应用中运行，无需自建节点，也没有中间人。资金留在比特币或莱特币网络上——由您的密钥掌控。启动期间单个保险库限额为 0.001–0.01 BTC 或 0.1–10 LTC。",
+      utxo1Title:"两步提款", utxo1Desc:"先发起提款，然后等待（按保险库级别为 1、3 或 7 天），之后资金才会转出。等待期间可以取消提款。FORTRESS 级别的提款还需用纸上的 revault 助记词确认。",
       utxo2Title:"用自己的钱包助记词", utxo2Desc:"用您钱包的助记词登录——Trust、Exodus、Sparrow 等。一个助记词即可恢复以太坊、比特币和莱特币钱包。",
-      utxo3Title:"守护与取消", utxo3Desc:"如果不是所有者发起了提款，应用会用预签名的取消交易自动撤销，并把资金退回保险库。",
+      utxo3Title:"守护与取消", utxo3Desc:"如果不是所有者发起了提款，应用（在运行时）会用预签名的取消交易自动撤销，并把资金退回保险库。",
       utxoDl:"⬇️ 下载应用 — Windows、macOS、Linux",
       dlNew:"全部文件、免安装的 Windows 压缩包和 SHA-256 校验和——下载页面",
       factSiteL:"官方网站：", factTokL:"代币：", factTok:"ANCR——仅限以太坊主网（在 Etherscan 上名为 AnchorCoin）", factsTitle:"项目简介", factNetL:"网络：", factNet:"以太坊主网——保险库合约", factNet2:"比特币和莱特币——桌面应用中的保险库",
