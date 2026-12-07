@@ -51,7 +51,7 @@
   },
   {
     "id": 48,
-    "posted": false,
+    "posted": true,
     "text": "🔗 Новое: WalletConnect в пульте / New: WalletConnect in the dashboard\n\nRU: В веб-пульт добавлен WalletConnect — подключайте кошелёк с телефона по QR-коду. Ключи остаются в вашем кошельке; WalletConnect работает через сторонний сервер-ретранслятор.\nEN: The web dashboard now supports WalletConnect — connect a phone wallet by QR code. Your keys stay in your wallet; WalletConnect uses a third-party relay server.\n\nЧто уже есть / What is live:\n• Сейф Ethereum в основной сети, аудит Hexens, код проверен на Etherscan / Ethereum vault on mainnet, audited by Hexens, source verified\n• Сейфы Bitcoin и Litecoin в приложении (Windows, macOS, Linux, Android), сторож, подписанные обновления / Bitcoin & Litecoin vaults in the app, watcher, signed updates\n• Веб-пульт: MetaMask, Rabby, Coinbase Wallet и др. + WalletConnect, RU/EN/ZH / Web dashboard: browser wallets + WalletConnect\n• Бесплатное тестирование в тестовых сетях (Sepolia с краном, Bitcoin signet, Litecoin testnet4) / Free testing on test networks: https://anchorvaultcoin.com/test.html\n• Видео / Videos: https://youtu.be/xBUwaPHiyR8 · https://youtu.be/Dqsqx3xIGIA\n\nПульт / Dashboard: https://anchorvaultcoin.com/pulse.html\nПриложения BTC/LTC и проверка подписи — только на / apps only from: https://anchorvaultcoin.com"
   },
   {
