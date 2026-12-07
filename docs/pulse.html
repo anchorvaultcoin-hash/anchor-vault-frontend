@@ -8,7 +8,7 @@
 <!-- Веб-версия: моста Capacitor здесь нет и быть не должно — кошелёк
      подключается через MetaMask. В сборке для телефона на этом месте
      стоит тег script с capacitor.js. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https: wss:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; frame-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https: wss:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; frame-src https://verify.walletconnect.org https://verify.walletconnect.com;">
 <title>AnchorVaultCoin — Пульт управления</title>
 
 <!-- ═══ Аварийный экранный лог ═══════════════════════════════════════════
@@ -1073,6 +1073,9 @@ const I18N = {
   t_no_metamask:{ru:"Кошелёк не найден",en:"Wallet not found",zh:"未找到钱包"},
   kw_no_gen:{ru:"В браузере пульт ключи не создаёт и не хранит. Новые адреса создайте в своём кошельке (MetaMask, Rabby, Trust и др.) или в приложении AnchorVaultCoin.",en:"In the browser the panel never creates or stores keys. Create new addresses in your wallet (MetaMask, Rabby, Trust, etc.) or in the AnchorVaultCoin app.",zh:"在浏览器中，面板不会创建或存储密钥。请在您的钱包（MetaMask、Rabby、Trust 等）或 AnchorVaultCoin 应用中创建新地址。"},
   w_pick_title:{ru:"🔌 Выберите кошелёк",en:"🔌 Choose a wallet",zh:"🔌 选择钱包"},
+  w_wc:{ru:"WalletConnect — кошелёк на телефоне (QR-код)",en:"WalletConnect — phone wallet (QR code)",zh:"WalletConnect — 手机钱包（二维码）"},
+  w_wc_note:{ru:"WalletConnect работает через сторонний сервер-ретранслятор; ключи остаются в вашем кошельке.",en:"WalletConnect uses a third-party relay server; your keys stay in your wallet.",zh:"WalletConnect 通过第三方中继服务器工作；密钥仍保存在您的钱包中。"},
+  w_wc_fail:{ru:"Не удалось подключить WalletConnect",en:"Could not connect WalletConnect",zh:"无法连接 WalletConnect"},
   w_wallet:{ru:"Кошелёк",en:"Wallet",zh:"钱包"},
   t_fill_all:{ru:"Заполните все поля",en:"Fill in all fields",zh:"请填写所有字段"},
   t_bad_address:{ru:"Неверный адрес",en:"Invalid address",zh:"地址无效"},
@@ -1915,19 +1918,54 @@ function ethP(){
   return w?w.provider:(window.ethereum||(WALLETS[0]&&WALLETS[0].provider)||null);
 }
 function wIcon(i){const s=String(i||'');return /^data:image\/(png|svg\+xml|webp|jpeg|gif);base64,[A-Za-z0-9+\/=]+$/.test(s)?s:'';}
+/* ═══ WalletConnect (кошелёк на телефоне, QR). Библиотека лежит на самом сайте
+   (walletconnect-provider.min.js) и грузится только по нажатию — без CDN.
+   Project ID публичный и ограничен доменом anchorvaultcoin.com. ═══ */
+const WC_PROJECT_ID='dc5a66f9cb1bf6531864a2b51a03fb2a';
+const WC_ENTRY={info:{uuid:'walletconnect',name:'WalletConnect',rdns:'org.walletconnect',icon:''},provider:null,wc:true};
+let WC_LOADING=null;
+function wcLoad(){
+  const g=()=>window['@walletconnect/ethereum-provider']&&window['@walletconnect/ethereum-provider'].EthereumProvider;
+  if(g())return Promise.resolve(g());
+  if(WC_LOADING)return WC_LOADING;
+  WC_LOADING=new Promise((ok,no)=>{
+    const s=document.createElement('script');
+    s.src='walletconnect-provider.min.js';
+    s.onload=()=>g()?ok(g()):no(new Error('WalletConnect lib'));
+    s.onerror=()=>{WC_LOADING=null;no(new Error('WalletConnect load'));};
+    document.head.appendChild(s);
+  });
+  return WC_LOADING;
+}
+async function wcConnect(){
+  const EthProv=await wcLoad();
+  const prov=await EthProv.init({
+    projectId:WC_PROJECT_ID,
+    chains:[Number(C.CHAIN)||1],
+    showQrModal:true,
+    metadata:{name:'AnchorVaultCoin Pulse',description:'Non-custodial vault panel',url:location.origin,icons:[]}
+  });
+  if(!prov.session)await prov.connect();
+  return prov;
+}
 function pickWallet(){
   return new Promise(res=>{
-    if(WALLETS.length<=1){res(ethP());return;}
+    const LIST=WALLETS.concat([WC_ENTRY]);
     $('kwz-title').textContent=t('w_pick_title');
-    $('kwz-sub').textContent='';
+    $('kwz-sub').textContent=t('w_wc_note');
     window.__wPick=i=>{
-      const w=WALLETS[i];if(!w)return;
-      EP=w.provider;lsSet('av45w',w.info.rdns||'');
-      try{EP.on&&EP.on('accountsChanged',()=>location.reload());EP.on&&EP.on('chainChanged',()=>location.reload());}catch(e){}
-      window.__wPick=null;$('kwz').classList.remove('show');res(EP);
+      const w=LIST[i];if(!w)return;
+      window.__wPick=null;$('kwz').classList.remove('show');
+      const fin=P=>{EP=P;try{EP.on&&EP.on('accountsChanged',()=>location.reload());EP.on&&EP.on('chainChanged',()=>location.reload());}catch(e){}res(EP);};
+      if(w.wc){
+        showL(t('loading'),'WalletConnect');
+        wcConnect().then(P=>{hideL();fin(P);}).catch(err=>{hideL();console.warn(err);toast(t('w_wc_fail'),'warning');res(null);});
+        return;
+      }
+      lsSet('av45w',w.info.rdns||'');fin(w.provider);
     };
     window.__wCancel=()=>{window.__wPick=null;$('kwz').classList.remove('show');res(null);};
-    $('kwz-body').innerHTML=`<div class="flex flex-col gap2 mb3">${WALLETS.map((w,i)=>{const ic=wIcon(w.info.icon);return `<button class="btn btnsm btnbl" style="display:flex;align-items:center;gap:8px;text-align:left" onclick="__wPick(${i})">${ic?`<img src="${ic}" alt="" style="width:20px;height:20px;border-radius:4px;flex-shrink:0">`:''}<span>${E(w.info.name||'Wallet')}</span></button>`;}).join('')}</div><button class="btn btnsm" onclick="__wCancel()">${t('btn_back')}</button>`;
+    $('kwz-body').innerHTML=`<div class="flex flex-col gap2 mb3">${LIST.map((w,i)=>{const ic=wIcon(w.info.icon);return `<button class="btn btnsm btnbl" style="display:flex;align-items:center;gap:8px;text-align:left" onclick="__wPick(${i})">${ic?`<img src="${ic}" alt="" style="width:20px;height:20px;border-radius:4px;flex-shrink:0">`:''}<span>${E(w.wc?t('w_wc'):(w.info.name||'Wallet'))}</span></button>`;}).join('')}</div><button class="btn btnsm" onclick="__wCancel()">${t('btn_back')}</button>`;
     $('kwz').classList.add('show');
   });
 }
@@ -1967,7 +2005,7 @@ async function connect(){
       S.erc = new ethers.Contract(C.ANCR, ERC20, S.sign);
     }
     // ═══ MetaMask browser fallback ═══
-    else if(ethP()){
+    else if(true){
       const P=await pickWallet();
       if(!P)return;
       showL(t('loading'),t('w_wallet'));

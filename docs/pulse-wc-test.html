@@ -9,7 +9,7 @@
 <!-- Веб-версия: моста Capacitor здесь нет и быть не должно — кошелёк
      подключается через MetaMask. В сборке для телефона на этом месте
      стоит тег script с capacitor.js. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https: wss:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; frame-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https: wss:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; frame-src https://verify.walletconnect.org https://verify.walletconnect.com;">
 <title>AnchorVaultCoin — Пульт управления</title>
 
 <!-- ═══ Аварийный экранный лог ═══════════════════════════════════════════
@@ -1946,7 +1946,7 @@ async function wcConnect(){
     showQrModal:true,
     metadata:{name:'AnchorVaultCoin Pulse',description:'Non-custodial vault panel',url:location.origin,icons:[]}
   });
-  await prov.connect();
+  if(!prov.session)await prov.connect();
   return prov;
 }
 function pickWallet(){
