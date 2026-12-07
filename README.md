@@ -35,6 +35,16 @@ AnchorVaultCoin supports multiple ERC-20 assets, including:
 
 The supported asset list may expand over time.
 
+## Vault Dashboard (pulse.html)
+
+A single-page web panel for the vault contract. It never creates or stores keys: it only connects to **your own wallet** and every transaction is signed in that wallet.
+
+* **Wallets:** browser extensions (MetaMask, Rabby, Coinbase Wallet, Trust, OKX and others via EIP-6963) and **WalletConnect** for phone wallets (QR code).
+* **WalletConnect:** the library is hosted on the site itself (`walletconnect-provider.min.js`, no CDN) and is loaded only when you choose WalletConnect. It uses WalletConnect's relay servers; your keys stay in your wallet. The project ID is public and restricted to `anchorvaultcoin.com`.
+* **Languages:** Russian, English, Chinese.
+* **Content Security Policy:** scripts only from the site itself; frames only for WalletConnect's origin verification.
+* **Test it free:** Sepolia demo with a token faucet, Bitcoin signet and Litecoin testnet4 — https://anchorvaultcoin.com/test.html
+
 ## Applications
 
 * **Web:** AnchorVaultCoin Vault Dashboard
@@ -46,6 +56,9 @@ The supported asset list may expand over time.
 Always verify application checksums before use.
 
 ## Official links
+**Test it free (testnets):**
+https://anchorvaultcoin.com/test.html
+
 **Website:**
 https://anchorvaultcoin.com
 
