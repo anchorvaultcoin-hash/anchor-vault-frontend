@@ -40,6 +40,11 @@
     "emoji": "🕳"
   },
   {
+    "id": 46,
+    "posted": false,
+    "text": "🧪 Ищем тестировщиков / Testers wanted\n\nRU: Помогите протестировать AnchorVaultCoin — сейф, где нужен кошелёк + отдельный ключ подписи. Бесплатно: тестовые сети Sepolia, Bitcoin signet, Litecoin testnet4, реальные деньги не нужны. Пишите, что сломалось или непонятно.\n\nEN: Help us test AnchorVaultCoin — a vault that needs your wallet + a separate signing key. Free, test networks only (Sepolia, Bitcoin signet, Litecoin testnet4). Tell us what breaks or confuses.\n\nШаги и кран токенов / Steps and faucet: https://anchorvaultcoin.com/test.html\nОтзывы / Feedback: https://github.com/anchorvaultcoin-hash/anchor-vault-frontend/issues/1\nВидео RU: https://youtu.be/xBUwaPHiyR8\nVideo EN: https://youtu.be/Dqsqx3xIGIA\n\nВнешнего аудита пока нет — крупные суммы не вкладывайте. / No external audit yet — please don't put significant funds."
+  },
+  {
     "id": 6,
     "posted": false,
     "ru": "Почему в крипте нет кнопки «отменить»\n\nБанк может откатить перевод, потому что банк решает, кто ты. Живой человек смотрит документы и выносит решение о том, чьи это деньги.\n\nВ блокчейне такого человека нет. Владение здесь не решение, а арифметика: у кого ключ — тот и владелец.\n\nЗначит для сети вор и владелец — одно и то же лицо. Неразличимы.\n\nПоэтому «мы ничего не можем сделать» — это не отговорка поддержки. Действительно не существует никого, у кого есть полномочия это отменить.\n\nИз этого следует простая вещь: защита не может находиться после кражи. Только до.",
