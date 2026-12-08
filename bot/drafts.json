@@ -1,30 +1,6 @@
 [
   {
     "source": "The Defiant",
-    "title": "Chainalysis Says Binance Hacker Swapped $325 Million to Evade Freezes",
-    "link": "https://thedefiant.io/news/hacks/chainalysis-says-binance-hacker-swapped-325-million-to-evade-freezes",
-    "date": "Fri, 30 Oct 2026 09:51:59 GMT",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
-    "source": "The Defiant",
-    "title": "CZ Says Binance Hack Leaves $2 Billion Gap, Points to SpaceX Shares",
-    "link": "https://thedefiant.io/news/hacks/cz-says-binance-hack-leaves-2-billion-gap-points-to-spacex-shares",
-    "date": "Fri, 30 Oct 2026 09:44:00 GMT",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
-    "source": "The Defiant",
-    "title": "USDT0 Freezes 6.19 Million Tokens Linked to Binance Exploit",
-    "link": "https://thedefiant.io/news/hacks/usdt0-freezes-6-19-million-tokens-linked-to-binance-exploit",
-    "date": "Fri, 30 Oct 2026 09:43:25 GMT",
-    "collected": "2026-10-30",
-    "used": false
-  },
-  {
-    "source": "The Defiant",
     "title": "FUN Plunges 95% in Uniswap Pool as Binance Exploiter Sells",
     "link": "https://thedefiant.io/news/markets/fun-plunges-95-in-uniswap-pool-as-binance-exploiter-sells",
     "date": "Fri, 30 Oct 2026 08:17:27 GMT",
@@ -1597,6 +1573,30 @@
     "link": "https://thedefiant.io/news/hacks/nftstrategy-exploit-drains-three-vaults-344-chimpers-frozen",
     "date": "Sat, 05 Dec 2026 08:23:08 GMT",
     "collected": "2026-12-05",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "Crypto hacks nearly triple as AI reshapes the hunt for security flaws: Immunefi",
+    "link": "https://cointelegraph.com/news/crypto-hacks-nearly-triple-ai-hunt-security-flaws-immunefi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Tue, 08 Dec 2026 16:03:42 +0000",
+    "collected": "2026-12-08",
+    "used": false
+  },
+  {
+    "source": "Decrypt",
+    "title": "Bitcoin OG Who Called Craig Wright a Fraud Moves $714 Million as Dormant BTC Awakens",
+    "link": "https://decrypt.co/384774/bitcoin-og-craig-wright-fraud-moves-714-million-dormant-btc",
+    "date": "Mon, 07 Dec 2026 22:31:03 +0000",
+    "collected": "2026-12-08",
+    "used": false
+  },
+  {
+    "source": "Decrypt",
+    "title": "Nestlé Probes Breach as Hackers Demand $80 Million in Bitcoin or Monero",
+    "link": "https://decrypt.co/384761/nestle-probes-breach-hackers-demand-80-million-bitcoin-monero",
+    "date": "Mon, 07 Dec 2026 19:33:43 +0000",
+    "collected": "2026-12-08",
     "used": false
   }
 ]
