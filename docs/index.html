@@ -365,7 +365,7 @@ a.hexbadge:hover{background:rgba(0,243,167,.14);border-color:rgba(0,243,167,.7)}
     </div>
     <p style="text-align:center;color:var(--text3);font-size:.82rem">Windows · macOS · Linux — v1.3.4 (Ethereum, Bitcoin, Litecoin) · Android — v1.2.0</p>
     <p style="text-align:center;margin-top:10px"><a href="https://github.com/anchorvaultcoin-hash/anchor-vault-frontend/tree/desktop-downloads" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-size:.92rem" id="dlNew">Все файлы, архив для Windows без установки и контрольные суммы SHA-256 — страница загрузки</a></p>
-    <p style="text-align:center;margin-top:8px;color:var(--text3);font-size:.78rem">Ключ подписи выпусков · Release signing key (Ed25519):<br><span class="mono" style="color:var(--gold);word-break:break-all">f881f543afc1644374f15460045400ca9ce9fb3f58861c6ad0212449295b4782</span></p>
+    <p style="text-align:center;margin-top:8px;color:var(--text3);font-size:.78rem"><span id="dlKey">Ключ подписи выпусков (Ed25519):</span><br><span class="mono" style="color:var(--gold);word-break:break-all">f881f543afc1644374f15460045400ca9ce9fb3f58861c6ad0212449295b4782</span></p>
   </div>
 </section>
 <section>
@@ -537,7 +537,7 @@ a.hexbadge:hover{background:rgba(0,243,167,.14);border-color:rgba(0,243,167,.7)}
     <h2 style="text-align:center;margin-bottom:12px" id="verifyTitle">🔒 <span class="gold" id="verifyTitleText">Проверка подлинности сборок</span></h2>
     <p style="text-align:center;color:var(--text2);max-width:680px;margin:0 auto 32px;font-size:.95rem" id="verifyDesc">Каждый релиз содержит SHA-256 контрольные суммы. Убедитесь, что скачали оригинальный файл.</p>
     <div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px 24px;max-width:720px;margin:0 auto;overflow-x:auto">
-      <pre class="mono" style="font-size:.78rem;color:var(--text2);white-space:pre-wrap;word-break:break-all;margin:0"><code>SHA-256 Checksums — Windows · macOS · Linux (v1.3.4):
+      <pre class="mono" style="font-size:.78rem;color:var(--text2);white-space:pre-wrap;word-break:break-all;margin:0"><code><span id="vfDesk">Контрольные суммы SHA-256 — Windows · macOS · Linux</span> (v1.3.4):
 
 1da63b1df0667a5f23acb1b8fe3701cec60663353b13e2768a518bfeaaf7de08  AnchorVaultCoin-UTXO-1.3.4-win-x64.exe
 fd92ce7c6baf30deaedab9ff4cf866b3b9fcb35dcb8850a2094d6d1aba836205  AnchorVaultCoin-UTXO-1.3.4-win-x64.zip
@@ -550,8 +550,8 @@ Android (v1.2.0):
 
 44f142f2e22fa8ebdade4d0593947efe6ec4cf7bd36f3e6f14862d87908bd363  AnchorVaultCoin.apk
 
-Release list signed by the Creator (Ed25519): SHA256SUMS + SHA256SUMS.sig on the downloads page.
-Full checksums: CHECKSUMS.txt</code></pre>
+<span id="vfSig">Список файлов выпуска подписан ключом Creator (Ed25519): SHA256SUMS и SHA256SUMS.sig — на странице загрузки.</span>
+<span id="vfFull">Все контрольные суммы: CHECKSUMS.txt</span></code></pre>
     </div>
     <p style="text-align:center;margin-top:16px"><a href="CHECKSUMS.txt" target="_blank" class="btn ghost" style="font-size:.85rem">📋 CHECKSUMS.txt</a></p>
   </div>
@@ -637,6 +637,7 @@ Full checksums: CHECKSUMS.txt</code></pre>
       utxo3Title:"Сторож и отмена", utxo3Desc:"Если вывод начал не владелец, приложение (пока оно открыто) само отменит его заранее подписанной отменой и вернёт деньги в сейф.",
       utxoDl:"⬇️ Скачать приложение — Windows, macOS, Linux",
       dlNew:"Все файлы, архив для Windows без установки и контрольные суммы SHA-256 — страница загрузки",
+      dlKey:"Ключ подписи выпусков (Ed25519):", vfDesk:"Контрольные суммы SHA-256 — Windows · macOS · Linux", vfSig:"Список файлов выпуска подписан ключом Creator (Ed25519): SHA256SUMS и SHA256SUMS.sig — на странице загрузки.", vfFull:"Все контрольные суммы: CHECKSUMS.txt",
       factSiteL:"Официальный сайт:", factTokL:"Токен:", factTok:"ANCR — только в основной сети Ethereum (в Etherscan называется AnchorCoin)", factsTitle:"Коротко о проекте", factNetL:"Сети:", factNet:"Ethereum Mainnet — контракт сейфов", factNet2:"Bitcoin и Litecoin — сейфы в настольном приложении",
       factAuditL:"Аудит:", factAudit:"контракт Ethereum — Hexens, 10.08.2026", factAuditLink:"отчёт (PDF)",
       factResL:"Официальные ресурсы:", factNotAff:"AnchorVaultCoin не связан с проектами под похожими названиями (например, «AnchorVault») и с чужими страницами на GitHub Pages. Официальные адреса — только перечисленные здесь.",
@@ -712,6 +713,7 @@ Full checksums: CHECKSUMS.txt</code></pre>
       utxo3Title:"Watcher and cancel", utxo3Desc:"If someone other than the owner starts a withdrawal, the app (while it is open) cancels it by itself with a pre-signed cancel and returns the money to the vault.",
       utxoDl:"⬇️ Download the app — Windows, macOS, Linux",
       dlNew:"All files, a no-install Windows archive and SHA-256 checksums — download page",
+      dlKey:"Release signing key (Ed25519):", vfDesk:"SHA-256 checksums — Windows · macOS · Linux", vfSig:"The list of release files is signed by the Creator (Ed25519): SHA256SUMS + SHA256SUMS.sig on the download page.", vfFull:"All checksums: CHECKSUMS.txt",
       factSiteL:"Official website:", factTokL:"Token:", factTok:"ANCR — Ethereum mainnet only (named AnchorCoin on Etherscan)", factsTitle:"The project in brief", factNetL:"Networks:", factNet:"Ethereum Mainnet — vault contract", factNet2:"Bitcoin and Litecoin — vaults in the desktop app",
       factAuditL:"Audit:", factAudit:"Ethereum contract — Hexens, Aug 10, 2026", factAuditLink:"report (PDF)",
       factResL:"Official resources:", factNotAff:"AnchorVaultCoin is not affiliated with projects under similar names (for example “AnchorVault”) or with third-party pages on GitHub Pages. The official addresses are only those listed here.",
@@ -785,6 +787,7 @@ Full checksums: CHECKSUMS.txt</code></pre>
       utxo3Title:"守护与取消", utxo3Desc:"如果不是所有者发起了提款，应用（在运行时）会用预签名的取消交易自动撤销，并把资金退回保险库。",
       utxoDl:"⬇️ 下载应用 — Windows、macOS、Linux",
       dlNew:"全部文件、免安装的 Windows 压缩包和 SHA-256 校验和——下载页面",
+      dlKey:"版本签名密钥（Ed25519）：", vfDesk:"SHA-256 校验和 — Windows · macOS · Linux", vfSig:"版本文件列表由 Creator 签名（Ed25519）：SHA256SUMS 和 SHA256SUMS.sig 见下载页面。", vfFull:"全部校验和：CHECKSUMS.txt",
       factSiteL:"官方网站：", factTokL:"代币：", factTok:"ANCR——仅限以太坊主网（在 Etherscan 上名为 AnchorCoin）", factsTitle:"项目简介", factNetL:"网络：", factNet:"以太坊主网——保险库合约", factNet2:"比特币和莱特币——桌面应用中的保险库",
       factAuditL:"审计：", factAudit:"以太坊合约——Hexens，2026年8月10日", factAuditLink:"报告（PDF）",
       factResL:"官方资源：", factNotAff:"AnchorVaultCoin 与名称相似的项目（例如「AnchorVault」）以及 GitHub Pages 上的第三方页面均无关联。官方地址仅限此处所列。",
@@ -991,7 +994,7 @@ Full checksums: CHECKSUMS.txt</code></pre>
     if(t.ancrTitleText) setText('ancrTitleText', t.ancrTitleText);
     if(t.ancrContractText) setText('ancrContractText', t.ancrContractText);
     // Видео, Bitcoin и Litecoin, факты, лимиты
-    ['heroPainTxt','heroBtnTest','heroPainLink','videoTitle','utxoS1','utxoS2','utxoS3','utxoS4','utxoDesc','utxo1Title','utxo1Desc','utxo2Title','utxo2Desc','utxo3Title','utxo3Desc','utxoDl','dlNew',
+    ['heroPainTxt','heroBtnTest','heroPainLink','videoTitle','utxoS1','utxoS2','utxoS3','utxoS4','utxoDesc','utxo1Title','utxo1Desc','utxo2Title','utxo2Desc','utxo3Title','utxo3Desc','utxoDl','dlNew','dlKey','vfDesk','vfSig','vfFull',
      'teamTitle','teamDesc','teamRole','contactTitle','contactNote','factsTitle','factSiteL','factTokL','factTok','factNetL','factNet','factNet2','factAuditL','factAudit','factAuditLink','factResL','factNotAff','fLimits']
       .forEach(function(k){ if(t[k]) setText(k, t[k]); });
     if(t.utxoTitle1) setGold('utxoTitle', t.utxoTitle1, t.utxoTitle2);
