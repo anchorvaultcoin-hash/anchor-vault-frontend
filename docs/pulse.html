@@ -651,29 +651,33 @@ async function quorumGuard(){
       log(t('lg_q_one'),'warning');
       return await cdlg(t('qg_title'), t('qg_single'));
     }
+    // Все узлы читают один и тот же блок: иначе соседние блоки дают ложное расхождение,
+    // а подменённый узел мог бы отвечать «из другого времени».
+    const heights = (await Promise.all(pool.map(r => r.p.getBlockNumber().catch(() => null)))).filter(h => Number.isFinite(h));
+    const tag = heights.length >= 2 ? Math.min(...heights) : 'latest';
     const results = await Promise.all(pool.map(async r => {
       try{
-        const c  = new ethers.Contract(C.CONTRACT, ABI, r.p);
-        const au = await c.getVaultAuth(S.user, S.vid);
-        const co = await c.getVaultCore(S.user, S.vid);
-        return [au[0], au[1], au[2], co[1], co[2], co[4]].map(String).join('|');
+        const c  = new ethers.Contract(C.CONTRACT, ABI, r.p), o = { blockTag: tag };
+        const [au, co, em] = await Promise.all([c.getVaultAuth(S.user, S.vid, o), c.getVaultCore(S.user, S.vid, o), c.globalEmergency(S.user, o)]);
+        // nonce, оба ключа, токен, сумма, уровень и аварийный адрес (куда уйдёт экстренный вывод)
+        return [au[0], au[1], au[2], co[1], co[2], co[4], em].map(String).join('|');
       }catch(e){ return null; }
     }));
     const ok = results.filter(Boolean);
     if(ok.length < 2){
       log(t('lg_q_answered'),'warning');
-      return await cdlg(t('qg_title'), t('qg_single'));
+      return await cdlg(t('qg_title'), t('qg_unconfirmed'));
     }
     if(!ok.every(v => v === ok[0])){
       log(t('lg_q_mismatch'),'error');
       toast(t('qg_mismatch'), 'error', 12000);
       return false;
     }
-    log(`Сверка данных: подтверждено на ${ok.length} узлах`, 'success');
+    log(`Сверка данных: подтверждено на ${ok.length} узлах (блок ${tag})`, 'success');
     return true;
   }catch(e){
     log(t('lg_q_pre')+perr(e), 'warning');
-    return await cdlg(t('qg_title'), t('qg_single'));
+    return await cdlg(t('qg_title'), t('qg_unconfirmed'));
   }
 }
 
@@ -911,7 +915,10 @@ const I18N = {
   key_rec:{ru:"Запасной ключ",en:"Backup key",zh:"备用密钥"},
   /* --- сверка данных / сеть --- */
   qg_title:{ru:"Проверка данных",en:"Data verification",zh:"数据核对"},
-  qg_single:{ru:"Сейчас доступен только один сервер сети, сверить данные не с чем. Подписать всё равно?",en:"Only one network node is reachable, so the data cannot be cross-checked. Sign anyway?",zh:"当前只有一个可用节点，无法交叉核对数据。仍要签名吗？"},
+  qg_single:{ru:"Доступен только один сервер сети — данные сейфа не с чем сверить. Подписать без сверки, доверяя одному источнику?",en:"Only one network node is reachable — the vault data cannot be cross-checked. Sign without verification, trusting a single source?",zh:"只有一个网络节点可用——无法交叉核对保险箱数据。在未核对的情况下仅凭单一来源签名吗？"},
+  qg_unconfirmed:{ru:"Второй сервер сети не подтвердил данные сейфа. Подписать без сверки, доверяя одному источнику?",en:"A second network node did not confirm the vault data. Sign without verification, trusting a single source?",zh:"第二个网络节点未确认保险箱数据。在未核对的情况下仅凭单一来源签名吗？"},
+  t_gas_unchecked:{ru:"Газ не проверен: сеть не ответила. Если ETH не хватит, сеть отклонит операцию.",en:"Gas not checked: the network did not respond. If ETH is short, the network will reject the operation.",zh:"未检查 Gas：网络无响应。若 ETH 不足，网络将拒绝该操作。"},
+  t_bal_unchecked:{ru:"Баланс не проверен: сеть не ответила. Если монет не хватит, сеть отклонит операцию.",en:"Balance not checked: the network did not respond. If funds are short, the network will reject the operation.",zh:"未检查余额：网络无响应。若资金不足，网络将拒绝该操作。"},
   qg_mismatch:{ru:"Серверы сети отдают разные данные о вашем сейфе. Подпись остановлена — это может быть попытка подмены. Попробуйте позже или из другой сети.",en:"Network nodes report different data about your vault. Signing stopped — this may be a data-tampering attempt. Try again later or from another connection.",zh:"网络节点返回的保险箱数据不一致。已停止签名——这可能是数据篡改。请稍后或换网络重试。"},
   t_no_net:{ru:"Нет связи с сетью. Проверьте интернет и попробуйте снова.",en:"No network connection. Check your internet and try again.",zh:"无法连接网络。请检查网络后重试。"},
   t_sig_ttl:{ru:"Срок действия подписи слишком большой. Максимум — 24 часа.",en:"Signature lifetime is too long. Maximum is 24 hours.",zh:"签名有效期过长，最长为 24 小时。"},
@@ -4426,7 +4433,7 @@ window.dTC=async function(){
   const ok=await cdlg('Передать Creator','Новый Creator: '+a+'\n\nРоль перейдёт только после того, как этот адрес сам её примет, и не раньше чем через 7 дней. До приёма вы остаётесь Creator и можете отменить передачу.');
   if(!ok)return;
   await txc('Transfer Creatorship',()=>S.vlt.transferCreatorship(a),
-            txDetails({'Операция':'Передача роли Creator','Новый Creator':E(a),'Кулдаун':'7 дней','Приём':'получателем вручную'}));
+            txDetails({'Операция':'Передача роли Creator','Новый Creator':a,'Кулдаун':'7 дней','Приём':'получателем вручную'}));
   await loadRoles().catch(()=>{});
 };
 window.dCCT=async function(){
@@ -4445,12 +4452,12 @@ window.dTG=async function(){
   const ok=await cdlg('Передать Guardian','Новый Guardian: '+a+'\n\nРоль перейдёт только после того, как этот адрес сам её примет, и не раньше чем через 2 дня.');
   if(!ok)return;
   await txc('Transfer Guardianship',()=>S.vlt.transferGuardianship(a),
-            txDetails({'Операция':'Передача роли Guardian','Новый Guardian':E(a),'Кулдаун':'2 дня','Приём':'получателем вручную'}));
+            txDetails({'Операция':'Передача роли Guardian','Новый Guardian':a,'Кулдаун':'2 дня','Приём':'получателем вручную'}));
   await loadRoles().catch(()=>{});
 };
 window.dAC=async function(){
   await txc('Accept Creatorship',()=>S.vlt.acceptCreatorship(),
-            txDetails({'Операция':'Принять роль Creator','Адрес':E(S.user||'—')}));
+            txDetails({'Операция':'Принять роль Creator','Адрес':S.user||'—'}));
   await loadRoles().catch(()=>{});
 };
 
@@ -4786,7 +4793,7 @@ window.dCP=async function(){await txc('Cancel Pause',()=>S.vlt.cancelPauseReques
 window.dExP=async function(){const ok=await cdlg(t('guardian_exec_pause'),t('btn_confirm'));if(!ok)return;const rc=await txc('Execute Pause',()=>S.vlt.executePause());if(rc){S.paused=true;await refreshIB();}};
 window.dAG=async function(){
   await txc('Accept Guardianship',()=>S.vlt.acceptGuardianship(),
-            txDetails({'Операция':'Принять роль Guardian','Адрес':E(S.user||'—')}));
+            txDetails({'Операция':'Принять роль Guardian','Адрес':S.user||'—'}));
   await loadRoles().catch(()=>{});
 };
 
@@ -5234,6 +5241,7 @@ async function checkGas(gasHint) {
   } catch(e) {
     // Пропускаем: решение за сетью. Но молча — нельзя, это скрывало сбои RPC.
     log('Проверка газа не удалась ('+perr(e)+') — продолжаю без неё','warning');
+    toast(t('t_gas_unchecked'),'warning',6000);
     return true;
   }
 }
@@ -5259,6 +5267,9 @@ async function checkBalance(tokenAddress, decimals, symbol, required) {
     }
     return true;
   } catch(e) {
+    // Решение за сетью, но молча пропускать нельзя: человек должен знать, что баланс не проверен.
+    log('Проверка баланса не удалась ('+perr(e)+') — продолжаю без неё','warning');
+    toast(t('t_bal_unchecked'),'warning',6000);
     return true;
   }
 }
@@ -5294,9 +5305,10 @@ function txConfirmReject() {
 
 // Форматирование деталей транзакции
 function txDetails(obj) {
+  // Всё экранируется здесь: адреса, суммы, имена токенов — ничего не попадает в страницу как разметка.
   return Object.entries(obj)
     .filter(([k,v]) => v !== undefined && v !== null && v !== '')
-    .map(([k,v]) => `<div style="display:flex;justify-content:space-between;gap:8px"><span style="color:#64748b;flex-shrink:0">${k}</span><span style="color:#e2e8f0;word-break:break-all;text-align:right">${v}</span></div>`)
+    .map(([k,v]) => `<div style="display:flex;justify-content:space-between;gap:8px"><span style="color:#64748b;flex-shrink:0">${E(k)}</span><span style="color:#e2e8f0;word-break:break-all;text-align:right">${E(v)}</span></div>`)
     .join('');
 }
 
