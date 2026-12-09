@@ -395,10 +395,11 @@ a.hexbadge:hover{background:rgba(0,243,167,.14);border-color:rgba(0,243,167,.7)}
   <div class="container">
     <h2 id="utxoTitle">Bitcoin и Litecoin — <span class="gold">тот же сейф</span></h2>
     <p style="text-align:center;color:var(--text2);max-width:680px;margin:-25px auto 38px" id="utxoDesc">Сейфы для BTC и LTC работают в настольном приложении AnchorVaultCoin, без своего узла и без посредников. Деньги остаются в сети Bitcoin или Litecoin — под вашими ключами. На время запуска вклад в один сейф ограничен: 0.001–0.01 BTC или 0.1–10 LTC.</p>
-    <div class="grid grid3">
+    <div class="grid grid4">
       <div class="card"><div class="icon">₿</div><h3 id="utxo1Title">Вывод в два шага</h3><p id="utxo1Desc">Сначала вывод начинается, затем идёт ожидание (1, 3 или 7 суток — по уровню сейфа), и только потом деньги уходят. За это время вывод можно отменить. На уровне FORTRESS вывод подтверждается ещё и бумажной фразой revault.</p></div>
       <div class="card"><div class="icon">🔑</div><h3 id="utxo2Title">Кошелёк по своей фразе</h3><p id="utxo2Desc">Входите по фразе своего кошелька — Trust, Exodus, Sparrow и других. Одна фраза восстанавливает кошельки Ethereum, Bitcoin и Litecoin.</p></div>
       <div class="card"><div class="icon">🛡</div><h3 id="utxo3Title">Сторож и отмена</h3><p id="utxo3Desc">Если вывод начал не владелец, приложение (пока оно открыто) само отменит его заранее подписанной отменой и вернёт деньги в сейф.</p></div>
+      <div class="card"><div class="icon">🚨</div><h3 id="utxo4Title">Резервный адрес</h3><p id="utxo4Desc">Без него сейф BTC или LTC не открыть. При опасности одной кнопкой деньги сейфа уйдут на ваш резервный адрес — комиссия проекта 10 %. Поменять адрес можно только через 7 дней ожидания.</p></div>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px"><div style="flex:1 1 140px;text-align:center;padding:16px 10px;border:1px solid rgba(212,175,55,.35);border-radius:14px;background:rgba(212,175,55,.06)"><div style="font-size:2rem;font-weight:800;color:var(--gold,#d4af37);line-height:1.1">2 034</div><div id="utxoS1" style="font-size:.82rem;color:var(--text2);margin-top:6px"></div></div><div style="flex:1 1 140px;text-align:center;padding:16px 10px;border:1px solid rgba(212,175,55,.35);border-radius:14px;background:rgba(212,175,55,.06)"><div style="font-size:2rem;font-weight:800;color:var(--gold,#d4af37);line-height:1.1">23/23</div><div id="utxoS2" style="font-size:.82rem;color:var(--text2);margin-top:6px"></div></div><div style="flex:1 1 140px;text-align:center;padding:16px 10px;border:1px solid rgba(212,175,55,.35);border-radius:14px;background:rgba(212,175,55,.06)"><div style="font-size:2rem;font-weight:800;color:var(--gold,#d4af37);line-height:1.1">0</div><div id="utxoS3" style="font-size:.82rem;color:var(--text2);margin-top:6px"></div></div><div style="flex:1 1 140px;text-align:center;padding:16px 10px;border:1px solid rgba(212,175,55,.35);border-radius:14px;background:rgba(212,175,55,.06)"><div style="font-size:2rem;font-weight:800;color:var(--gold,#d4af37);line-height:1.1">1 · 3 · 7</div><div id="utxoS4" style="font-size:.82rem;color:var(--text2);margin-top:6px"></div></div></div>
     <p style="text-align:center;margin-top:26px"><a href="https://github.com/anchorvaultcoin-hash/anchor-vault-frontend/tree/desktop-downloads" target="_blank" rel="noopener noreferrer" class="btn ghost" id="utxoDl">⬇️ Скачать приложение — Windows, macOS, Linux</a></p>
@@ -634,7 +635,7 @@ Android (v1.2.0):
       utxoDesc:"Сейфы для BTC и LTC работают в настольном приложении AnchorVaultCoin, без своего узла и без посредников. Деньги остаются в сети Bitcoin или Litecoin — под вашими ключами. На время запуска вклад в один сейф ограничен: 0.001–0.01 BTC или 0.1–10 LTC.",
       utxo1Title:"Вывод в два шага", utxo1Desc:"Сначала вывод начинается, затем идёт ожидание (1, 3 или 7 суток — по уровню сейфа), и только потом деньги уходят. За это время вывод можно отменить. На уровне FORTRESS вывод подтверждается ещё и бумажной фразой revault.",
       utxo2Title:"Кошелёк по своей фразе", utxo2Desc:"Входите по фразе своего кошелька — Trust, Exodus, Sparrow и других. Одна фраза восстанавливает кошельки Ethereum, Bitcoin и Litecoin.",
-      utxo3Title:"Сторож и отмена", utxo3Desc:"Если вывод начал не владелец, приложение (пока оно открыто) само отменит его заранее подписанной отменой и вернёт деньги в сейф.",
+      utxo3Title:"Сторож и отмена", utxo3Desc:"Если вывод начал не владелец, приложение (пока оно открыто) само отменит его заранее подписанной отменой и вернёт деньги в сейф.", utxo4Title:"Резервный адрес", utxo4Desc:"Без него сейф BTC или LTC не открыть. При опасности одной кнопкой деньги сейфа уйдут на ваш резервный адрес — комиссия проекта 10 %. Поменять адрес можно только через 7 дней ожидания.",
       utxoDl:"⬇️ Скачать приложение — Windows, macOS, Linux",
       dlNew:"Все файлы, архив для Windows без установки и контрольные суммы SHA-256 — страница загрузки",
       dlKey:"Ключ подписи выпусков (Ed25519):", vfDesk:"Контрольные суммы SHA-256 — Windows · macOS · Linux", vfSig:"Список файлов выпуска подписан ключом Creator (Ed25519): SHA256SUMS и SHA256SUMS.sig — на странице загрузки.", vfFull:"Все контрольные суммы: CHECKSUMS.txt",
@@ -710,7 +711,7 @@ Android (v1.2.0):
       utxoDesc:"BTC and LTC vaults run in the AnchorVaultCoin desktop app, with no node of your own and no middlemen. The money stays on the Bitcoin or Litecoin network — under your keys. During launch one vault holds 0.001–0.01 BTC or 0.1–10 LTC.",
       utxo1Title:"Two-step withdrawal", utxo1Desc:"A withdrawal is started, then there is a wait (1, 3 or 7 days depending on the vault level), and only then the money leaves. During the wait the withdrawal can be cancelled. At the FORTRESS level a withdrawal is also confirmed with the paper revault phrase.",
       utxo2Title:"Your own wallet phrase", utxo2Desc:"Sign in with your wallet phrase — Trust, Exodus, Sparrow and others. One phrase restores your Ethereum, Bitcoin and Litecoin wallets.",
-      utxo3Title:"Watcher and cancel", utxo3Desc:"If someone other than the owner starts a withdrawal, the app (while it is open) cancels it by itself with a pre-signed cancel and returns the money to the vault.",
+      utxo3Title:"Watcher and cancel", utxo3Desc:"If someone other than the owner starts a withdrawal, the app (while it is open) cancels it by itself with a pre-signed cancel and returns the money to the vault.", utxo4Title:"Reserve address", utxo4Desc:"A BTC or LTC vault cannot be opened without one. In an emergency, one button sends the vault’s money to your reserve address — the project fee is 10%. Changing the address takes a 7-day wait.",
       utxoDl:"⬇️ Download the app — Windows, macOS, Linux",
       dlNew:"All files, a no-install Windows archive and SHA-256 checksums — download page",
       dlKey:"Release signing key (Ed25519):", vfDesk:"SHA-256 checksums — Windows · macOS · Linux", vfSig:"The list of release files is signed by the Creator (Ed25519): SHA256SUMS + SHA256SUMS.sig on the download page.", vfFull:"All checksums: CHECKSUMS.txt",
@@ -784,7 +785,7 @@ Android (v1.2.0):
       utxoDesc:"BTC 和 LTC 保险库在 AnchorVaultCoin 桌面应用中运行，无需自建节点，也没有中间人。资金留在比特币或莱特币网络上——由您的密钥掌控。启动期间单个保险库限额为 0.001–0.01 BTC 或 0.1–10 LTC。",
       utxo1Title:"两步提款", utxo1Desc:"先发起提款，然后等待（按保险库级别为 1、3 或 7 天），之后资金才会转出。等待期间可以取消提款。FORTRESS 级别的提款还需用纸上的 revault 助记词确认。",
       utxo2Title:"用自己的钱包助记词", utxo2Desc:"用您钱包的助记词登录——Trust、Exodus、Sparrow 等。一个助记词即可恢复以太坊、比特币和莱特币钱包。",
-      utxo3Title:"守护与取消", utxo3Desc:"如果不是所有者发起了提款，应用（在运行时）会用预签名的取消交易自动撤销，并把资金退回保险库。",
+      utxo3Title:"守护与取消", utxo3Desc:"如果不是所有者发起了提款，应用（在运行时）会用预签名的取消交易自动撤销，并把资金退回保险库。", utxo4Title:"备用地址", utxo4Desc:"没有备用地址就无法开设 BTC 或 LTC 保险库。遇到危险时，一键即可把保险库的资金转到您的备用地址——项目手续费为 10%。更换地址需等待 7 天。",
       utxoDl:"⬇️ 下载应用 — Windows、macOS、Linux",
       dlNew:"全部文件、免安装的 Windows 压缩包和 SHA-256 校验和——下载页面",
       dlKey:"版本签名密钥（Ed25519）：", vfDesk:"SHA-256 校验和 — Windows · macOS · Linux", vfSig:"版本文件列表由 Creator 签名（Ed25519）：SHA256SUMS 和 SHA256SUMS.sig 见下载页面。", vfFull:"全部校验和：CHECKSUMS.txt",
@@ -994,7 +995,7 @@ Android (v1.2.0):
     if(t.ancrTitleText) setText('ancrTitleText', t.ancrTitleText);
     if(t.ancrContractText) setText('ancrContractText', t.ancrContractText);
     // Видео, Bitcoin и Litecoin, факты, лимиты
-    ['heroPainTxt','heroBtnTest','heroPainLink','videoTitle','utxoS1','utxoS2','utxoS3','utxoS4','utxoDesc','utxo1Title','utxo1Desc','utxo2Title','utxo2Desc','utxo3Title','utxo3Desc','utxoDl','dlNew','dlKey','vfDesk','vfSig','vfFull',
+    ['heroPainTxt','heroBtnTest','heroPainLink','videoTitle','utxoS1','utxoS2','utxoS3','utxoS4','utxoDesc','utxo1Title','utxo1Desc','utxo2Title','utxo2Desc','utxo3Title','utxo3Desc','utxo4Title','utxo4Desc','utxoDl','dlNew','dlKey','vfDesk','vfSig','vfFull',
      'teamTitle','teamDesc','teamRole','contactTitle','contactNote','factsTitle','factSiteL','factTokL','factTok','factNetL','factNet','factNet2','factAuditL','factAudit','factAuditLink','factResL','factNotAff','fLimits']
       .forEach(function(k){ if(t[k]) setText(k, t[k]); });
     if(t.utxoTitle1) setGold('utxoTitle', t.utxoTitle1, t.utxoTitle2);
