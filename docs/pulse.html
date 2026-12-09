@@ -655,7 +655,7 @@ async function quorumGuard(){
     // а подменённый узел мог бы отвечать «из другого времени».
     const heights = (await Promise.all(pool.map(r => r.p.getBlockNumber().catch(() => null)))).filter(h => Number.isFinite(h));
     // Ни один узел не назвал высоту — общий блок не выбрать: это не сверка, а «без сверки».
-    if(!heights.length){ log(t('lg_q_answered'),'warning'); return await cdlg(t('qg_title'), t('qg_unconfirmed')); }
+    if(!heights.length){ log(t('lg_q_noheight'),'warning'); return await cdlg(t('qg_title'), t('qg_unconfirmed')); }
     // Общий блок — самый ранний из названных: его прочитают все узлы, кроме отставших (их ответ не засчитается).
     const tag = Math.min(...heights);
     const results = await Promise.all(pool.map(async r => {
@@ -743,6 +743,7 @@ const I18N = {
   t_conn_err:{ru:"Ошибка подключения: ",en:"Connection error: ",zh:"连接错误："},
   lg_q_one:{ru:"Сверка данных: доступен всего один узел",en:"Data check: only one node available",zh:"数据核对：仅有一个可用节点"},
   lg_q_answered:{ru:"Сверка данных: ответил только один узел",en:"Data check: only one node responded",zh:"数据核对：仅一个节点响应"},
+  lg_q_noheight:{ru:"Сверка данных: ни один узел не назвал номер блока",en:"Data check: no node reported a block number",zh:"数据核对：没有节点报告区块高度"},
   lg_q_mismatch:{ru:"Сверка данных: РАСХОЖДЕНИЕ между узлами — подпись остановлена",en:"Data check: NODES DISAGREE — signing stopped",zh:"数据核对：节点数据不一致 — 已停止签名"},
   lg_q_pre:{ru:"Сверка данных: ",en:"Data check: ",zh:"数据核对："},
   lg_tok_fail:{ru:"Не удалось получить список токенов из сети: ",en:"Could not load the token list from the network: ",zh:"无法从网络获取代币列表："},
