@@ -19,7 +19,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 - Levels: SAFE, VAULT, FORTRESS — deposit fee 0.5 / 1.5 / 2 %, withdrawal lock after opening up to 0 / 72 / 168 hours. Normal withdrawal fee 0.5 %.
 - Emergency exits: early closure (5 %), withdrawal to the backup address (10 %), withdrawal to any address with the Emergency key (15 %), instant withdrawal without keys to the emergency address only (20 %).
 - A vault can be transferred to another owner inside the contract; the funds never leave the contract.
-- ANCR is not required to open a vault: a vault opens in any supported token and fees are taken in that same token. From fees and penalties on ANCR vaults, 20 % is burned and 35 % goes to the reward pool for welcome bonuses; the Creator cannot withdraw the reward pool. There is no governance or voting. ANCR is not an investment product.
+- ANCR is not required to open a vault: a vault opens in any supported token and fees are taken in that same token. From all fees on ANCR vaults, 20 % is burned and 35 % goes to the reward pool for welcome bonuses; the Creator cannot withdraw the reward pool. There is no governance or voting. ANCR is not an investment product.
 
 ## How the Bitcoin / Litecoin vault works
 
@@ -64,7 +64,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 - Уровни SAFE, VAULT, FORTRESS: комиссия пополнения 0,5 / 1,5 / 2 %, вывод закрыт после открытия до 0 / 72 / 168 часов. Комиссия обычного вывода 0,5 %.
 - Аварийные выводы: досрочное закрытие (5 %), на резервный адрес (10 %), на любой адрес с аварийным ключом (15 %), мгновенный вывод без ключей только на аварийный адрес (20 %).
 - Сейф можно передать другому владельцу внутри контракта: средства при этом не покидают контракт.
-- Для открытия сейфа ANCR не нужен: сейф открывается в любом поддерживаемом токене, комиссия берётся в том же токене. Из комиссий и штрафов по сейфам в ANCR 20 % сжигается, 35 % идёт в пул приветственных бонусов; вывести его Creator не может. Голосования и управления токеном нет. ANCR — не инвестиционный продукт.
+- Для открытия сейфа ANCR не нужен: сейф открывается в любом поддерживаемом токене, комиссия берётся в том же токене. Из всех комиссий по сейфам в ANCR 20 % сжигается, 35 % идёт в пул приветственных бонусов; вывести его Creator не может. Голосования и управления токеном нет. ANCR — не инвестиционный продукт.
 
 ## Как устроен сейф Bitcoin / Litecoin
 
