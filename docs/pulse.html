@@ -2306,7 +2306,7 @@ window.openKW=window.swPickAddr=async function(targetId,label){
       const wl=await window.SecureWallet.listWallets();
       let btns='';
       if(wl.wallets&&wl.wallets.length>0){
-        btns=wl.wallets.map(w=>`<button class="btn btnsm btnbl mono" style="font-size:10.5px" onclick="kwUse('${w.address}')">${w.walletId}: ${sh(w.address,10,8)}</button>`).join('');
+        btns=wl.wallets.filter(w=>w&&/^0x[0-9a-fA-F]{40}$/.test(String(w.address))).map(w=>`<button class="btn btnsm btnbl mono" style="font-size:10.5px" data-a="${E(w.address)}" onclick="kwUse(this.dataset.a)">${E(w.walletId)}: ${E(sh(w.address,10,8))}</button>`).join('');
       }
       $('kwz-body').innerHTML=`
         <div class="nc nci mb3">Выберите кошелёк для поля «${E(KW_LABEL||'')}»</div>
@@ -2394,6 +2394,8 @@ window.kwMM=async function(){
     await ethP().request({method:'wallet_requestPermissions',params:[{eth_accounts:{}}]}).catch(()=>{});
     accs=await ethP().request({method:'eth_accounts'});
   }catch(e){accs=[];}
+  // Ответ кошелька-расширения — внешние данные: берём только адреса формата 0x+40 знаков.
+  accs=(Array.isArray(accs)?accs:[]).filter(a=>typeof a==='string'&&/^0x[0-9a-fA-F]{40}$/.test(a));
   if(!accs||!accs.length){
     $('kwz-body').innerHTML=`<div class="nc ncw mb3">${t('kw_mm_none')}</div><div class="nc nci mb3" style="font-size:10.5px">${t('kw_mm_hint')}</div><button class="btn btnsm btnbl" onclick="kwChoose()">${t('btn_back')}</button>`;
     return;
@@ -2401,7 +2403,7 @@ window.kwMM=async function(){
   $('kwz-body').innerHTML=`
     <div style="font-size:11px;color:#94a3b8;margin-bottom:8px">${t('kw_mm_pick')}</div>
     <div style="display:flex;flex-direction:column;gap:6px">
-      ${accs.map(a=>`<button class="btn btnsm btnbl mono" style="font-size:10.5px" onclick="kwUse('${a}')">${sh(a,10,8)}</button>`).join('')}
+      ${accs.map(a=>`<button class="btn btnsm btnbl mono" style="font-size:10.5px" data-a="${E(a)}" onclick="kwUse(this.dataset.a)">${E(sh(a,10,8))}</button>`).join('')}
     </div>
     <div class="nc nci mt3" style="font-size:10px">${t('kw_mm_hint')}</div>
     <button class="btn btnsm mt2" onclick="kwChoose()">${t('btn_back')}</button>`;
