@@ -654,7 +654,10 @@ async function quorumGuard(){
     // Все узлы читают один и тот же блок: иначе соседние блоки дают ложное расхождение,
     // а подменённый узел мог бы отвечать «из другого времени».
     const heights = (await Promise.all(pool.map(r => r.p.getBlockNumber().catch(() => null)))).filter(h => Number.isFinite(h));
-    const tag = heights.length >= 2 ? Math.min(...heights) : 'latest';
+    // Ни один узел не назвал высоту — общий блок не выбрать: это не сверка, а «без сверки».
+    if(!heights.length){ log(t('lg_q_answered'),'warning'); return await cdlg(t('qg_title'), t('qg_unconfirmed')); }
+    // Общий блок — самый ранний из названных: его прочитают все узлы, кроме отставших (их ответ не засчитается).
+    const tag = Math.min(...heights);
     const results = await Promise.all(pool.map(async r => {
       try{
         const c  = new ethers.Contract(C.CONTRACT, ABI, r.p), o = { blockTag: tag };
@@ -747,6 +750,7 @@ const I18N = {
   lg_rpc_pool:{ru:"Сверка данных: подключено узлов — ",en:"Data check: nodes connected — ",zh:"数据核对：已连接节点数 — "},
   t_addr_copied:{ru:"Адрес кошелька скопирован",en:"Wallet address copied",zh:"钱包地址已复制"},
   t_ctr_copied:{ru:"Адрес контракта скопирован",en:"Contract address copied",zh:"合约地址已复制"},
+  t_copy_failed:{ru:"Не удалось скопировать — выделите текст и скопируйте вручную",en:"Could not copy — select the text and copy it manually",zh:"无法复制——请选中文本并手动复制"},
   t_no_wallet:{ru:"Установите кошелёк или запустите в приложении",en:"Install a wallet or open in the app",zh:"请安装钱包或在应用中打开"},
   t_bad_addr:{ru:"Неверный адрес",en:"Invalid address",zh:"地址无效"},
   t_not_own:{ru:"Нельзя свой адрес",en:"Cannot use your own address",zh:"不能使用自己的地址"},
@@ -1883,8 +1887,14 @@ async function txc(name,p,details){
   }
 }
 
-function cpA(){if(!S.user)return;navigator.clipboard?.writeText(S.user);toast(t('t_addr_copied'),'success',1500);}
-function cpC(){navigator.clipboard?.writeText(C.CONTRACT);toast(t('t_ctr_copied'),'success',1500);}
+// Копирование: «скопировано» — только когда буфер обмена действительно принял текст; иначе — честное предупреждение.
+async function copyTxt(text, okKey){
+  try{ if(!navigator.clipboard||!navigator.clipboard.writeText) throw new Error('clipboard'); await navigator.clipboard.writeText(String(text)); toast(t(okKey||'t_copied'),'success',1500); return true; }
+  catch(e){ toast(t('t_copy_failed'),'warning',6000); return false; }
+}
+window.copyTxt=copyTxt;
+function cpA(){if(!S.user)return;copyTxt(S.user,'t_addr_copied');}
+function cpC(){copyTxt(C.CONTRACT,'t_ctr_copied');}
 function togCon(){const c=$('con'),a=$('ca');c.classList.toggle('exp');a.textContent=c.classList.contains('exp')?'▼':'▲';$('cl').style.display=c.classList.contains('exp')?'block':'none';}
 
 /* ================================================================
@@ -2902,7 +2912,7 @@ window.trMode=function(m){
 };
 window.trCopyPayload=function(){
   const el=$('tr-payload'); if(!el||!el.value)return;
-  navigator.clipboard.writeText(el.value).then(()=>toast(t('t_copied'),'success')).catch(()=>{});
+  copyTxt(el.value,'t_copied');
 };
 window.dTr=async function(vid){
   const to=($('tto')?.value||'').trim(),nm=($('tnm')?.value||'').trim(),nr=($('tnr')?.value||'').trim(),dl=$('tdl')?.value,sig=($('tsg')?.value||'').trim();
@@ -3063,7 +3073,7 @@ async function rSign(){
           <div class="st mb2"><div class="stl">Подпись (hex) — скопируйте в поле операции</div>
             <div class="flex gap2 mt1 items-start">
               <pre id="sout" class="code flex-1"></pre>
-              <button class="btn btnxs" onclick="navigator.clipboard.writeText(document.getElementById('sout').textContent);toast(t('t_copied'),'success',1500)">📋</button>
+              <button class="btn btnxs" onclick="copyTxt(document.getElementById('sout').textContent,'t_copied')">📋</button>
             </div>
           </div>
           <div class="st"><div class="stl">Typed data (для проверки)</div><pre id="std" class="code mt1" style="max-height:160px;overflow-y:auto"></pre></div>
@@ -3629,7 +3639,7 @@ window.trSignAccept=async function(){
 
 window.trCopyAccept=function(){
   const el=$('acc-out'); if(!el||!el.value)return;
-  navigator.clipboard.writeText(el.value).then(()=>toast(t('t_copied'),'success')).catch(()=>{});
+  copyTxt(el.value,'t_copied');
 };
 
 async function rTrAccept(){
