@@ -25,6 +25,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 
 - Built on Taproot and pre-signed transactions. A withdrawal has two steps with a waiting period (1, 3 or 7 days by level); during the wait it can be cancelled. The app's watcher cancels a withdrawal started by anyone other than the owner.
 - No own node and no intermediaries: the app works through public block explorers (for Bitcoin it cross-checks two of them).
+- Reserve address: a BTC or LTC vault cannot be opened without one. In an emergency one button sends the vault’s money to it; the project fee for this is 10%. The reserve address can be changed only after a 7-day wait; vaults already opened send to the address set when they were opened.
 
 ## Apps
 
@@ -70,6 +71,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 
 - Taproot и заранее подписанные транзакции. Вывод в два шага с ожиданием (1, 3 или 7 суток по уровню); за время ожидания вывод можно отменить. Сторож приложения сам отменяет вывод, начатый не владельцем.
 - Без своего узла и без посредников: приложение работает через публичные обозреватели блоков (для Bitcoin сверяет два источника).
+- Резервный адрес: без него сейф BTC или LTC не открыть. При опасности одной кнопкой деньги сейфа уходят на него; комиссия проекта за это — 10 %. Поменять адрес можно только через 7 дней ожидания; уже открытые сейфы выводят на адрес, заданный при их открытии.
 
 ## Приложения
 
