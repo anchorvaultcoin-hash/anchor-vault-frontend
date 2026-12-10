@@ -1,14 +1,6 @@
 [
   {
     "source": "CoinDesk",
-    "title": "Bitcoin stolen from Binance tops Tesla’s holdings and is over twice El Salvador’s reserve",
-    "link": "https://www.coindesk.com/markets/2026/10/31/bitcoin-stolen-from-binance-tops-tesla-s-holdings-and-is-over-twice-el-salvador-s-reserve",
-    "date": "Sat, 31 Oct 2026 05:01:32 +0000",
-    "collected": "2026-10-31",
-    "used": false
-  },
-  {
-    "source": "CoinDesk",
     "title": "Experts divided over Binance hack asset freezes, warn recovery is another matter",
     "link": "https://www.coindesk.com/business/2026/10/30/experts-divided-over-binance-hack-asset-freezes-warn-recovery-is-another-matter",
     "date": "Fri, 30 Oct 2026 19:55:00 +0000",
@@ -1597,6 +1589,14 @@
     "link": "https://decrypt.co/384859/binance-hack-pushed-crypto-up-the-agenda-says-global-watchdog-fatf",
     "date": "Wed, 09 Dec 2026 12:06:00 +0000",
     "collected": "2026-12-09",
+    "used": false
+  },
+  {
+    "source": "Decrypt",
+    "title": "Another $24M of Irish Drug Dealer's 'Lost' Bitcoin Moves to Coinbase",
+    "link": "https://decrypt.co/384944/another-24m-of-irish-drug-dealers-lost-bitcoin-moves-to-coinbase",
+    "date": "Thu, 10 Dec 2026 14:02:20 +0000",
+    "collected": "2026-12-10",
     "used": false
   }
 ]
