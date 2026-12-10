@@ -43,7 +43,10 @@
   }
   window.__fatal=show;
   window.addEventListener('error',function(e){
-    if(e.target&&e.target!==window&&e.target.src){ show('RESOURCE','не загрузился: '+e.target.src); return; }
+    // Картинки, стили и шрифты чужих окон (WalletConnect) — не ошибки пульта: окно на экран не выводим.
+    if(e.target&&e.target!==window){ if(e.target.tagName==='SCRIPT'&&e.target.src) show('RESOURCE','не загрузился: '+e.target.src); return; }
+    // Пустое событие без текста и файла (чужой скрипт, расширение браузера) ничего не объясняет — пропускаем.
+    if(!e.message&&!e.filename&&!e.error) return;
     show('JS',(e.message||'ошибка')+' @ '+(e.filename||'?')+':'+(e.lineno||0));
   },true);
   window.addEventListener('unhandledrejection',function(e){
