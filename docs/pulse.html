@@ -85,6 +85,7 @@ html,body{background:#0b0d11;color:#e2e8f0;font-family:'Space Grotesk',system-ui
 .nl img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .nl-t{font-size:11.5px;font-weight:700;letter-spacing:.04em;line-height:1.2}
 .nl-s{font-size:9.5px;color:#94a3b8;font-weight:400}
+.xcl{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:8px;border:1px solid #2a3347;background:#1a2030;color:#cbd5e1;font-size:16px;line-height:1;cursor:pointer}.xcl:hover{background:#243047;color:#fff}
 .ns{padding:5px 8px 1px;font-size:8.5px;font-weight:700;color:#7c8aa0;letter-spacing:.1em;text-transform:uppercase}
 .ni{display:flex;align-items:center;gap:7px;padding:6px 9px;margin:1px 5px;border-radius:7px;font-size:12px;font-weight:500;color:#94a3b8;cursor:pointer;transition:all .13s}
 .ni:hover{background:#1f2637;color:#e2e8f0}
@@ -308,8 +309,9 @@ pre.code{font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,'Rob
 
 <!-- Confirm modal -->
 <div id="cm" class="mbg">
-  <div class="mbox cg">
-    <div id="cmt" style="font-weight:700;font-size:13px;color:#d4a843;margin-bottom:8px"></div>
+  <div class="mbox cg" style="position:relative">
+    <button class="xcl" id="cmx" aria-label="✕">✕</button>
+    <div id="cmt" style="font-weight:700;font-size:13px;color:#d4a843;margin:0 34px 8px 0"></div>
     <div id="cmb" style="font-size:11.5px;color:#94a3b8;margin-bottom:14px;line-height:1.6"></div>
     <div class="flex justify-end gap2">
       <button class="btn btnsm" id="cmn">Отмена</button>
@@ -708,7 +710,10 @@ const I18N = {
   nav_home:{ru:"Главная",en:"Home",zh:"主页"},
   nav_open:{ru:"Открыть сейф",en:"Open a vault",zh:"开设保险库"},
   nav_ops:{ru:"Мой сейф",en:"My vault",zh:"我的保险箱"},
-  nav_emergency:{ru:"Аварийный",en:"Emergency",zh:"紧急"},
+  nav_emergency:{ru:"Аварийный вывод",en:"Emergency withdrawal",zh:"紧急提款"},
+  em_eth_title:{ru:"Сейфы Ethereum — аварийный вывод",en:"Ethereum vaults — emergency withdrawal",zh:"以太坊保险库——紧急提款"},
+  em_eth_none:{ru:"Активных сейфов Ethereum нет.",en:"No active Ethereum vaults.",zh:"没有活动的以太坊保险库。"},
+  em_eth_nowallet:{ru:"Кошелёк Ethereum не подключён — сейфы Ethereum не видны.",en:"The Ethereum wallet is not connected, so Ethereum vaults cannot be shown.",zh:"以太坊钱包未连接，无法显示以太坊保险库。"},
   nav_settings:{ru:"Настройки сейфа",en:"Vault settings",zh:"保险箱设置"},
   nav_reserve:{ru:"Аварийный адрес",en:"Emergency address",zh:"紧急地址"},
   nav_faq:{ru:"FAQ",en:"FAQ",zh:"常见问题"},
@@ -900,6 +905,10 @@ const I18N = {
   key_main:{ru:"Рабочий ключ",en:"Everyday key",zh:"日常密钥"},
   key_backup:{ru:"Запасной ключ",en:"Backup key",zh:"备用密钥"},
   open_keys_warn:{ru:"Сохраните оба ключа! Без них операции с сейфом невозможны.",en:"Save both keys! Without them no vault operation is possible.",zh:"请保存两把密钥！否则无法对保险箱进行任何操作。"},
+  open_unverified:{ru:"Не удалось проверить заранее: {list}. Контракт проверит это сам и откажет, если что-то не так.",en:"Could not be pre-checked: {list}. The contract checks it itself and rejects the operation if something is wrong.",zh:"无法预先检查：{list}。合约会自行检查，不符合时会拒绝该操作。"},
+  chk_emerg:{ru:"аварийный адрес",en:"emergency address",zh:"紧急地址"},
+  chk_support:{ru:"поддержка токена",en:"token support",zh:"代币支持"},
+  chk_balance:{ru:"баланс и разрешение",en:"balance and allowance",zh:"余额与授权"},
   lbl_where:{ru:"Куда",en:"To",zh:"转至"},
   em_early_short:{ru:"Досрочное закрытие",en:"Early closure",zh:"提前关闭"},
   em_recover_short:{ru:"Вывод на аварийный адрес",en:"Withdraw to emergency address",zh:"提取至紧急地址"},
@@ -1662,11 +1671,22 @@ async function syncChainTokensInner(force){
   if(fresh.length){
     const names = fresh.map(m => m.symbol).join(', ');
     log('Контракт принимает новый токен: '+names,'success');
-    fresh.forEach(m => notify('token','Новый токен в контракте',
+    // Сообщаем только о токене, добавленном ПОСЛЕ того, как устройство уже видело список:
+    // отметки «видели» живут отдельно от уведомлений (кнопка «Очистить» их не стирает),
+    // при первом запуске всё найденное записывается молча.
+    const seen = tokSeenGet(), first = seen === null, known2 = new Set(seen || []);
+    const news = first ? [] : fresh.filter(m => !known2.has(String(m.address).toLowerCase()));
+    tokSeenSet([...known2, ...Object.keys(CHAIN_TOKENS).map(a => String(a).toLowerCase())]);
+    news.forEach(m => notify('token','Новый токен в контракте',
       m.symbol+' · '+m.decimals+' знаков · '+sh(m.address,8,6), 'tok:'+m.address));
-    try{ showNewTokenBanner(fresh); }catch(e){}
+    if(news.length){ try{ showNewTokenBanner(news); }catch(e){} }
+  } else if(tokSeenGet() === null){
+    tokSeenSet(Object.keys(CHAIN_TOKENS).map(a => String(a).toLowerCase()));
   }
 }
+const LS_TOKSEEN = 'av45.tokseen';
+function tokSeenGet(){ try{ const v = localStorage.getItem(LS_TOKSEEN); return v === null ? null : (JSON.parse(v) || []); }catch(e){ return []; } }
+function tokSeenSet(a){ try{ localStorage.setItem(LS_TOKSEEN, JSON.stringify([...new Set(a)].slice(-300))); }catch(e){} }
 
 /* Плашка о новых токенах — висит поверх интерфейса, пока не закроют. */
 function showNewTokenBanner(list){
@@ -1851,6 +1871,7 @@ function cdlg(title,body){
     $('cm').classList.add('show');
     $('cmy').onclick=()=>{$('cm').classList.remove('show');r(true);};
     $('cmn').onclick=()=>{$('cm').classList.remove('show');r(false);};
+    $('cmx').onclick=()=>{$('cm').classList.remove('show');r(false);};      // крестик — то же, что «Отмена»
   });
 }
 
@@ -2677,6 +2698,7 @@ window.doOpen=async function(){
   if(mk.toLowerCase()===rk.toLowerCase()){toast(t('t_keys_same'),'warning');return;}
   if(mk.toLowerCase()===S.user.toLowerCase()||rk.toLowerCase()===S.user.toLowerCase()){toast(t('t_keys_wallet'),'warning');return;}
   // SECURITY: ключи не должны совпадать с резервным адресом — иначе если резервный скомпрометирован, всё рушится разом
+  const unverified=[];          // что не удалось проверить заранее — покажем в окне подтверждения
   try{
     const em = await S.vlt.globalEmergency(S.user);
     // Контракт откажет в открытии сейфа, пока аварийный адрес не задан (NoEmergencySet).
@@ -2689,20 +2711,20 @@ window.doOpen=async function(){
     if(mk.toLowerCase()===em.toLowerCase()||rk.toLowerCase()===em.toLowerCase()){
       toast(t('t_keys_res'),'warning',6000);return;
     }
-  }catch(e){ log('globalEmergency: '+perr(e),'warning'); }
+  }catch(e){ log('globalEmergency: '+perr(e),'warning'); unverified.push(t('chk_emerg')); }
   let w;try{w=ethers.parseUnits(amt,tk.decimals);}catch{toast(t('t_bad_amt'),'warning');return;}
   if(w<ethers.parseUnits('0.01',tk.decimals)){toast(t('t_min_dep')+tk.symbol,'warning');return;}
   // проверка поддержки токена контрактом + баланс + allowance
   try{
     const sup=await S.vlt.supportedTokens(tk.address);
     if(!sup){toast(`${tk.symbol} не добавлен в контракт. Creator должен вызвать addSupportedToken.`,'warning',7000);return;}
-  }catch(e){log('supportedTokens: '+perr(e),'warning');}
+  }catch(e){log('supportedTokens: '+perr(e),'warning'); unverified.push(t('chk_support'));}
   const erc=new ethers.Contract(tk.address,ERC20,S.prov);
   try{
     const[bal,alw]=await Promise.all([erc.balanceOf(S.user),erc.allowance(S.user,C.CONTRACT)]);
     if(w>bal){toast(`Недостаточно ${tk.symbol}. Баланс: ${tr(fu(bal,tk.decimals))}`,'warning');return;}
     if(alw<w){toast(t('t_need_appr'),'warning');return;}
-  }catch(e){log(t('lg_bal_chk')+perr(e),'warning');}
+  }catch(e){log(t('lg_bal_chk')+perr(e),'warning'); unverified.push(t('chk_balance'));}
   const feeBps=[50n,150n,200n][lvl];
   const feeAmt=(w*feeBps)/10000n, netAmt=w-feeAmt;
   // Минимум вклада контракт хранит приватно, но задаёт его по фиксированной
@@ -2723,6 +2745,7 @@ window.doOpen=async function(){
       <div>${t('key_main')}: <code style="font-size:10px">${sh(mk,10,8)}</code></div>
       <div>${t('key_backup')}: <code style="font-size:10px">${sh(rk,10,8)}</code></div>
       <div class="nc ncw mt2">${t('open_keys_warn')}</div>
+      ${unverified.length?`<div class="nc ncw mt2">${E(t('open_unverified').replace('{list}',unverified.join(', ')))}</div>`:''}
     </div>`);
   if(!ok)return;
   const rc=await txc(t('t_open_vault_op'),()=>S.vlt.openVault(tk.address,{mainAuthKey:mk,recoveryAuthKey:rk,amount:w},lvl));
@@ -2996,8 +3019,9 @@ window.ercCustLoad=async function(){
     catch(e){ toast(t('t_tok_dec'),'warning',7000); $('ebal').textContent='—'; return; }
     d = Number(d);
     if(!Number.isFinite(d) || d < 0 || d > 36){ toast(t('t_tok_dec'),'warning',7000); return; }
-    const s = await erc.symbol().catch(()=>'TOKEN');
-    ERC_TOK={address:a,decimals:d,symbol:String(s).slice(0,12),isEth:false};
+    // Символ приходит из чужого контракта: оставляем буквы, цифры и . + - (как у токенов из контракта).
+    const s = String(await erc.symbol().catch(()=>'TOKEN')).replace(/[^\w\u0400-\u04FF.+-]/g,'').slice(0,12) || 'TOKEN';
+    ERC_TOK={address:a,decimals:d,symbol:s,isEth:false};
     log(`Кастомный токен: ${s} (${d} decimals)`,'info');
     await ercBal();
   }catch(e){toast(t('t_tok_read'),'warning');}
@@ -3222,8 +3246,8 @@ function notifRender(){
     box.innerHTML = '<div style="padding:18px 10px;text-align:center;color:#64748b;font-size:11px">Пока пусто</div>';
     return;
   }
-  box.innerHTML = list.map(n => `
-    <div style="display:flex;gap:8px;padding:8px;border-radius:8px;margin-bottom:4px;
+  box.innerHTML = list.map((n, i) => `
+    <div onclick="notifGo(${i})" style="cursor:pointer;display:flex;gap:8px;padding:8px;border-radius:8px;margin-bottom:4px;
       background:${n.unread ? 'rgba(212,168,67,.08)' : 'transparent'}">
       <span style="font-size:15px;line-height:1.2">${NOTIF_ICON[n.kind] || '•'}</span>
       <div style="flex:1;min-width:0">
@@ -3245,6 +3269,19 @@ window.notifPanelToggle = function(ev){
     notifRender();
     const list = notifGet(); list.forEach(n => n.unread = 0); notifSave(list); notifBadge();
   }
+};
+/* Нажатие на уведомление открывает то, о чём оно. */
+function notifRoute(n){
+  if(n.kind === 'transfer') return 'trin';
+  if(n.kind === 'deposit') return 'ops';
+  if(n.kind === 'token') return 'send';
+  return 'home';
+}
+window.notifRoute = notifRoute;
+window.notifGo = function(i){
+  const n = notifGet().slice().reverse()[i]; if(!n) return;
+  const p = $('notifPanel'); if(p) p.style.display = 'none';
+  route(notifRoute(n));
 };
 window.notifClear = function(){ notifSave([]); notifRender(); notifBadge(); };
 
@@ -3835,16 +3872,31 @@ if(!window.__sigTicker){
 /* ================================================================
    EMERGENCY
    ================================================================ */
+/* «Аварийный вывод»: сейфы Ethereum по всем токенам (есть — кнопки, нет — «нет»). */
 async function rEm(){
-  const p=$('page');
-  if(!S.user){p.innerHTML=nwc();return;}
-  S.vid=await S.vlt.activeVaultIdByToken(S.user,curTok().address).catch(()=>0n);
-  if(!S.vid||S.vid===0n){p.innerHTML=nvc();return;}
+  $('page').innerHTML=`<div style="max-width:540px;margin:0 auto;display:flex;flex-direction:column;gap:10px"><div id="em-eth"><div class="nc nci">…</div></div></div>`;
+  await rEmEth($('em-eth'));
+}
+let EM_TOK=null;                      // токен, чей сейф открыт на странице «Аварийный вывод»
+window.emPick=function(k){ EM_TOK=k; rEm(); };
+const emEthNote=(msg,btn)=>`<div class="card" style="border-color:rgba(91,163,201,.4)"><div class="ct mb2">⚡ ${E(t('em_eth_title'))}</div><div class="nc nci">${E(msg)}</div>${btn||''}</div>`;
+async function rEmEth(host){
+  const p=host||$('page');
+  if(!S.user){ p.innerHTML=emEthNote(t('em_eth_nowallet'),`<button class="btn btng btnsm mt2" onclick="connect()">${E(t('btn_connect'))}</button>`); return; }
+  // Сейфы — по всем токенам, а не только по выбранному: «нет» говорим лишь когда их нет совсем.
+  const vt=vaultTokens(), keys=Object.keys(vt);
+  const ids=await Promise.all(keys.map(k=>S.vlt.activeVaultIdByToken(S.user,vt[k].address).then(x=>x,()=>0n)));
+  const have=keys.filter((k,i)=>ids[i]&&ids[i]!==0n);
+  if(!have.length){ p.innerHTML=emEthNote(t('em_eth_none')); return; }
+  const key=have.includes(EM_TOK)?EM_TOK:(have.includes(S.selTok)?S.selTok:have[0]);
+  S.vid=ids[keys.indexOf(key)];
+  const chips=have.length>1?`<div class="flex gap2" style="flex-wrap:wrap">${have.map(k=>`<button class="btn btnxs ${k===key?'btng':''}" onclick="emPick('${E(k)}')">${E(vt[k].symbol)}</button>`).join('')}</div>`:'';
   const v=await ldV();
   const em=await S.vlt.globalEmergency(S.user).catch(()=>'—');
   const dl=Math.floor(Date.now()/1000)+3600;
   p.innerHTML=`
-    <div style="max-width:540px;margin:0 auto;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${chips}
       <div class="card" style="border-color:rgba(91,163,201,.4)">
         <div class="ch"><div class="ct">${t('em_title')}</div><span class="bdg bdg-w">${v.sym}</span></div>
         <div class="g2">
