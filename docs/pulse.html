@@ -1988,6 +1988,8 @@ async function wcConnect(){
   const prov=await EthProv.init({
     projectId:WC_PROJECT_ID,
     chains:[Number(C.CHAIN)||1],
+    optionalChains:[Number(C.CHAIN)||1],
+    optionalMethods:['eth_signTypedData_v4','eth_signTypedData'],
     showQrModal:true,
     metadata:{name:'AnchorVaultCoin Pulse',description:'Non-custodial vault panel',url:location.origin,icons:[]}
   });
@@ -2526,7 +2528,7 @@ async function rHome(){
     // Пополнение сейфа: сравниваем с прошлым визитом. Депозит мог сделать
     // и другой человек — пользователь узнает об этом сразу.
     try{
-      vaultRows.forEach(r => notifCheckGrowth('deposit','vault:'+r.key, r.amount,
+      vaultRows.forEach(r => notifCheckGrowth('deposit','vault:'+String(S.user).toLowerCase()+':'+r.key, r.amount,
         'Сейф пополнен · '+r.sym, r.dec));
     }catch(e){}
     const bEntries=await Promise.all(Object.keys(allT).map(async k=>{
@@ -2536,7 +2538,7 @@ async function rHome(){
     balRows=bEntries;
     // Пополнение кошелька по любому из токенов реестра.
     try{
-      balRows.forEach(r => notifCheckGrowth('wallet','bal:'+r.sym, r.bal,
+      balRows.forEach(r => notifCheckGrowth('wallet','bal:'+String(S.user).toLowerCase()+':'+r.sym, r.bal,
         'Пополнение кошелька · '+r.sym, r.dec));
     }catch(e){}
   }catch(e){log('home scan: '+perr(e),'warning');}
