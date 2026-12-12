@@ -1,0 +1,40 @@
+name: Hack news autopost (MAX + Telegram)
+
+on:
+  schedule:
+    - cron: "0 7 * * *"     # 10:00 МСК
+    - cron: "0 15 * * *"    # 18:00 МСК
+  workflow_dispatch: {}      # кнопка "Run workflow" для ручного запуска
+
+concurrency:
+  group: hack-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Pillow
+        run: pip install --quiet pillow
+
+      - name: Find news, draw card, publish
+        env:
+          MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
+          MAX_CHAT_ID: ${{ secrets.MAX_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
+        run: python3 bot/hack_bot.py
+
+      - name: Save state and mini-app feed
+        run: |
+          git config user.name "anchorvault-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add bot/hack_state.json docs/max/news.json 2>/dev/null || true
+          git diff --quiet --cached && exit 0
+          git commit -m "bot: hack news posted"
+          git pull --rebase --quiet
+          git push
