@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethereum Vault — ERC-20 Asset Protection | AnchorVaultCoin</title>
+<meta name="description" content="AnchorVaultCoin vaults on Ethereum: two independent Main and Recovery keys, time lock, emergency address and emergency withdrawal for ERC-20 tokens. Contract audited by Hexens.">
+<link rel="canonical" href="https://anchorvaultcoin.com/en/ethereum-vault/">
+<link rel="alternate" hreflang="ru" href="https://anchorvaultcoin.com/ethereum-vault/">
+<link rel="alternate" hreflang="en" href="https://anchorvaultcoin.com/en/ethereum-vault/">
+<link rel="alternate" hreflang="zh-Hans" href="https://anchorvaultcoin.com/zh/ethereum-vault/">
+<link rel="alternate" hreflang="x-default" href="https://anchorvaultcoin.com/en/ethereum-vault/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AnchorVaultCoin">
+<meta property="og:title" content="Ethereum Vault — ERC-20 Asset Protection | AnchorVaultCoin">
+<meta property="og:description" content="AnchorVaultCoin vaults on Ethereum: two independent Main and Recovery keys, time lock, emergency address and emergency withdrawal for ERC-20 tokens. Contract audited by Hexens.">
+<meta property="og:url" content="https://anchorvaultcoin.com/en/ethereum-vault/">
+<meta property="og:image" content="https://anchorvaultcoin.com/og-v2.png">
+<meta property="og:image:alt" content="AnchorVaultCoin">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Anchorvaultcoin">
+<link rel="icon" type="image/png" sizes="256x256" href="/favicon.png">
+<link rel="stylesheet" href="/css/v2.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Ethereum Vault — ERC-20 Asset Protection | AnchorVaultCoin", "description": "AnchorVaultCoin vaults on Ethereum: two independent Main and Recovery keys, time lock, emergency address and emergency withdrawal for ERC-20 tokens. Contract audited by Hexens.", "url": "https://anchorvaultcoin.com/en/ethereum-vault/", "inLanguage": "en", "isPartOf": {"@id": "https://anchorvaultcoin.com/#website"}, "publisher": {"@id": "https://anchorvaultcoin.com/#org"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AnchorVaultCoin", "item": "https://anchorvaultcoin.com/"}, {"@type": "ListItem", "position": 2, "name": "Ethereum Vault", "item": "https://anchorvaultcoin.com/en/ethereum-vault/"}]}}</script>
+</head>
+<body>
+<header class="v2h"><div class="container v2h-in">
+<a class="v2logo" href="/?lang=en"><img src="/img/brand-logo-96.webp" width="44" height="44" alt="AnchorVaultCoin"><span class="v2logo-t"><b>AnchorVaultCoin</b><small>Ethereum BTC/LTC</small></span></a>
+<button class="v2burger" id="v2burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="v2nav" id="v2nav">
+<a href="/?lang=en">Home</a>
+<div class="v2dd"><button type="button">Vaults</button><div class="v2ddm">
+<a href="/en/ethereum-vault/">Ethereum Vault</a><a href="/en/bitcoin-vault/">Bitcoin Vault</a><a href="/en/litecoin-vault/">Litecoin Vault</a><a href="/en/multi-asset-vault/">Multi-asset vault</a></div></div>
+<div class="v2dd"><button type="button">Security</button><div class="v2ddm">
+<a href="/en/security/">Two keys and protection</a><a href="/en/recovery/">Recovery and emergency address</a><a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Hexens report (PDF)</a></div></div>
+<a href="/en/ancr-token/">ANCR</a>
+<a href="/en/faq/">FAQ</a>
+<a href="https://anchorvaultcoin-hash.github.io/anchor-vault-blog/" target="_blank" rel="noopener noreferrer">Blog</a>
+<span class="v2langs"><a href="/ethereum-vault/" hreflang="ru" lang="ru">RU</a><a href="/en/ethereum-vault/" hreflang="en" lang="en" class=on>EN</a><a href="/zh/ethereum-vault/" hreflang="zh-Hans" lang="zh-Hans">ZH</a></span>
+<a href="/pulse.html" class="v2btn sm">🚀 Open control panel</a>
+</nav></div></header>
+<main class="container pg">
+<nav class="pg-crumbs" aria-label="breadcrumb"><a href="/?lang=en">AnchorVaultCoin</a> › <span>Ethereum Vault</span></nav>
+<header class="pg-hero v2box"><h1>Ethereum Vault — Additional Protection for ERC-20 Assets</h1><p class="v2lead">The AnchorVaultCoin smart contract on Ethereum mainnet keeps tokens in a vault that cannot be emptied with a stolen wallet alone.</p>
+<div class="v2row"><a class="v2btn" href="/pulse.html">🚀 Open control panel</a><a class="v2btn ghost" href="/?lang=en#download">⬇ Download the app</a></div></header>
+<section class="pg-sec v2box"><h2>How the Ethereum vault works</h2><p>Every vault operation needs two things: a transaction from your wallet and a signature from a separate authorization key (EIP-712). There are two keys: <b>Main</b> for everyday operations and <b>Recovery</b> for emergencies. Neither equals your wallet address.</p><ul class="v2ok"><li>A thief with only your wallet cannot withdraw without a key.</li><li>Signatures are bound to the chain, contract address, vault id, nonce and deadline, so they cannot be replayed.</li><li>Keys can be rotated with a Recovery key signature.</li></ul></section>
+<section class="pg-sec v2box" id="levels"><h2>Vault levels: SAFE, VAULT, FORTRESS</h2><ul class="v2ok"><li><b>SAFE</b> — withdraw, transfer and deposit without waiting.</li><li><b>VAULT</b> — withdrawals locked for a chosen time after opening, up to 72 hours.</li><li><b>FORTRESS</b> — withdrawals locked for up to 168 hours.</li></ul><p>The deposit fee depends on the level: 0.5%, 1.5% and 2%. A regular withdrawal costs 0.5%.</p></section>
+<section class="pg-sec v2box"><h2>Emergency address and emergency operations</h2><p>The emergency (backup) address is set in advance and can only be changed after a 7-day wait. Emergency operations send funds there:</p><ul class="v2ok"><li>Return to the emergency address with the Recovery key — 10% fee.</li><li>Withdraw to any address with the Recovery key — 15% fee.</li><li>Panic withdrawal without signatures — 80% goes straight to the emergency address, 20% fee.</li></ul></section>
+<section class="pg-sec v2box"><h2>Supported tokens</h2><p>The contract accepts ERC-20 tokens added by the Creator: ANCR, USDT, USDC, WETH, DAI and others. One vault holds one token; you can open several vaults.</p><dl class="pg-facts"><dt>Network</dt><dd>Ethereum (mainnet)</dd><dt>Vault contract</dt><dd><a href="https://etherscan.io/address/0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929#code" target="_blank" rel="noopener"><code>0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929</code></a></dd><dt>Audit</dt><dd><a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Hexens, 2026-08-10</a> — no critical or high issues, 2 medium fixed</dd></dl></section>
+<section class="pg-sec v2box"><h2>Read next</h2><div class="pg-rel"><a href="/en/ancr-token/">The ANCR token on Ethereum</a><a href="/en/security/">How the two keys work</a><a href="/en/recovery/">Emergency address and recovery</a><a href="/en/faq/">FAQ</a></div></section>
+</main>
+<footer class="pg-foot"><div class="container">
+<div class="v2logo"><img src="/img/brand-logo-96.webp" width="36" height="36" alt="" loading="lazy"><span class="v2logo-t"><b>AnchorVaultCoin</b><small>Ethereum BTC/LTC</small></span></div>
+<p>AnchorVaultCoin is a non-custodial vault for Ethereum, Bitcoin and Litecoin. Not an investment product; no returns are promised.</p>
+<p class="pg-flinks"><a href="https://github.com/anchorvaultcoin-hash" target="_blank" rel="noopener">GitHub</a><a href="https://t.me/AnchorVaultCoin" target="_blank" rel="noopener">Telegram</a><a href="https://x.com/Anchorvaultcoin" target="_blank" rel="noopener">X</a><a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Hexens</a><a href="mailto:info@anchorvaultcoin.com">info@anchorvaultcoin.com</a></p>
+</div></footer>
+<script>(function(){var b=document.getElementById('v2burger'),n=document.getElementById('v2nav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script>
+</body>
+</html>
