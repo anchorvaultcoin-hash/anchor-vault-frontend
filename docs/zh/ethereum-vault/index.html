@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>以太坊保险库 — ERC-20 资产保护 | AnchorVaultCoin</title>
+<meta name="description" content="AnchorVaultCoin 以太坊保险库：Main 与 Recovery 两把独立密钥、时间锁、紧急地址和 ERC-20 代币紧急提取。合约已通过 Hexens 审计。">
+<link rel="canonical" href="https://anchorvaultcoin.com/zh/ethereum-vault/">
+<link rel="alternate" hreflang="ru" href="https://anchorvaultcoin.com/ethereum-vault/">
+<link rel="alternate" hreflang="en" href="https://anchorvaultcoin.com/en/ethereum-vault/">
+<link rel="alternate" hreflang="zh-Hans" href="https://anchorvaultcoin.com/zh/ethereum-vault/">
+<link rel="alternate" hreflang="x-default" href="https://anchorvaultcoin.com/en/ethereum-vault/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AnchorVaultCoin">
+<meta property="og:title" content="以太坊保险库 — ERC-20 资产保护 | AnchorVaultCoin">
+<meta property="og:description" content="AnchorVaultCoin 以太坊保险库：Main 与 Recovery 两把独立密钥、时间锁、紧急地址和 ERC-20 代币紧急提取。合约已通过 Hexens 审计。">
+<meta property="og:url" content="https://anchorvaultcoin.com/zh/ethereum-vault/">
+<meta property="og:image" content="https://anchorvaultcoin.com/og-v2.png">
+<meta property="og:image:alt" content="AnchorVaultCoin">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Anchorvaultcoin">
+<link rel="icon" type="image/png" sizes="256x256" href="/favicon.png">
+<link rel="stylesheet" href="/css/v2.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "以太坊保险库 — ERC-20 资产保护 | AnchorVaultCoin", "description": "AnchorVaultCoin 以太坊保险库：Main 与 Recovery 两把独立密钥、时间锁、紧急地址和 ERC-20 代币紧急提取。合约已通过 Hexens 审计。", "url": "https://anchorvaultcoin.com/zh/ethereum-vault/", "inLanguage": "zh-Hans", "isPartOf": {"@id": "https://anchorvaultcoin.com/#website"}, "publisher": {"@id": "https://anchorvaultcoin.com/#org"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AnchorVaultCoin", "item": "https://anchorvaultcoin.com/"}, {"@type": "ListItem", "position": 2, "name": "以太坊保险库", "item": "https://anchorvaultcoin.com/zh/ethereum-vault/"}]}}</script>
+</head>
+<body>
+<header class="v2h"><div class="container v2h-in">
+<a class="v2logo" href="/?lang=zh"><img src="/img/brand-logo-96.webp" width="44" height="44" alt="AnchorVaultCoin"><span class="v2logo-t"><b>AnchorVaultCoin</b><small>Ethereum BTC/LTC</small></span></a>
+<button class="v2burger" id="v2burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="v2nav" id="v2nav">
+<a href="/?lang=zh">首页</a>
+<div class="v2dd"><button type="button">保险库</button><div class="v2ddm">
+<a href="/zh/ethereum-vault/">Ethereum Vault</a><a href="/zh/bitcoin-vault/">Bitcoin Vault</a><a href="/zh/litecoin-vault/">Litecoin Vault</a><a href="/zh/multi-asset-vault/">多资产保险库</a></div></div>
+<div class="v2dd"><button type="button">安全</button><div class="v2ddm">
+<a href="/zh/security/">双密钥与防护</a><a href="/zh/recovery/">恢复与紧急地址</a><a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Hexens 报告 (PDF)</a></div></div>
+<a href="/zh/ancr-token/">ANCR</a>
+<a href="/zh/faq/">FAQ</a>
+<a href="https://anchorvaultcoin-hash.github.io/anchor-vault-blog/" target="_blank" rel="noopener noreferrer">博客</a>
+<span class="v2langs"><a href="/ethereum-vault/" hreflang="ru" lang="ru">RU</a><a href="/en/ethereum-vault/" hreflang="en" lang="en">EN</a><a href="/zh/ethereum-vault/" hreflang="zh-Hans" lang="zh-Hans" class=on>ZH</a></span>
+<a href="/pulse.html" class="v2btn sm">🚀 打开控制台</a>
+</nav></div></header>
+<main class="container pg">
+<nav class="pg-crumbs" aria-label="breadcrumb"><a href="/?lang=zh">AnchorVaultCoin</a> › <span>以太坊保险库</span></nav>
+<header class="pg-hero v2box"><h1>以太坊保险库 — ERC-20 资产的额外保护</h1><p class="v2lead">AnchorVaultCoin 部署在以太坊主网的智能合约把代币存放在保险库中，仅凭被盗钱包无法将其清空。</p>
+<div class="v2row"><a class="v2btn" href="/pulse.html">🚀 打开控制台</a><a class="v2btn ghost" href="/?lang=zh#download">⬇ 下载应用</a></div></header>
+<section class="pg-sec v2box"><h2>以太坊保险库如何运作</h2><p>每次操作都需要两样东西：来自您钱包的交易，以及独立授权密钥的签名（EIP-712）。密钥有两把：<b>Main</b> 用于日常操作，<b>Recovery</b> 用于紧急情况。两者都不同于钱包地址。</p><ul class="v2ok"><li>只拿到钱包的窃贼没有密钥就无法提取。</li><li>签名绑定网络、合约地址、保险库编号、nonce 和有效期，无法重放。</li><li>可用 Recovery 密钥签名更换密钥。</li></ul></section>
+<section class="pg-sec v2box" id="levels"><h2>保险库等级：SAFE、VAULT、FORTRESS</h2><ul class="v2ok"><li><b>SAFE</b> — 提取、转让和存入无需等待。</li><li><b>VAULT</b> — 开设后在所选时间内锁定提取，最长 72 小时。</li><li><b>FORTRESS</b> — 提取锁定最长 168 小时。</li></ul><p>存入手续费按等级为 0.5%、1.5% 和 2%。普通提取为 0.5%。</p></section>
+<section class="pg-sec v2box"><h2>紧急地址与紧急操作</h2><p>紧急（备用）地址需提前设置，更换需等待 7 天。紧急操作会把资金转到该地址：</p><ul class="v2ok"><li>使用 Recovery 密钥退回紧急地址 — 手续费 10%。</li><li>使用 Recovery 密钥提取到任意地址 — 手续费 15%。</li><li>无需签名的极速提取 — 80% 立即转到紧急地址，手续费 20%。</li></ul></section>
+<section class="pg-sec v2box"><h2>支持的代币</h2><p>合约接受 Creator 添加的 ERC-20 代币：ANCR、USDT、USDC、WETH、DAI 等。一个保险库存放一种代币，可开设多个保险库。</p><dl class="pg-facts"><dt>网络</dt><dd>以太坊主网</dd><dt>保险库合约</dt><dd><a href="https://etherscan.io/address/0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929#code" target="_blank" rel="noopener"><code>0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929</code></a></dd><dt>审计</dt><dd><a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Hexens，2026-08-10</a> — 无严重和高危问题，2 个中危已修复</dd></dl></section>
+<section class="pg-sec v2box"><h2>延伸阅读</h2><div class="pg-rel"><a href="/zh/ancr-token/">以太坊上的 ANCR 代币</a><a href="/zh/security/">双密钥如何工作</a><a href="/zh/recovery/">紧急地址与恢复</a><a href="/zh/faq/">常见问题</a></div></section>
+</main>
+<footer class="pg-foot"><div class="container">
+<div class="v2logo"><img src="/img/brand-logo-96.webp" width="36" height="36" alt="" loading="lazy"><span class="v2logo-t"><b>AnchorVaultCoin</b><small>Ethereum BTC/LTC</small></span></div>
+<p>AnchorVaultCoin 是用于以太坊、比特币和莱特币的非托管保险库。不是投资产品，不承诺任何收益。</p>
+<p class="pg-flinks"><a href="https://github.com/anchorvaultcoin-hash" target="_blank" rel="noopener">GitHub</a><a href="https://t.me/AnchorVaultCoin" target="_blank" rel="noopener">Telegram</a><a href="https://x.com/Anchorvaultcoin" target="_blank" rel="noopener">X</a><a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Hexens</a><a href="mailto:info@anchorvaultcoin.com">info@anchorvaultcoin.com</a></p>
+</div></footer>
+<script>(function(){var b=document.getElementById('v2burger'),n=document.getElementById('v2nav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script>
+</body>
+</html>

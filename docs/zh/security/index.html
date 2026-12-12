@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>加密货币保险库安全 — 双密钥保护 | AnchorVaultCoin</title>
+<meta name="description" content="AnchorVaultCoin 如何为数字资产增加保护：独立的 Main 与 Recovery 密钥、更换需延迟的紧急地址、时间锁、Hexens 审计，以及保险库不承诺的内容。">
+<link rel="canonical" href="https://anchorvaultcoin.com/zh/security/">
+<link rel="alternate" hreflang="ru" href="https://anchorvaultcoin.com/security/">
+<link rel="alternate" hreflang="en" href="https://anchorvaultcoin.com/en/security/">
+<link rel="alternate" hreflang="zh-Hans" href="https://anchorvaultcoin.com/zh/security/">
+<link rel="alternate" hreflang="x-default" href="https://anchorvaultcoin.com/en/security/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AnchorVaultCoin">
+<meta property="og:title" content="加密货币保险库安全 — 双密钥保护 | AnchorVaultCoin">
+<meta property="og:description" content="AnchorVaultCoin 如何为数字资产增加保护：独立的 Main 与 Recovery 密钥、更换需延迟的紧急地址、时间锁、Hexens 审计，以及保险库不承诺的内容。">
+<meta property="og:url" content="https://anchorvaultcoin.com/zh/security/">
+<meta property="og:image" content="https://anchorvaultcoin.com/og-v2.png">
+<meta property="og:image:alt" content="AnchorVaultCoin">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Anchorvaultcoin">
+<link rel="icon" type="image/png" sizes="256x256" href="/favicon.png">
+<link rel="stylesheet" href="/css/v2.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "加密货币保险库安全 — 双密钥保护 | AnchorVaultCoin", "description": "AnchorVaultCoin 如何为数字资产增加保护：独立的 Main 与 Recovery 密钥、更换需延迟的紧急地址、时间锁、Hexens 审计，以及保险库不承诺的内容。", "url": "https://anchorvaultcoin.com/zh/security/", "inLanguage": "zh-Hans", "isPartOf": {"@id": "https://anchorvaultcoin.com/#website"}, "publisher": {"@id": "https://anchorvaultcoin.com/#org"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AnchorVaultCoin", "item": "https://anchorvaultcoin.com/"}, {"@type": "ListItem", "position": 2, "name": "安全", "item": "https://anchorvaultcoin.com/zh/security/"}]}}</script>
+</head>
+<body>
+<header class="v2h"><div class="container v2h-in">
+<a class="v2logo" href="/?lang=zh"><img src="/img/brand-logo-96.webp" width="44" height="44" alt="AnchorVaultCoin"><span class="v2logo-t"><b>AnchorVaultCoin</b><small>Ethereum BTC/LTC</small></span></a>
+<button class="v2burger" id="v2burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="v2nav" id="v2nav">
+<a href="/?lang=zh">首页</a>
+<div class="v2dd"><button type="button">保险库</button><div class="v2ddm">
+<a href="/zh/ethereum-vault/">Ethereum Vault</a><a href="/zh/bitcoin-vault/">Bitcoin Vault</a><a href="/zh/litecoin-vault/">Litecoin Vault</a><a href="/zh/multi-asset-vault/">多资产保险库</a></div></div>
+<div class="v2dd"><button type="button">安全</button><div class="v2ddm">
+<a href="/zh/security/">双密钥与防护</a><a href="/zh/recovery/">恢复与紧急地址</a><a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Hexens 报告 (PDF)</a></div></div>
+<a href="/zh/ancr-token/">ANCR</a>
+<a href="/zh/faq/">FAQ</a>
+<a href="https://anchorvaultcoin-hash.github.io/anchor-vault-blog/" target="_blank" rel="noopener noreferrer">博客</a>
+<span class="v2langs"><a href="/security/" hreflang="ru" lang="ru">RU</a><a href="/en/security/" hreflang="en" lang="en">EN</a><a href="/zh/security/" hreflang="zh-Hans" lang="zh-Hans" class=on>ZH</a></span>
+<a href="/pulse.html" class="v2btn sm">🚀 打开控制台</a>
+</nav></div></header>
+<main class="container pg">
+<nav class="pg-crumbs" aria-label="breadcrumb"><a href="/?lang=zh">AnchorVaultCoin</a> › <span>安全</span></nav>
+<header class="pg-hero v2box"><h1>独立授权与加密资产保护</h1><p class="v2lead">普通钱包只靠一个助记词：被盗即全部丢失。AnchorVaultCoin 保险库需要的不止一个被盗钱包。</p>
+<div class="v2row"><a class="v2btn" href="/pulse.html">🚀 打开控制台</a><a class="v2btn ghost" href="/?lang=zh#download">⬇ 下载应用</a></div></header>
+<section class="pg-sec v2box"><h2>两把独立密钥</h2><p>以太坊保险库操作需要您的钱包加上独立密钥的签名：Main 用于日常操作，Recovery 用于紧急情况。密钥不同于钱包地址，因此窃取钱包的钓鱼或恶意扩展无法触及保险库。</p></section>
+<section class="pg-sec v2box"><h2>如果钱包被盗用</h2><ul class="v2ok"><li>没有密钥，窃贼无法通过正常方式提取。</li><li>无需签名的极速提取只会把资金发送到您预设的紧急地址（手续费 20%），而不是窃贼的地址。</li><li>紧急地址更换需等待 7 天，窃贼来不及替换。</li></ul></section>
+<section class="pg-sec v2box"><h2>审计与公开</h2><ul class="v2ok"><li>以太坊合约已通过 <a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Hexens 审计</a>（2026-08-10）：无严重和高危问题，2 个中危已修复。</li><li>GitHub 上开源。</li><li>非托管：项目从不持有您的密钥或资金。</li></ul></section>
+<section class="pg-sec v2box"><h2>保险库不承诺什么</h2><div class="pg-note">保险库不是绝对保护：如果钱包和授权密钥同时被盗，保护会减弱。AnchorVaultCoin 不承诺收益，不保证资金安全，也不提供匿名性。</div></section>
+<section class="pg-sec v2box"><h2>延伸阅读</h2><div class="pg-rel"><a href="/zh/recovery/">恢复与紧急地址</a><a href="/zh/ethereum-vault/">以太坊保险库</a><a href="/zh/bitcoin-vault/">比特币保险库</a><a href="/zh/litecoin-vault/">莱特币保险库</a></div></section>
+</main>
+<footer class="pg-foot"><div class="container">
+<div class="v2logo"><img src="/img/brand-logo-96.webp" width="36" height="36" alt="" loading="lazy"><span class="v2logo-t"><b>AnchorVaultCoin</b><small>Ethereum BTC/LTC</small></span></div>
+<p>AnchorVaultCoin 是用于以太坊、比特币和莱特币的非托管保险库。不是投资产品，不承诺任何收益。</p>
+<p class="pg-flinks"><a href="https://github.com/anchorvaultcoin-hash" target="_blank" rel="noopener">GitHub</a><a href="https://t.me/AnchorVaultCoin" target="_blank" rel="noopener">Telegram</a><a href="https://x.com/Anchorvaultcoin" target="_blank" rel="noopener">X</a><a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Hexens</a><a href="mailto:info@anchorvaultcoin.com">info@anchorvaultcoin.com</a></p>
+</div></footer>
+<script>(function(){var b=document.getElementById('v2burger'),n=document.getElementById('v2nav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script>
+</body>
+</html>

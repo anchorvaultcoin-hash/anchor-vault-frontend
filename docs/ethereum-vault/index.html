@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethereum Vault — защита ETH и токенов ERC-20 | AnchorVaultCoin</title>
+<meta name="description" content="Сейфы AnchorVaultCoin в сети Ethereum: два независимых ключа Main и Recovery, таймлок, резервный адрес и аварийный вывод для токенов ERC-20. Контракт прошёл аудит Hexens.">
+<link rel="canonical" href="https://anchorvaultcoin.com/ethereum-vault/">
+<link rel="alternate" hreflang="ru" href="https://anchorvaultcoin.com/ethereum-vault/">
+<link rel="alternate" hreflang="en" href="https://anchorvaultcoin.com/en/ethereum-vault/">
+<link rel="alternate" hreflang="zh-Hans" href="https://anchorvaultcoin.com/zh/ethereum-vault/">
+<link rel="alternate" hreflang="x-default" href="https://anchorvaultcoin.com/en/ethereum-vault/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AnchorVaultCoin">
+<meta property="og:title" content="Ethereum Vault — защита ETH и токенов ERC-20 | AnchorVaultCoin">
+<meta property="og:description" content="Сейфы AnchorVaultCoin в сети Ethereum: два независимых ключа Main и Recovery, таймлок, резервный адрес и аварийный вывод для токенов ERC-20. Контракт прошёл аудит Hexens.">
+<meta property="og:url" content="https://anchorvaultcoin.com/ethereum-vault/">
+<meta property="og:image" content="https://anchorvaultcoin.com/og-v2.png">
+<meta property="og:image:alt" content="AnchorVaultCoin">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Anchorvaultcoin">
+<link rel="icon" type="image/png" sizes="256x256" href="/favicon.png">
+<link rel="stylesheet" href="/css/v2.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Ethereum Vault — защита ETH и токенов ERC-20 | AnchorVaultCoin", "description": "Сейфы AnchorVaultCoin в сети Ethereum: два независимых ключа Main и Recovery, таймлок, резервный адрес и аварийный вывод для токенов ERC-20. Контракт прошёл аудит Hexens.", "url": "https://anchorvaultcoin.com/ethereum-vault/", "inLanguage": "ru", "isPartOf": {"@id": "https://anchorvaultcoin.com/#website"}, "publisher": {"@id": "https://anchorvaultcoin.com/#org"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AnchorVaultCoin", "item": "https://anchorvaultcoin.com/"}, {"@type": "ListItem", "position": 2, "name": "Ethereum Vault", "item": "https://anchorvaultcoin.com/ethereum-vault/"}]}}</script>
+</head>
+<body>
+<header class="v2h"><div class="container v2h-in">
+<a class="v2logo" href="/"><img src="/img/brand-logo-96.webp" width="44" height="44" alt="AnchorVaultCoin"><span class="v2logo-t"><b>AnchorVaultCoin</b><small>Ethereum BTC/LTC</small></span></a>
+<button class="v2burger" id="v2burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="v2nav" id="v2nav">
+<a href="/">Главная</a>
+<div class="v2dd"><button type="button">Сейфы</button><div class="v2ddm">
+<a href="/ethereum-vault/">Ethereum Vault</a><a href="/bitcoin-vault/">Bitcoin Vault</a><a href="/litecoin-vault/">Litecoin Vault</a><a href="/multi-asset-vault/">Мультиактивный сейф</a></div></div>
+<div class="v2dd"><button type="button">Безопасность</button><div class="v2ddm">
+<a href="/security/">Два ключа и защита</a><a href="/recovery/">Восстановление и аварийный адрес</a><a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Отчёт Hexens (PDF)</a></div></div>
+<a href="/ancr-token/">ANCR</a>
+<a href="/faq/">FAQ</a>
+<a href="https://anchorvaultcoin-hash.github.io/anchor-vault-blog/" target="_blank" rel="noopener noreferrer">Блог</a>
+<span class="v2langs"><a href="/ethereum-vault/" hreflang="ru" lang="ru" class=on>RU</a><a href="/en/ethereum-vault/" hreflang="en" lang="en">EN</a><a href="/zh/ethereum-vault/" hreflang="zh-Hans" lang="zh-Hans">ZH</a></span>
+<a href="/pulse.html" class="v2btn sm">🚀 Открыть пульт</a>
+</nav></div></header>
+<main class="container pg">
+<nav class="pg-crumbs" aria-label="breadcrumb"><a href="/">AnchorVaultCoin</a> › <span>Ethereum Vault</span></nav>
+<header class="pg-hero v2box"><h1>Ethereum Vault — дополнительная защита токенов ERC-20</h1><p class="v2lead">Смарт-контракт AnchorVaultCoin в основной сети Ethereum хранит токены в сейфе, который нельзя опустошить одним украденным кошельком.</p>
+<div class="v2row"><a class="v2btn" href="/pulse.html">🚀 Открыть пульт</a><a class="v2btn ghost" href="/#download">⬇ Скачать приложение</a></div></header>
+<section class="pg-sec v2box"><h2>Как устроен сейф Ethereum</h2><p>Каждая операция с сейфом требует двух вещей: транзакцию с вашего кошелька и подпись отдельного ключа авторизации (EIP-712). Ключей два: <b>Main</b> — для обычных операций, <b>Recovery</b> — для экстренных. Оба не совпадают с адресом кошелька.</p><ul class="v2ok"><li>Вор, получивший только кошелёк, не может вывести средства без ключа.</li><li>Подписи привязаны к сети, адресу контракта, номеру сейфа, счётчику nonce и сроку действия — повторить их нельзя.</li><li>Ключи можно сменить подписью ключа Recovery.</li></ul></section>
+<section class="pg-sec v2box" id="levels"><h2>Уровни сейфа: SAFE, VAULT, FORTRESS</h2><ul class="v2ok"><li><b>SAFE</b> — вывод, перевод и пополнение без ожидания.</li><li><b>VAULT</b> — вывод закрыт на выбранное время после открытия, до 72 часов.</li><li><b>FORTRESS</b> — вывод закрыт до 168 часов.</li></ul><p>Комиссия за пополнение зависит от уровня: 0,5 %, 1,5 % и 2 %. Обычный вывод — 0,5 %.</p></section>
+<section class="pg-sec v2box"><h2>Резервный адрес и аварийные операции</h2><p>Резервный (аварийный) адрес задаётся заранее; сменить его можно только после 7 дней ожидания. На него уходят средства при экстренных операциях:</p><ul class="v2ok"><li>Возврат на резервный адрес с ключом Recovery — комиссия 10 %.</li><li>Вывод на любой адрес с ключом Recovery — комиссия 15 %.</li><li>Сверхсрочный вывод без подписей — 80 % сразу уходит на резервный адрес, комиссия 20 %.</li></ul></section>
+<section class="pg-sec v2box"><h2>Какие токены поддерживаются</h2><p>Контракт принимает токены ERC-20, которые добавил Creator: ANCR, USDT, USDC, WETH, DAI и другие. Один сейф — один токен; сейфов может быть несколько.</p><dl class="pg-facts"><dt>Сеть</dt><dd>Ethereum (mainnet)</dd><dt>Контракт сейфов</dt><dd><a href="https://etherscan.io/address/0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929#code" target="_blank" rel="noopener"><code>0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929</code></a></dd><dt>Аудит</dt><dd><a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Hexens, 10.08.2026</a> — критических и высоких замечаний нет, 2 средних исправлены</dd></dl></section>
+<section class="pg-sec v2box"><h2>Читайте также</h2><div class="pg-rel"><a href="/ancr-token/">Токен ANCR в сети Ethereum</a><a href="/security/">Как работают два ключа</a><a href="/recovery/">Резервный адрес и восстановление</a><a href="/faq/">Частые вопросы</a></div></section>
+</main>
+<footer class="pg-foot"><div class="container">
+<div class="v2logo"><img src="/img/brand-logo-96.webp" width="36" height="36" alt="" loading="lazy"><span class="v2logo-t"><b>AnchorVaultCoin</b><small>Ethereum BTC/LTC</small></span></div>
+<p>AnchorVaultCoin — некастодиальный сейф для Ethereum, Bitcoin и Litecoin. Не инвестиционный продукт; доходность не обещается.</p>
+<p class="pg-flinks"><a href="https://github.com/anchorvaultcoin-hash" target="_blank" rel="noopener">GitHub</a><a href="https://t.me/AnchorVaultCoin" target="_blank" rel="noopener">Telegram</a><a href="https://x.com/Anchorvaultcoin" target="_blank" rel="noopener">X</a><a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Hexens</a><a href="mailto:info@anchorvaultcoin.com">info@anchorvaultcoin.com</a></p>
+</div></footer>
+<script>(function(){var b=document.getElementById('v2burger'),n=document.getElementById('v2nav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script>
+</body>
+</html>
