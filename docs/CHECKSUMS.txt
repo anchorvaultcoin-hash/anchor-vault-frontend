@@ -1,12 +1,12 @@
 AnchorVaultCoin — SHA-256 checksums
 
-Desktop app v1.4.0 (Windows · macOS · Linux):
-c4d3728d80f52f3c58eb94bc6d7944695ccdbc115f169ed167b23b28ef4d4220  AnchorVaultCoin-UTXO-1.4.0-win-x64.exe
-60820f92d82ef176a0f23697a2333e42e2436de2918413099f169fa592924394  AnchorVaultCoin-UTXO-1.4.0-win-x64.zip
-09bf887e1a27397361e246de585335691d95bc65677e1c13fd9f5551eb693767  AnchorVaultCoin-UTXO-1.4.0-mac-arm64.dmg
-7d3307557eae82eeec182de75cba28edf57d558a65188f1296c358c03b4e5161  AnchorVaultCoin-UTXO-1.4.0-mac-x64.dmg
-ac1c156cfef5098015ec629c3f2374845e6010721595665a7d9b810da9dc1b5a  AnchorVaultCoin-UTXO-1.4.0.AppImage
-cf8005bbffdbf1b3538ac12e1c2879ae6760c27aafbc5c68975a1001fdb3f1bf  anchorvaultcoin-utxo_1.4.0_amd64.deb
+Desktop app v1.5.0 (Windows · macOS · Linux):
+28708966a8bf4b4321f3e6da5e523248d10a3a17a301bf2fe12036aac1a90408  AnchorVaultCoin-UTXO-1.5.0-win-x64.exe
+34c534327a0680b237ee0d3adaa5eb8fc855a5bf9161300a69fe1ea4ecc373d3  AnchorVaultCoin-UTXO-1.5.0-win-x64.zip
+1fc99fcbad8167cce6c77dd6b7a97694e57326e06dc2939887589e26cb9ed4db  AnchorVaultCoin-UTXO-1.5.0-mac-arm64.dmg
+894732a636d5f5aa0b076e87c1d8ea74e19563da99e0c3f552f727e9df6e5672  AnchorVaultCoin-UTXO-1.5.0-mac-x64.dmg
+92c5c1027fbe3f1e61d23f1ce08bd2d0fb02cdacb4dda7127ba0f05e58c22ac3  AnchorVaultCoin-UTXO-1.5.0.AppImage
+0036fa19dc15faee3ba3f94721bf851105f267d8712cac8ad45bcf4b76921e49  anchorvaultcoin-utxo_1.5.0_amd64.deb
 
 Android v1.3.0:
 40ce694dfad82ad0d78233d4399a03f0160bcf3e66dfb2fe8ec959dae918054b  AnchorVaultCoin.apk
