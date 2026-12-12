@@ -36,6 +36,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 ## Official links
 
 - [Website](https://anchorvaultcoin.com)
+- [Whitepaper](https://anchorvaultcoin.com/en/whitepaper/)
 - [GitHub](https://github.com/anchorvaultcoin-hash)
 - [Blog](https://anchorvaultcoin-hash.github.io/anchor-vault-blog/)
 - [Telegram](https://t.me/AnchorVaultCoin)

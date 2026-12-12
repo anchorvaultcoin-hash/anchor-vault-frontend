@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnchorVaultCoin Whitepaper — Non-custodial Two-Key Crypto Vault on Ethereum</title>
+<meta name="description" content="AnchorVaultCoin whitepaper: how the two-key Ethereum vault contract works, the ANCR (AnchorCoin) token, fees, Bitcoin and Litecoin vaults, audit, contracts and team.">
+<link rel="canonical" href="https://anchorvaultcoin.com/en/whitepaper/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AnchorVaultCoin">
+<meta property="og:title" content="AnchorVaultCoin Whitepaper — Non-custodial Two-Key Crypto Vault on Ethereum">
+<meta property="og:description" content="AnchorVaultCoin whitepaper: how the two-key Ethereum vault contract works, the ANCR (AnchorCoin) token, fees, Bitcoin and Litecoin vaults, audit, contracts and team.">
+<meta property="og:url" content="https://anchorvaultcoin.com/en/whitepaper/">
+<meta property="og:image" content="https://anchorvaultcoin.com/og-v2.png">
+<meta property="og:image:alt" content="AnchorVaultCoin">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Anchorvaultcoin">
+<link rel="icon" type="image/png" sizes="256x256" href="/favicon.png">
+<link rel="stylesheet" href="/css/v2.css">
+<style>.wp h2{scroll-margin-top:80px}.wp ol.toc{columns:2;gap:24px;padding-left:20px}.wp table{width:100%;border-collapse:collapse;margin:8px 0}.wp th,.wp td{border:1px solid rgba(255,255,255,.12);padding:6px 10px;text-align:left;vertical-align:top}.wp code{word-break:break-all}@media(max-width:640px){.wp ol.toc{columns:1}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AnchorVaultCoin Whitepaper — Non-custodial Two-Key Crypto Vault on Ethereum", "description": "AnchorVaultCoin whitepaper: how the two-key Ethereum vault contract works, the ANCR (AnchorCoin) token, fees, Bitcoin and Litecoin vaults, audit, contracts and team.", "url": "https://anchorvaultcoin.com/en/whitepaper/", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "name": "Vitaliy Sokolov", "url": "https://github.com/anchorvaultcoin-hash"}, "publisher": {"@type": "Organization", "name": "AnchorVaultCoin", "url": "https://anchorvaultcoin.com", "logo": "https://anchorvaultcoin.com/favicon.png"}}</script>
+</head>
+<body>
+<header class="v2h"><div class="container v2h-in">
+<a class="v2logo" href="/?lang=en"><img src="/img/brand-logo-96.webp" width="44" height="44" alt="AnchorVaultCoin"><span class="v2logo-t"><b>AnchorVaultCoin</b><small>Ethereum BTC/LTC</small></span></a>
+<button class="v2burger" id="v2burger" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="v2nav" id="v2nav">
+<a href="/?lang=en">Home</a>
+<div class="v2dd"><button type="button">Vaults</button><div class="v2ddm">
+<a href="/en/ethereum-vault/">Ethereum Vault</a><a href="/en/bitcoin-vault/">Bitcoin Vault</a><a href="/en/litecoin-vault/">Litecoin Vault</a><a href="/en/multi-asset-vault/">Multi-asset vault</a></div></div>
+<div class="v2dd"><button type="button">Security</button><div class="v2ddm">
+<a href="/en/security/">Two keys and protection</a><a href="/en/recovery/">Recovery and emergency address</a><a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Hexens report (PDF)</a></div></div>
+<a href="/en/ancr-token/">ANCR</a>
+<a href="/en/faq/">FAQ</a>
+<a href="https://anchorvaultcoin-hash.github.io/anchor-vault-blog/" target="_blank" rel="noopener noreferrer">Blog</a>
+<span class="v2langs"><a href="/en/whitepaper/" hreflang="en" lang="en" class=on>EN</a></span>
+<a href="/pulse.html" class="v2btn sm">🚀 Open control panel</a>
+</nav></div></header>
+<main class="container pg wp">
+<nav class="pg-crumbs" aria-label="breadcrumb"><a href="/?lang=en">AnchorVaultCoin</a> › <span>Whitepaper</span></nav>
+<header class="pg-hero v2box"><h1>AnchorVaultCoin Whitepaper</h1>
+<p class="v2lead">A non-custodial crypto vault where a stolen wallet alone is not enough to take the funds. Ethereum mainnet smart contract audited by Hexens, plus Bitcoin and Litecoin vaults in the desktop app.</p>
+<p>Version 1.0 · 12 December 2026 · Author: Vitaliy Sokolov, founder and developer</p>
+<div class="v2row"><a class="v2btn" href="/pulse.html">🚀 Open control panel</a><a class="v2btn ghost" href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Hexens audit (PDF)</a></div></header>
+
+<section class="pg-sec v2box"><h2>Contents</h2><ol class="toc">
+<li><a href="#problem">Problem</a></li><li><a href="#solution">Solution</a></li><li><a href="#eth">Ethereum vault contract</a></li><li><a href="#levels">Vault levels and fees</a></li><li><a href="#emergency">Emergency exits</a></li><li><a href="#token">ANCR token</a></li><li><a href="#btc">Bitcoin and Litecoin vaults</a></li><li><a href="#apps">Apps and updates</a></li><li><a href="#security">Security and audit</a></li><li><a href="#roles">Roles and decentralization</a></li><li><a href="#contracts">Official contracts</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#team">Team and contacts</a></li><li><a href="#risks">Risks and disclaimer</a></li></ol></section>
+
+<section class="pg-sec v2box"><h2 id="problem">1. Problem</h2>
+<p>Most crypto losses do not come from broken cryptography. They come from a single stolen secret: a seed phrase typed into a phishing site, a malicious browser extension, a screenshot synced to the cloud. In a regular wallet the seed phrase is the only key, so whoever has it can move everything within minutes, and nothing can be reversed.</p></section>
+
+<section class="pg-sec v2box"><h2 id="solution">2. Solution</h2>
+<p>AnchorVaultCoin puts assets into a vault that needs <b>more than one secret</b> to move them:</p>
+<ul class="v2ok"><li>On Ethereum, every withdrawal and transfer needs a transaction from the owner's wallet <b>and</b> an EIP-712 signature from a separate authorization key that is not the wallet.</li>
+<li>An emergency address is fixed in advance and can only be changed after a 7-day delay, so a thief cannot quietly redirect funds.</li>
+<li>On Bitcoin and Litecoin, a withdrawal has a waiting period during which it can be cancelled; the app's watcher cancels withdrawals not started by the owner.</li>
+<li>Non-custodial: the project never holds user keys or funds and cannot freeze or seize them.</li></ul></section>
+
+<section class="pg-sec v2box"><h2 id="eth">3. Ethereum vault contract</h2>
+<p>The vault contract runs on Ethereum mainnet (chain ID 1) since 15 August 2026. Its source code is verified on Etherscan: <a href="https://etherscan.io/address/0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929#code" target="_blank" rel="noopener"><code>0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929</code></a>.</p>
+<ul class="v2ok"><li><b>Two keys per vault.</b> The Main key signs everyday operations (withdrawal, transfer). The Recovery key signs emergency operations. Both must differ from the owner's wallet address.</li>
+<li><b>Replay protection.</b> Each signature is bound to the vault ID, a per-vault nonce, a deadline and the EIP-712 domain (chain ID and contract address); each operation type has its own type hash.</li>
+<li><b>Any ERC-20 token.</b> A vault can hold any supported ERC-20 token with <code>decimals()</code> — for example USDC, USDT, DAI, WETH and ANCR. Fees are taken in the same token.</li>
+<li><b>Vault transfer.</b> A vault can be handed to another owner inside the contract; the funds never leave the contract.</li>
+<li><b>Solvency invariant.</b> For each token, the contract balance always covers user principal plus all internal pools; this is checked by fuzz testing.</li></ul></section>
+
+<section class="pg-sec v2box"><h2 id="levels">4. Vault levels and fees</h2>
+<table><tr><th>Level</th><th>Deposit fee</th><th>Withdrawal lock after opening</th><th>Normal withdrawal fee</th></tr>
+<tr><td>SAFE</td><td>0.5%</td><td>none</td><td>0.5%</td></tr>
+<tr><td>VAULT</td><td>1.5%</td><td>up to 72 hours</td><td>0.5%</td></tr>
+<tr><td>FORTRESS</td><td>2%</td><td>up to 168 hours</td><td>0.5%</td></tr></table>
+<p>ANCR is not required to open a vault.</p></section>
+
+<section class="pg-sec v2box"><h2 id="emergency">5. Emergency exits</h2>
+<table><tr><th>Exit</th><th>What is needed</th><th>Fee</th></tr>
+<tr><td>Early closure</td><td>Owner wallet + key</td><td>5%</td></tr>
+<tr><td>Withdrawal to the backup address</td><td>Owner wallet + key</td><td>10%</td></tr>
+<tr><td>Withdrawal to any address</td><td>Owner wallet + Recovery key</td><td>15%</td></tr>
+<tr><td>Instant withdrawal, emergency address only</td><td>No keys</td><td>20%</td></tr></table>
+<p>The keyless exit can only send funds to the emergency address set in advance, never to a new address, so it does not help a thief.</p></section>
+
+<section class="pg-sec v2box"><h2 id="token">6. ANCR token</h2>
+<dl class="pg-facts"><dt>Ticker</dt><dd>ANCR</dd><dt>On-chain name</dt><dd>AnchorCoin — the token of the AnchorVaultCoin project</dd><dt>Network</dt><dd>Ethereum mainnet only (ERC-20)</dd><dt>Contract</dt><dd><a href="https://etherscan.io/token/0x52FBd42e9c9CBD3E1CED969EE4245C0e6ED9219B" target="_blank" rel="noopener"><code>0x52FBd42e9c9CBD3E1CED969EE4245C0e6ED9219B</code></a></dd><dt>Supply</dt><dd>2,000,000 ANCR, minted once; no further minting is possible</dd><dt>Sale</dt><dd>No public or private token sale (ICO/IEO) was held</dd></dl>
+<p><b>Why the on-chain name is "AnchorCoin".</b> The token contract was deployed with the short name AnchorCoin. It is the token of AnchorVaultCoin, deployed by the same address as the vault contract, and its address is published on this website. AnchorVaultCoin is not affiliated with any project named "AnchorVault".</p>
+<ul class="v2ok"><li>Of all fees on vaults held in ANCR, 20% is burned automatically by the vault contract (see <code>totalBurnedANCR()</code>).</li>
+<li>35% of those fees go to the reward pool, which pays welcome bonuses to new vaults when the bonus is enabled. The Creator cannot withdraw the reward pool.</li>
+<li>No governance or voting. ANCR is not an investment product: no price growth or returns are promised.</li></ul></section>
+
+<section class="pg-sec v2box"><h2 id="btc">7. Bitcoin and Litecoin vaults</h2>
+<ul class="v2ok"><li>Run in the desktop app on Bitcoin and Litecoin mainnet, independent of the Ethereum contract. Coins stay on their own network under the user's keys.</li>
+<li>Built on Taproot and pre-signed transactions. A withdrawal has two steps with a waiting period of 1, 3 or 7 days by level and can be cancelled during the wait.</li>
+<li>The watcher cancels a withdrawal started by anyone other than the owner.</li>
+<li>A reserve address is required to open a vault. In an emergency one button sends the coins to it (project fee 10%). It can only be changed after a 7-day wait.</li>
+<li>No own node and no intermediaries: the app uses public block explorers and cross-checks two sources for Bitcoin.</li>
+<li>Launch limits per vault: 0.001–0.01 BTC and 0.1–10 LTC.</li></ul></section>
+
+<section class="pg-sec v2box"><h2 id="apps">8. Apps and updates</h2>
+<ul class="v2ok"><li>Desktop app 1.5.0 for Windows, macOS and Linux — the only place where a wallet phrase is entered.</li>
+<li>Android app 1.3.0; the phone connects to the desktop by QR code (WalletConnect).</li>
+<li>Browser control panel: <a href="/pulse.html" target="_blank" rel="noopener">anchorvaultcoin.com/pulse.html</a> — it only connects to the user's own wallet and never creates or stores keys.</li>
+<li>Updates are signed with the Creator's Ed25519 release key; a modified build is rejected. Checksums: <a href="https://github.com/anchorvaultcoin-hash/anchor-vault-frontend/tree/desktop-downloads" target="_blank" rel="noopener">GitHub</a>.</li>
+<li>No own servers and no analytics: apps talk to the blockchain directly through public nodes.</li></ul></section>
+
+<section class="pg-sec v2box"><h2 id="security">9. Security and audit</h2>
+<ul class="v2ok"><li>Smart contract audit by Hexens, report dated 10 August 2026: no critical or high issues; medium and low findings fixed. <a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Report (PDF)</a>.</li>
+<li>Also listed on <a href="https://app.trustblock.run/project/anchorvault" target="_blank" rel="noopener">Trustblock</a> (audit registry).</li>
+<li>Test suite with unit, extended and fuzz invariant tests; static analysis with Slither.</li></ul>
+<p>An audit lowers risk but does not remove it. See section 14.</p></section>
+
+<section class="pg-sec v2box"><h2 id="roles">10. Roles and decentralization</h2>
+<ul class="v2ok"><li><b>Users</b> own their vaults and keys. Nobody else can move their funds.</li>
+<li><b>Creator</b> (the project) has narrow on-chain rights: managing the list of supported tokens, welcome bonus settings and collecting project fees. The Creator cannot withdraw user principal or the reward pool.</li>
+<li><b>Guardian</b> is a separate address (it cannot be the deployer) that can pause the contract in an emergency. During a pause users can still make normal withdrawals.</li></ul></section>
+
+<section class="pg-sec v2box"><h2 id="contracts">11. Official contracts (Ethereum mainnet)</h2>
+<table><tr><th>Contract</th><th>Address</th></tr>
+<tr><td>Vault (AnchorVaultCoin)</td><td><a href="https://etherscan.io/address/0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929#code" target="_blank" rel="noopener"><code>0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929</code></a></td></tr>
+<tr><td>Token ANCR (AnchorCoin)</td><td><a href="https://etherscan.io/token/0x52FBd42e9c9CBD3E1CED969EE4245C0e6ED9219B" target="_blank" rel="noopener"><code>0x52FBd42e9c9CBD3E1CED969EE4245C0e6ED9219B</code></a></td></tr></table>
+<p>Both contracts were deployed by the same address. Anything called ANCR on other networks is not ours.</p></section>
+
+<section class="pg-sec v2box"><h2 id="roadmap">12. Roadmap</h2>
+<ul class="v2ok"><li><b>Done (2026):</b> Ethereum mainnet contract (August), Hexens audit, Bitcoin and Litecoin vaults, desktop app 1.5.0, Android app 1.3.0, website and blog in English, Russian and Chinese.</li>
+<li><b>Next:</b> raise launch limits for Bitcoin and Litecoin vaults step by step; more wallets and languages; one phrase for several networks in a future version.</li></ul></section>
+
+<section class="pg-sec v2box"><h2 id="team">13. Team and contacts</h2>
+<p><b>Vitaliy Sokolov</b> — founder and developer. <a href="https://github.com/anchorvaultcoin-hash" target="_blank" rel="noopener">GitHub</a> · <a href="https://career.habr.com/anchorvaultcoin" target="_blank" rel="noopener">Habr Career</a></p>
+<p>Project email: <a href="mailto:info@anchorvaultcoin.com">info@anchorvaultcoin.com</a> · <a href="https://t.me/AnchorVaultCoin" target="_blank" rel="noopener">Telegram</a> · <a href="https://x.com/Anchorvaultcoin" target="_blank" rel="noopener">X</a> · <a href="https://discord.gg/ydKjw4pAwH" target="_blank" rel="noopener">Discord</a> · <a href="https://anchorvaultcoin-hash.github.io/anchor-vault-blog/" target="_blank" rel="noopener">Blog</a></p></section>
+
+<section class="pg-sec v2box"><h2 id="risks">14. Risks and disclaimer</h2><div class="pg-note">
+Smart contracts and software can contain undiscovered bugs. If both the owner's wallet and an authorization key are stolen, protection is weakened. The project cannot recover lost keys or funds. Launch limits apply to Bitcoin and Litecoin vaults. ANCR is not an investment product; no price growth, profit or returns are promised. Nothing on this page is financial advice. Start with small amounts and verify contract addresses character by character.</div></section>
+</main>
+<footer class="pg-foot"><div class="container">
+<div class="v2logo"><img src="/img/brand-logo-96.webp" width="36" height="36" alt="" loading="lazy"><span class="v2logo-t"><b>AnchorVaultCoin</b><small>Ethereum BTC/LTC</small></span></div>
+<p>AnchorVaultCoin is a non-custodial vault for Ethereum, Bitcoin and Litecoin. Not an investment product; no returns are promised.</p>
+<p class="pg-flinks"><a href="https://github.com/anchorvaultcoin-hash" target="_blank" rel="noopener">GitHub</a><a href="https://t.me/AnchorVaultCoin" target="_blank" rel="noopener">Telegram</a><a href="https://x.com/Anchorvaultcoin" target="_blank" rel="noopener">X</a><a href="/hexens-audit-anchorvaultcoin-2026-08-10.pdf" target="_blank" rel="noopener">Hexens</a><a href="mailto:info@anchorvaultcoin.com">info@anchorvaultcoin.com</a></p>
+</div></footer>
+<script>(function(){var b=document.getElementById('v2burger'),n=document.getElementById('v2nav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script>
+</body>
+</html>
