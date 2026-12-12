@@ -650,7 +650,7 @@ h2.v2bt{text-align:left;font-size:1.08rem;margin:0 0 12px;font-weight:700}
     <p style="text-align:center;color:var(--text2);max-width:680px;margin:-25px auto 38px" id="utxoDesc">Сейфы для BTC и LTC работают в настольном приложении AnchorVaultCoin, без своего узла и без посредников. Деньги остаются в сети Bitcoin или Litecoin — под вашими ключами. На время запуска вклад в один сейф ограничен: 0.001–0.01 BTC или 0.1–10 LTC.</p>
     <div class="grid grid4">
       <div class="card"><div class="icon">₿</div><h3 id="utxo1Title">Вывод в два шага</h3><p id="utxo1Desc">Сначала вывод начинается, затем идёт ожидание (1, 3 или 7 суток — по уровню сейфа), и только потом деньги уходят. За это время вывод можно отменить. На уровне FORTRESS вывод подтверждается ещё и бумажной фразой revault.</p></div>
-      <div class="card"><div class="icon">🔑</div><h3 id="utxo2Title">Кошелёк по своей фразе</h3><p id="utxo2Desc">Входите по фразе своего кошелька — Trust, Exodus, Sparrow и других. Одна фраза восстанавливает кошельки Ethereum, Bitcoin и Litecoin.</p></div>
+      <div class="card"><div class="icon">🔑</div><h3 id="utxo2Title">Кошелёк по своей фразе</h3><p id="utxo2Desc">Входите по фразе своего кошелька — Trust, Exodus, Sparrow и других. Фраза вводится только в настольном приложении — не на сайте и не в пульте.</p></div>
       <div class="card"><div class="icon">🛡</div><h3 id="utxo3Title">Сторож и отмена</h3><p id="utxo3Desc">Если вывод начал не владелец, приложение (пока оно открыто) само отменит его заранее подписанной отменой и вернёт деньги в сейф.</p></div>
       <div class="card"><div class="icon">🚨</div><h3 id="utxo4Title">Резервный адрес</h3><p id="utxo4Desc">Без него сейф BTC или LTC не открыть. При опасности одной кнопкой деньги сейфа уйдут на ваш резервный адрес — комиссия проекта 10 %. Поменять адрес можно только через 7 дней ожидания.</p></div>
     </div>
@@ -947,7 +947,7 @@ Android (v1.3.0):
       utxoTitle1:"Bitcoin и Litecoin — ",utxoS1:"автоматических проверок кода сейфов", utxoS2:"полный цикл сейфа — и на Bitcoin, и на Litecoin", utxoS3:"ключей у сторожа: украсть у него нечего", utxoS4:"суток ожидания — три уровня защиты",  utxoTitle2:"тот же сейф",
       utxoDesc:"Сейфы для BTC и LTC работают в настольном приложении AnchorVaultCoin, без своего узла и без посредников. Деньги остаются в сети Bitcoin или Litecoin — под вашими ключами. На время запуска вклад в один сейф ограничен: 0.001–0.01 BTC или 0.1–10 LTC.",
       utxo1Title:"Вывод в два шага", utxo1Desc:"Сначала вывод начинается, затем идёт ожидание (1, 3 или 7 суток — по уровню сейфа), и только потом деньги уходят. За это время вывод можно отменить. На уровне FORTRESS вывод подтверждается ещё и бумажной фразой revault.",
-      utxo2Title:"Кошелёк по своей фразе", utxo2Desc:"Входите по фразе своего кошелька — Trust, Exodus, Sparrow и других. Одна фраза восстанавливает кошельки Ethereum, Bitcoin и Litecoin.",
+      utxo2Title:"Кошелёк по своей фразе", utxo2Desc:"Входите по фразе своего кошелька — Trust, Exodus, Sparrow и других. Фраза вводится только в настольном приложении — не на сайте и не в пульте.",
       utxo3Title:"Сторож и отмена", utxo3Desc:"Если вывод начал не владелец, приложение (пока оно открыто) само отменит его заранее подписанной отменой и вернёт деньги в сейф.", utxo4Title:"Резервный адрес", utxo4Desc:"Без него сейф BTC или LTC не открыть. При опасности одной кнопкой деньги сейфа уйдут на ваш резервный адрес — комиссия проекта 10 %. Поменять адрес можно только через 7 дней ожидания.",
       utxoDl:"⬇️ Скачать приложение — Windows, macOS, Linux",
       dlNew:"Все файлы, архив для Windows без установки и контрольные суммы SHA-256 — страница загрузки",
@@ -960,11 +960,11 @@ Android (v1.3.0):
       howTitle1:"Защита капитала в ", howTitle2:"3 простых шага",
       step1Title:"Привяжи резервный адрес", step1Desc:"30 секунд, один раз. Твой холодный кошелёк всегда готов к экстренной эвакуации средств.",
       step2Title:"Создай два ключа авторизации", step2Desc:"Рабочий ключ — для обычных операций, аварийный — для экстренных. Оба хранятся отдельно от кошелька: украсть один кошелёк мало, нужен ещё и ключ.",
-      step3Title:"Спи спокойно", step3Desc:"Твои ANCR, USDT и USDC заперты в изолированных ячейках под двухфакторной защитой. Фишинг и вредоносные расширения до них не доберутся.",
+      step3Title:"Ethereum-сейф под двойной защитой", step3Desc:"Компрометация основного кошелька не позволяет вывести активы — нужен ещё ключ авторизации. Защита зависит от сохранности обоих ключей.",
       featuresTitle1:"", featuresTitle2:"Возможности",
-      feat1Title:"Двухфакторная защита", feat1Desc:"Каждый вывод и перевод требует вашего кошелька и отдельного ключа: рабочего для обычных операций, аварийного — для экстренных. Украденного кошелька мало.",
+      feat1Title:"Двухфакторная защита", feat1Desc:"Для Ethereum-сейфов каждый вывод и перевод требует кошелька и отдельного ключа: рабочего для обычных операций, аварийного — для экстренных. Украденного кошелька недостаточно.",
       feat2Title:"Скорость или задержка — на выбор", feat2Desc:"На уровне SAFE вывод, перевод и пополнение проходят сразу. На уровнях VAULT и FORTRESS вывод закрыт выбранное время после открытия сейфа — до 72 и до 168 часов.",
-      feat3Title:"Аварийный адрес", feat3Desc:"Задаётся заранее, а сменить его можно только через 7 дней — вор не успеет подменить его на свой.",
+      feat3Title:"Аварийный адрес", feat3Desc:"Задаётся заранее, а сменить его можно только через 7 дней ожидания — времени на подмену нет.",
       feat4Title:"Сверхсрочный вывод", feat4Desc:"Мгновенный вывод 80% на резерв. Без подписей. Когда каждая секунда на счету.",
       whoTitle1:"Для тех, кто хранит ", whoTitle2:"серьёзные суммы",
       whoDesc:"AnchorVaultCoin создан для тех, кто держит в криптовалюте заметные суммы. Хранить их в кошельке с одним ключом — лишний риск.",
@@ -972,7 +972,7 @@ Android (v1.3.0):
       who2:"Долгосрочные держатели", who2desc:"Защищай активы, которые планируешь хранить годами.",
       who3:"Хранители", who3desc:"Два ключа и аварийный адрес — серьёзная защита для серьёзных сумм.",
       secTitle1:"Безопасность ", secTitle2:"в цифрах",
-      sec1:"тестов пройдено", sec2:"ключа на каждый сейф",
+      sec1:"тестов пройдено", sec2:"ключа на каждый Ethereum-сейф",
       sec3:"аудит Hexens завершён", sec4:"некастодиально",
       ctaTitle:"Твоя крипта заслуживает большего, чем один ключ",
       ctaDesc:"Защити сбережения сегодня, чтобы завтра не смотреть на пустой баланс.",
@@ -1023,7 +1023,7 @@ Android (v1.3.0):
       utxoTitle1:"Bitcoin and Litecoin — ",utxoS1:"automated checks of the vault code", utxoS2:"full vault cycle — on both Bitcoin and Litecoin", utxoS3:"keys held by the watcher: nothing to steal", utxoS4:"days of waiting — three protection levels",  utxoTitle2:"the same vault",
       utxoDesc:"BTC and LTC vaults run in the AnchorVaultCoin desktop app, with no node of your own and no middlemen. The money stays on the Bitcoin or Litecoin network — under your keys. During launch one vault holds 0.001–0.01 BTC or 0.1–10 LTC.",
       utxo1Title:"Two-step withdrawal", utxo1Desc:"A withdrawal is started, then there is a wait (1, 3 or 7 days depending on the vault level), and only then the money leaves. During the wait the withdrawal can be cancelled. At the FORTRESS level a withdrawal is also confirmed with the paper revault phrase.",
-      utxo2Title:"Your own wallet phrase", utxo2Desc:"Sign in with your wallet phrase — Trust, Exodus, Sparrow and others. One phrase restores your Ethereum, Bitcoin and Litecoin wallets.",
+      utxo2Title:"Your own wallet phrase", utxo2Desc:"Sign in with your wallet phrase — Trust, Exodus, Sparrow and others. The phrase is entered only in the desktop app — not on the website or in the control panel.",
       utxo3Title:"Watcher and cancel", utxo3Desc:"If someone other than the owner starts a withdrawal, the app (while it is open) cancels it by itself with a pre-signed cancel and returns the money to the vault.", utxo4Title:"Reserve address", utxo4Desc:"A BTC or LTC vault cannot be opened without one. In an emergency, one button sends the vault’s money to your reserve address — the project fee is 10%. Changing the address takes a 7-day wait.",
       utxoDl:"⬇️ Download the app — Windows, macOS, Linux",
       dlNew:"All files, a no-install Windows archive and SHA-256 checksums — download page",
@@ -1035,11 +1035,11 @@ Android (v1.3.0):
       howTitle1:"Protect your capital in ", howTitle2:"3 simple steps",
       step1Title:"Set a backup address", step1Desc:"30 seconds, once. Your cold wallet, ready for an emergency evacuation at any moment.",
       step2Title:"Create two authorization keys", step2Desc:"A Main key for everyday operations and an Emergency key for emergencies. Both are kept apart from your wallet: stealing the wallet alone is not enough — the key is needed too.",
-      step3Title:"Sleep peacefully", step3Desc:"Your ANCR, USDT and USDC sit in isolated cells under two-factor protection. Phishing and malicious extensions can't reach them.",
+      step3Title:"Ethereum vault under double protection", step3Desc:"Compromising the main wallet alone is not enough to withdraw assets — an authorization key is also required. Protection depends on keeping both keys safe.",
       featuresTitle1:"", featuresTitle2:"Features",
-      feat1Title:"Two-factor protection", feat1Desc:"Every withdrawal and transfer needs your wallet plus a separate key: the Main key for everyday operations, the Emergency key for emergencies. A stolen wallet alone is not enough.",
+      feat1Title:"Two-factor protection", feat1Desc:"For Ethereum vaults, every withdrawal and transfer needs your wallet plus a separate key: the Main key for everyday operations, the Emergency key for emergencies. A stolen wallet alone is not enough.",
       feat2Title:"Speed or delay — your choice", feat2Desc:"On the SAFE level withdrawals, transfers and deposits go through at once. On VAULT and FORTRESS, withdrawals stay locked for the chosen time after the vault is opened — up to 72 and up to 168 hours.",
-      feat3Title:"Emergency address", feat3Desc:"Set in advance, and it can only be changed after 7 days — a thief has no time to swap it for their own.",
+      feat3Title:"Emergency address", feat3Desc:"Set in advance, and it can only be changed after a 7-day delay — there is no window to swap it for another.",
       feat4Title:"Super-urgent exit", feat4Desc:"Instant 80% withdrawal to your reserve. No signature required. For when every second counts.",
       whoTitle1:"Built for those holding ", whoTitle2:"serious amounts",
       whoDesc:"AnchorVaultCoin is made for people who hold meaningful sums in crypto. Keeping them in a single-key wallet is an unnecessary risk.",
@@ -1047,7 +1047,7 @@ Android (v1.3.0):
       who2:"Long-term holders", who2desc:"Protect assets you plan to hold for years.",
       who3:"Long-term holders", who3desc:"Two keys plus an emergency address — serious protection for serious holdings.",
       secTitle1:"Security ", secTitle2:"in numbers",
-      sec1:"tests passed", sec2:"keys per vault",
+      sec1:"tests passed", sec2:"keys per Ethereum vault",
       sec3:"Hexens audit completed", sec4:"non-custodial",
       ctaTitle:"Your crypto deserves more than a single key",
       ctaDesc:"Protect your savings today, so you never stare at an empty balance tomorrow.",
@@ -1097,7 +1097,7 @@ Android (v1.3.0):
       utxoTitle1:"比特币和莱特币 — ",utxoS1:"项保险库代码自动化检查", utxoS2:"完整保险库流程——比特币和莱特币均通过", utxoS3:"守护程序持有的密钥：无物可盗", utxoS4:"天等待期——三个保护级别",  utxoTitle2:"同样的保险库",
       utxoDesc:"BTC 和 LTC 保险库在 AnchorVaultCoin 桌面应用中运行，无需自建节点，也没有中间人。资金留在比特币或莱特币网络上——由您的密钥掌控。启动期间单个保险库限额为 0.001–0.01 BTC 或 0.1–10 LTC。",
       utxo1Title:"两步提款", utxo1Desc:"先发起提款，然后等待（按保险库级别为 1、3 或 7 天），之后资金才会转出。等待期间可以取消提款。FORTRESS 级别的提款还需用纸上的 revault 助记词确认。",
-      utxo2Title:"用自己的钱包助记词", utxo2Desc:"用您钱包的助记词登录——Trust、Exodus、Sparrow 等。一个助记词即可恢复以太坊、比特币和莱特币钱包。",
+      utxo2Title:"用自己的钱包助记词", utxo2Desc:"用您钱包的助记词登录——Trust、Exodus、Sparrow 等。助记词仅在桌面应用中输入——不在网站或控制面板中。",
       utxo3Title:"守护与取消", utxo3Desc:"如果不是所有者发起了提款，应用（在运行时）会用预签名的取消交易自动撤销，并把资金退回保险库。", utxo4Title:"备用地址", utxo4Desc:"没有备用地址就无法开设 BTC 或 LTC 保险库。遇到危险时，一键即可把保险库的资金转到您的备用地址——项目手续费为 10%。更换地址需等待 7 天。",
       utxoDl:"⬇️ 下载应用 — Windows、macOS、Linux",
       dlNew:"全部文件、免安装的 Windows 压缩包和 SHA-256 校验和——下载页面",
@@ -1109,11 +1109,11 @@ Android (v1.3.0):
       howTitle1:"资金保护的 ", howTitle2:"3 个简单步骤",
       step1Title:"设置备份地址", step1Desc:"只需30秒，一次完成。你的冷钱包随时可用于紧急撤离。",
       step2Title:"创建两个授权密钥", step2Desc:"主密钥用于日常操作，紧急密钥用于紧急情况。两者都与钱包分开保管：仅偷走钱包不够，还需要密钥。",
-      step3Title:"安心入睡", step3Desc:"你的 ANCR、USDT、USDC 锁定在隔离单元中，受双因素保护。网络钓鱼和恶意扩展无法触及。",
+      step3Title:"以太坊保险库受双重保护", step3Desc:"仅主钱包被盗无法提取资产——还需要授权密钥。保护效果取决于两个密钥的安全保管。",
       featuresTitle1:"", featuresTitle2:"功能",
-      feat1Title:"双因素保护", feat1Desc:"每笔提现和转账都需要您的钱包加上一把独立密钥：日常操作用主密钥，紧急情况用紧急密钥。仅有被盗钱包无济于事。",
+      feat1Title:"双因素保护", feat1Desc:"以太坊保险库的每笔提现和转账都需要钱包加上独立密钥：日常操作用主密钥，紧急情况用紧急密钥。仅有被盗钱包无济于事。",
       feat2Title:"速度或延迟——由您选择", feat2Desc:"SAFE 级别下提现、转账和存款即时完成。VAULT 和 FORTRESS 级别下，开设保险库后提现在所选时间内锁定——最长 72 小时和 168 小时。",
-      feat3Title:"紧急地址", feat3Desc:"预先设定，且只能在 7 天后更改——小偷来不及换成自己的地址。",
+      feat3Title:"紧急地址", feat3Desc:"预先设定，且只能在 7 天等待后更改——没有窗口期可以替换。",
       feat4Title:"紧急提款", feat4Desc:"即时提现 80% 至储备地址。无需签名。争分夺秒之时。",
       whoTitle1:"为持有 ", whoTitle2:"大量资产者打造",
       whoDesc:"AnchorVaultCoin 专为持有较大金额加密货币的人打造。将其存放在单一密钥钱包中是不必要的风险。",
@@ -1121,7 +1121,7 @@ Android (v1.3.0):
       who2:"长期持有者", who2desc:"保护你计划长期持有的资产。",
       who3:"长期持有者", who3desc:"双密钥加紧急地址——为大额资产提供可靠保护。",
       secTitle1:"安全 ", secTitle2:"数据",
-      sec1:"项测试通过", sec2:"每个保险库的密钥",
+      sec1:"项测试通过", sec2:"每个以太坊保险库的密钥",
       sec3:"Hexens 审计已完成", sec4:"非托管",
       ctaTitle:"你的加密资产值得多于一把钥匙",
       ctaDesc:"今天就保护你的储蓄，以免明天面对空余额。",
@@ -1214,6 +1214,13 @@ Android (v1.3.0):
     const canon = document.querySelector('link[rel="canonical"]');
     if (canon) canon.setAttribute('href', 'https://anchorvaultcoin.com/' + (code === 'ru' ? '' : '?lang=' + code));
     document.documentElement.lang = code === 'zh' ? 'zh-Hans' : code;
+    const ogLocaleMap = {ru:'ru_RU', en:'en_US', zh:'zh_CN'};
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.setAttribute('content', ogLocaleMap[code] || 'ru_RU');
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', meta.title);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', meta.desc);
 
     // Header
     const navVaultSpan = document.querySelector('#navBtnVault span');
