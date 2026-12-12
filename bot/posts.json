@@ -72,7 +72,7 @@
   },
   {
     "id": 49,
-    "posted": false,
+    "posted": true,
     "ru": "AnchorVaultCoin: новый дизайн везде\n\nОбновили внешний вид всех частей проекта — тёмно-синяя тема с золотом, единый стиль на ПК, в браузере и на сайте.\n\n💻 Пульт на ПК 1.5.0 (Windows · macOS · Linux) — новая главная: активы, сейфы и карточка выбранного сейфа на одном экране. Обновление по кнопке, с подписью Creator.\n🌐 Пульт в браузере — тот же дизайн, подключается только к вашему кошельку (MetaMask, Rabby, Trust и др.), ключи в браузере не создаются и не хранятся.\n📱 Android 1.3.0 — подключение телефона к ПК по QR.\n🏠 Новый сайт и блог на трёх языках: RU · EN · 中文.\n📄 Опубликован whitepaper (EN): устройство сейфа, токен ANCR, комиссии, аудит, адреса контрактов.\n\nКонтракт сейфов — основная сеть Ethereum, аудит Hexens.\n\nhttps://anchorvaultcoin.com\n\nWhitepaper:\nhttps://anchorvaultcoin.com/en/whitepaper/",
     "en": "AnchorVaultCoin: a new look everywhere\n\nAll parts of the project got a fresh navy-and-gold design — one style across desktop, browser and website.\n\n💻 Desktop app 1.5.0 (Windows · macOS · Linux) — new home screen: assets, vaults and the selected vault card on one screen. One-button signed updates.\n🌐 Browser control panel — same design; it only connects to your own wallet (MetaMask, Rabby, Trust and others) and never creates or stores keys.\n📱 Android 1.3.0 — connect your phone to the desktop by QR.\n🏠 New website and blog in three languages: EN · RU · 中文.\n📄 Whitepaper is out: how the vault works, ANCR token, fees, audit, contract addresses.\n\nVault contract on Ethereum mainnet, audited by Hexens.\n\nhttps://anchorvaultcoin.com\n\nWhitepaper:\nhttps://anchorvaultcoin.com/en/whitepaper/",
     "emoji": "🎨"
