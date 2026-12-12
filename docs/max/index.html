@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AnchorVaultCoin — мини-приложение</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.png">
+<script src="https://st.max.ru/js/max-web-app.js"></script>
+<style>
+:root{--bg:#0b101c;--card:#131a2a;--line:#22304a;--txt:#eef2f8;--mut:#93a0b8;--gold:#f2b632;--red:#d63031;--ok:#2ecc71}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+header img{width:44px;height:44px;border-radius:50%}
+.brand .n{font-weight:700;font-size:18px}.brand .s{color:var(--mut);font-size:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;background:var(--card);border:1px solid var(--line);color:var(--mut);padding:9px 4px;border-radius:10px;font-weight:600;font-size:14px}
+.tabs button.on{color:var(--bg);background:var(--gold);border-color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.row span{color:var(--mut)}
+.ok{color:var(--ok)}.bad{color:var(--red)}.err{color:var(--red)}
+label{display:block;color:var(--mut);margin-bottom:6px}
+.in{display:flex;gap:8px}
+input{flex:1;min-width:0;background:#0d1424;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px;font-size:14px}
+button.p,a.p{background:var(--gold);color:#111;border:0;border-radius:10px;padding:10px 14px;font-weight:700;text-decoration:none;display:inline-block;text-align:center;cursor:pointer}
+button.g,a.g{background:transparent;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;display:block;text-align:center;margin-top:8px;cursor:pointer;width:100%;font-size:15px}
+.vault{border-top:1px solid var(--line);padding:8px 0}.vault .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}.m{color:var(--mut);font-size:13px}
+.note{color:var(--mut);font-size:12px;margin:10px 0 0}
+.news .badge{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:11px;padding:2px 8px;border-radius:6px;margin-right:6px}
+.news .k{color:var(--gold);font-weight:700;font-size:12px;text-transform:uppercase}
+.news .a{color:var(--gold);font-size:24px;font-weight:800;margin:4px 0}
+.news h3{margin:4px 0 8px;font-size:16px}
+.news p{margin:6px 0;font-size:14px}.news p b{color:var(--gold)}
+.news .src{font-size:13px;color:var(--mut)}
+.news a{color:#7fb2ff}
+code{font-size:11px;word-break:break-all;color:var(--mut)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <img src="../ancr-logo-64.png" alt="">
+  <div class="brand"><div class="n">AnchorVaultCoin</div><div class="s">Ethereum BTC/LTC</div></div>
+</header>
+
+<div class="tabs">
+  <button data-tab="news" class="on">Взломы</button>
+  <button data-tab="vault">Мой сейф</button>
+  <button data-tab="app">Приложение</button>
+</div>
+
+<section id="tab-news"><div id="news"><div class="card m">Загрузка…</div></div></section>
+
+<section id="tab-vault" class="hide">
+  <div class="card">
+    <div class="row"><span>Контракт сейфов</span><b id="cStatus">…</b></div>
+    <div class="row"><span>Сожжено ANCR</span><b id="cBurned">…</b></div>
+  </div>
+  <div class="card">
+    <label for="addr">Адрес вашего кошелька (Ethereum)</label>
+    <div class="in"><input id="addr" spellcheck="false" autocomplete="off" placeholder="0x…"><button class="p" id="check">Показать</button></div>
+    <div id="vaults"></div>
+    <p class="note">Только просмотр. Здесь никогда не спрашивают ключи, фразы или подписи. Операции с сейфом — в пульте или приложении, не в мессенджере.</p>
+  </div>
+  <div class="card">
+    <div class="m">Официальные контракты (Ethereum mainnet)</div>
+    <div class="row"><span>Сейфы</span></div><code>0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929</code>
+    <div class="row"><span>ANCR</span></div><code>0x52FBd42e9c9CBD3E1CED969EE4245C0e6ED9219B</code>
+    <p class="note">Всё, что называется ANCR или AnchorVaultCoin по другим адресам, — не наше.</p>
+  </div>
+</section>
+
+<section id="tab-app" class="hide">
+  <div class="card">
+    <b>Сейф для криптоактивов</b>
+    <p class="m">Два раздельных ключа, таймлок и экстренный вывод. Ethereum-токены, биткоин и лайткоин.</p>
+    <button class="g" data-link="https://anchorvaultcoin.com/pulse.html">Открыть пульт в браузере</button>
+    <button class="g" data-link="https://anchorvaultcoin.com/#download">Скачать для Android и ПК</button>
+    <button class="g" data-link="https://anchorvaultcoin.com/">Сайт</button>
+    <button class="g" data-link="https://anchorvaultcoin.com/hexens-audit-anchorvaultcoin-2026-08-10.pdf">Аудит Hexens (PDF)</button>
+  </div>
+  <div class="card">
+    <div class="m">Мы в соцсетях</div>
+    <button class="g" data-link="https://max.ru/channel_anchorvaultcoin">Канал в MAX</button>
+    <button class="g" data-link="https://t.me/AnchorVaultCoin">Telegram</button>
+    <button class="g" data-link="https://x.com/Anchorvaultcoin">X</button>
+    <button class="g" data-link="https://discord.gg/ydKjw4pAwH">Discord</button>
+    <button class="g" data-link="https://github.com/anchorvaultcoin-hash">GitHub</button>
+  </div>
+</section>
+
+<script>
+'use strict';
+const WA = window.WebApp || null;
+const VAULT = '0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929';
+const RPCS = ['https://ethereum-rpc.publicnode.com', 'https://eth.llamarpc.com', 'https://cloudflare-eth.com'];
+const SEL = { paused: '0x5c975abb', totalBurnedANCR: '0xc26b8eb9', userVaultCount: '0x79be23a2', getVaultCore: '0x239a61f0', symbol: '0x95d89b41', decimals: '0x313ce567' };
+const ST = ['активен', 'идёт передача', 'закрыт'];
+const LV = ['SAFE', 'VAULT', 'FORTRESS'];
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function openLink(url) {
+  if (WA && typeof WA.openLink === 'function') { try { WA.openLink(url); return; } catch (e) {} }
+  window.open(url, '_blank', 'noopener');
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-link]');
+  if (b) { e.preventDefault(); openLink(b.dataset.link); }
+});
+
+// вкладки
+let vaultLoaded = false;
+document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
+  ['news', 'vault', 'app'].forEach((t) => document.getElementById('tab-' + t).classList.toggle('hide', t !== b.dataset.tab));
+  if (b.dataset.tab === 'vault' && !vaultLoaded) { vaultLoaded = true; loadContract(); }
+}));
+
+// лента разборов (её дописывает бот: bot/hack_bot.py)
+async function loadNews() {
+  const box = document.getElementById('news');
+  try {
+    const r = await fetch('news.json?' + Math.floor(Date.now() / 600000));
+    const list = await r.json();
+    box.innerHTML = list.slice(0, 15).map((n) => {
+      const d = n.date.split('-').reverse().join('.');
+      return '<div class="card news"><div><span class="badge">ВЗЛОМ</span><span class="m">' + esc(d) + '</span></div>' +
+        '<div class="k" style="margin-top:8px">' + esc(n.kind) + '</div>' +
+        (n.amount ? '<div class="a">' + esc(n.amount) + '</div>' : '') +
+        '<h3>' + esc(n.title) + '</h3>' +
+        '<p><b>Корень проблемы:</b> ' + esc(n.root) + '</p>' +
+        '<p><b>Как устроен AnchorVaultCoin:</b> ' + esc(n.arg) + '</p>' +
+        '<div class="src">Источник: <a href="#" data-link="' + esc(n.link) + '">' + esc(n.source) + '</a></div></div>';
+    }).join('') || '<div class="card m">Пока пусто.</div>';
+  } catch (e) {
+    box.innerHTML = '<div class="card err">Не удалось загрузить ленту.</div>';
+  }
+}
+
+// чтение контракта через публичные узлы (только просмотр)
+async function ethCall(to, data) {
+  let last;
+  for (const url of RPCS) {
+    try {
+      const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to, data }, 'latest'] }) });
+      const j = await r.json();
+      if (j.error) throw new Error(j.error.message || 'rpc');
+      return j.result;
+    } catch (e) { last = e; }
+  }
+  throw last || new Error('rpc');
+}
+const pad = (h) => h.replace(/^0x/, '').toLowerCase().padStart(64, '0');
+const word = (r, i) => r.slice(2 + i * 64, 2 + (i + 1) * 64);
+const big = (w) => BigInt('0x' + (w || '0'));
+function strAt(r, off) {
+  const len = Number(big(word(r, off)));
+  const hex = r.slice(2 + (off + 1) * 64, 2 + (off + 1) * 64 + len * 2);
+  return new TextDecoder().decode(new Uint8Array((hex.match(/../g) || []).map((x) => parseInt(x, 16))));
+}
+function fmt(a, dec) {
+  const base = 10n ** BigInt(dec);
+  const frac = (a % base).toString().padStart(dec, '0').slice(0, 6).replace(/0+$/, '');
+  return (a / base).toLocaleString('ru-RU') + (frac ? ',' + frac : '');
+}
+const tokens = {};
+async function tokenInfo(addr) {
+  if (tokens[addr]) return tokens[addr];
+  let symbol = addr.slice(0, 8) + '…', decimals = 18;
+  try { const r = await ethCall(addr, SEL.symbol); symbol = strAt(r, Number(big(word(r, 0))) / 32) || symbol; } catch (e) {}
+  try { decimals = Number(big(word(await ethCall(addr, SEL.decimals), 0))); } catch (e) {}
+  return (tokens[addr] = { symbol, decimals });
+}
+async function loadContract() {
+  const st = document.getElementById('cStatus'), bn = document.getElementById('cBurned');
+  try {
+    const p = big(word(await ethCall(VAULT, SEL.paused), 0)) === 1n;
+    st.textContent = p ? 'Пауза' : 'Работает'; st.className = p ? 'bad' : 'ok';
+    bn.textContent = fmt(big(word(await ethCall(VAULT, SEL.totalBurnedANCR), 0)), 18);
+  } catch (e) { st.textContent = 'Ошибка сети'; st.className = 'err'; bn.textContent = '—'; }
+}
+async function showVaults() {
+  const box = document.getElementById('vaults');
+  const addr = document.getElementById('addr').value.trim();
+  if (!/^0x[0-9a-fA-F]{40}$/.test(addr)) { box.innerHTML = '<p class="err">Введите адрес вида 0x… (42 символа).</p>'; return; }
+  try { localStorage.setItem('addr', addr); } catch (e) {}
+  box.innerHTML = '<p class="m">Загрузка…</p>';
+  try {
+    const count = Number(big(word(await ethCall(VAULT, SEL.userVaultCount + pad(addr)), 0)));
+    if (!count) { box.innerHTML = '<p class="m">У этого адреса нет сейфов.</p>'; return; }
+    let html = '';
+    for (let vid = 1; vid <= Math.min(count, 50); vid++) {
+      let r;
+      try { r = await ethCall(VAULT, SEL.getVaultCore + pad(addr) + pad(vid.toString(16))); } catch (e) { continue; }
+      const id = big(word(r, 0)), token = '0x' + word(r, 1).slice(24), amount = big(word(r, 2));
+      const name = strAt(r, Number(big(word(r, 3))) / 32), status = Number(big(word(r, 4))), level = Number(big(word(r, 5)));
+      const t = await tokenInfo(token);
+      html += '<div class="vault"><div class="t"><span>' + esc(name || 'Сейф #' + id) + '</span><span>' + esc(fmt(amount, t.decimals)) + ' ' + esc(t.symbol) +
+        '</span></div><div class="m">#' + id + ' · ' + esc(LV[level] || level) + ' · ' + esc(ST[status] || status) + '</div></div>';
+    }
+    box.innerHTML = html || '<p class="m">У этого адреса нет сейфов.</p>';
+  } catch (e) { box.innerHTML = '<p class="err">Ошибка сети, попробуйте позже.</p>'; }
+}
+document.getElementById('check').addEventListener('click', showVaults);
+document.getElementById('addr').addEventListener('keydown', (e) => { if (e.key === 'Enter') showVaults(); });
+try { const a = localStorage.getItem('addr'); if (a) document.getElementById('addr').value = a; } catch (e) {}
+loadNews();
+</script>
+</body>
+</html>
