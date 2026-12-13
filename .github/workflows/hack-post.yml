@@ -38,3 +38,7 @@ jobs:
           git commit -m "bot: hack news posted"
           git pull --rebase --quiet
           git push
+          sleep 60
+          body='{"host":"anchorvaultcoin.com","key":"b59cf3960ab38eafaf2e82d7b32d09cd","keyLocation":"https://anchorvaultcoin.com/b59cf3960ab38eafaf2e82d7b32d09cd.txt","urlList":["https://anchorvaultcoin.com/max/"]}'
+          curl -s -o /dev/null -w "IndexNow %{http_code}\n" -X POST https://yandex.com/indexnow -H 'Content-Type: application/json' --data "$body" || true
+          curl -s -o /dev/null -w "IndexNow %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' --data "$body" || true
