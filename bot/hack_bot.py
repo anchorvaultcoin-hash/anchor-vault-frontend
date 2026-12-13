@@ -483,8 +483,36 @@ def update_feed(it, kind, amount, text):
         f.write("\n")
 
 
+def post_backlog():
+    """Разовая выкладка готовых постов из bot/backlog (NN_имя.txt + NN_имя.jpg) в Telegram.
+    Опубликованный пост удаляется из папки, коммит делает workflow."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chat = os.environ.get("TELEGRAM_CHAT")
+    folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "backlog")
+    if not (token and chat and os.path.isdir(folder)):
+        return
+    for name in sorted(f for f in os.listdir(folder) if f.endswith(".txt")):
+        txt = os.path.join(folder, name)
+        img = txt[:-4] + ".jpg"
+        if not os.path.exists(img):
+            continue
+        with open(txt, encoding="utf-8") as f:
+            text = f.read().strip()
+        try:
+            post_telegram(token, chat, text, img)
+            print("Telegram: опубликован", name)
+            os.remove(txt)
+            os.remove(img)
+            time.sleep(3)
+        except Exception as e:
+            print("Telegram: ошибка", name, e)
+            break
+
+
 def main():
     dry = "--dry" in sys.argv
+    if not dry:
+        post_backlog()
     state = load_state()
     it = pick(state)
     if not it:
