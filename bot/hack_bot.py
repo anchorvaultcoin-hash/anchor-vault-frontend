@@ -460,6 +460,37 @@ def post_telegram(token, chat, text, image_path):
                      {"chat_id": chat, "text": text, "disable_web_page_preview": True})
 
 
+MINIAPP_HTML = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "max", "index.html")
+
+
+def render_static(feed):
+    """Те же карточки, что рисует мини-приложение, но прямо в HTML — чтобы страницу видели Google и Яндекс."""
+    from html import escape as e
+    cards = []
+    for n in feed[:15]:
+        d = ".".join(reversed(n["date"].split("-")))
+        cards.append(
+            '<div class="card news"><div><span class="badge">ВЗЛОМ</span><span class="m">' + e(d) + '</span></div>'
+            '<div class="k" style="margin-top:8px">' + e(n["kind"]) + '</div>'
+            + ('<div class="a">' + e(n["amount"]) + '</div>' if n.get("amount") else '')
+            + '<h3>' + e(n["title"]) + '</h3>'
+            '<p><b>Корень проблемы:</b> ' + e(n["root"]) + '</p>'
+            '<p><b>Как устроен AnchorVaultCoin:</b> ' + e(n["arg"]) + '</p>'
+            '<div class="src">Источник: <a href="' + e(n["link"]) + '" data-link="' + e(n["link"])
+            + '" rel="nofollow noopener" target="_blank">' + e(n["source"]) + '</a></div></div>')
+    try:
+        with open(MINIAPP_HTML, encoding="utf-8") as f:
+            page = f.read()
+    except OSError:
+        return
+    a, b = page.find("<!--NEWS-->"), page.find("<!--/NEWS-->")
+    if a < 0 or b < 0:
+        return
+    page = page[:a + len("<!--NEWS-->")] + "\n".join(cards) + page[b:]
+    with open(MINIAPP_HTML, "w", encoding="utf-8") as f:
+        f.write(page)
+
+
 def update_feed(it, kind, amount, text):
     """Короткая лента для мини-приложения: последние 30 разборов."""
     try:
@@ -481,6 +512,7 @@ def update_feed(it, kind, amount, text):
     with open(FEED_FILE, "w", encoding="utf-8") as f:
         json.dump(feed[:30], f, ensure_ascii=False, indent=1)
         f.write("\n")
+    render_static(feed)
 
 
 def post_backlog():
