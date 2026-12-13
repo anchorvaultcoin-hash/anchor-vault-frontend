@@ -1,14 +1,6 @@
 [
   {
     "source": "CoinDesk",
-    "title": "Experts divided over Binance hack asset freezes, warn recovery is another matter",
-    "link": "https://www.coindesk.com/business/2026/10/30/experts-divided-over-binance-hack-asset-freezes-warn-recovery-is-another-matter",
-    "date": "Fri, 30 Oct 2026 19:55:00 +0000",
-    "collected": "2026-10-31",
-    "used": false
-  },
-  {
-    "source": "CoinDesk",
     "title": "Binance uncovers wider breach in $6.3 billion exploit, targets Sunday withdrawal restart",
     "link": "https://www.coindesk.com/tech/2026/10/30/binance-uncovers-wider-breach-in-usd6-3-billion-exploit-targets-sunday-withdrawal-restart",
     "date": "Fri, 30 Oct 2026 16:31:17 +0000",
@@ -1597,6 +1589,14 @@
     "link": "https://decrypt.co/384944/another-24m-of-irish-drug-dealers-lost-bitcoin-moves-to-coinbase",
     "date": "Thu, 10 Dec 2026 14:02:20 +0000",
     "collected": "2026-12-10",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
+    "link": "https://cointelegraph.com/news/hylo-offers-10-bounty-to-recover-funds-after-986m-solana-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Sun, 13 Dec 2026 07:13:02 +0000",
+    "collected": "2026-12-13",
     "used": false
   }
 ]
