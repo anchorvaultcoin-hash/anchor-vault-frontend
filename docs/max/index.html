@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AnchorVaultCoin — мини-приложение</title>
-<meta name="robots" content="noindex">
+<title>Взломы в криптоиндустрии: разборы и проверка сейфа — AnchorVaultCoin</title>
+<meta name="description" content="Разборы свежих взломов в криптоиндустрии: что случилось, в чём корень проблемы и почему сейф AnchorVaultCoin (Ethereum, BTC/LTC) устроен иначе. Просмотр сейфа по адресу без ключей.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://anchorvaultcoin.com/max/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anchorvaultcoin.com/max/">
+<meta property="og:title" content="Взломы в криптоиндустрии: разборы — AnchorVaultCoin">
+<meta property="og:description" content="Свежие взломы, корень проблемы и чем устроен сейф AnchorVaultCoin. Ключи и фразы не запрашиваются.">
+<meta property="og:image" content="https://anchorvaultcoin.com/og-v2.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png">
 <script src="https://st.max.ru/js/max-web-app.js"></script>
 <style>
@@ -51,7 +59,9 @@ code{font-size:11px;word-break:break-all;color:var(--mut)}
   <button data-tab="app">Приложение</button>
 </div>
 
-<section id="tab-news"><div id="news"><div class="card m">Загрузка…</div></div></section>
+<section id="tab-news"><h1 class="m" style="font-size:15px;font-weight:600;margin:0 0 10px">Взломы в криптоиндустрии: разборы и выводы</h1><div id="news"><!--NEWS--><div class="card news"><div><span class="badge">ВЗЛОМ</span><span class="m">11.12.2026</span></div><div class="k" style="margin-top:8px">Манипуляция ценой</div><div class="a">$9,9 млн</div><h3>Hylo (Solana): атакующий накрутил курс hyloSOL на 13% и 11 раз продал его протоколу по завышенной цене</h3><p><b>Корень проблемы:</b> протокол брал цену из источника, который можно сдвинуть или подделать, и выдавал деньги под «раздутый» залог.</p><p><b>Как устроен AnchorVaultCoin:</b> сейф ничего не обменивает, не выдаёт займов и не спрашивает цены — оракулов в контракте нет. Вывод возвращает ровно внесённое и только по подписи ключа сейфа.</p><div class="src">Источник: <a href="https://bitquery.io/investigations/hylo-exploit-solana-stablecoin" data-link="https://bitquery.io/investigations/hylo-exploit-solana-stablecoin" rel="nofollow noopener" target="_blank">Bitquery</a></div></div>
+<div class="card news"><div><span class="badge">ВЗЛОМ</span><span class="m">03.12.2026</span></div><div class="k" style="margin-top:8px">Манипуляция ценой</div><div class="a">$2,23 млн</div><h3>Hydration (Polkadot): поддельная цена «1 SPY = $2 млрд», 19 займов за полторы минуты</h3><p><b>Корень проблемы:</b> протокол брал цену из источника, который можно сдвинуть или подделать, и выдавал деньги под «раздутый» залог.</p><p><b>Как устроен AnchorVaultCoin:</b> сейф ничего не обменивает, не выдаёт займов и не спрашивает цены — оракулов в контракте нет. Вывод возвращает ровно внесённое и только по подписи ключа сейфа.</p><div class="src">Источник: <a href="https://changenow.io/blog/crypto-hacks-december" data-link="https://changenow.io/blog/crypto-hacks-december" rel="nofollow noopener" target="_blank">ChangeNOW</a></div></div>
+<div class="card news"><div><span class="badge">ВЗЛОМ</span><span class="m">02.12.2026</span></div><div class="k" style="margin-top:8px">Печать токенов из воздуха</div><div class="a">$9,87 млн</div><h3>ApeChain: ошибка в механизме доходности превратила 1 APE в 268 млн APE</h3><p><b>Корень проблемы:</b> ошибка в учёте позволила создать токены без обеспечения и обменять их на настоящие.</p><p><b>Как устроен AnchorVaultCoin:</b> сейф не начисляет доход и не выпускает токены. В контракте есть правило: на балансе всегда не меньше суммы всех вкладов и резервов, и его проверяют тесты на случайных данных (фаззинг).</p><div class="src">Источник: <a href="https://changenow.io/blog/crypto-hacks-december" data-link="https://changenow.io/blog/crypto-hacks-december" rel="nofollow noopener" target="_blank">ChangeNOW</a></div></div><!--/NEWS--></div></section>
 
 <section id="tab-vault" class="hide">
   <div class="card">
@@ -132,7 +142,7 @@ async function loadNews() {
         '<h3>' + esc(n.title) + '</h3>' +
         '<p><b>Корень проблемы:</b> ' + esc(n.root) + '</p>' +
         '<p><b>Как устроен AnchorVaultCoin:</b> ' + esc(n.arg) + '</p>' +
-        '<div class="src">Источник: <a href="#" data-link="' + esc(n.link) + '">' + esc(n.source) + '</a></div></div>';
+        '<div class="src">Источник: <a href="' + esc(n.link) + '" data-link="' + esc(n.link) + '" rel="nofollow noopener" target="_blank">' + esc(n.source) + '</a></div></div>';
     }).join('') || '<div class="card m">Пока пусто.</div>';
   } catch (e) {
     box.innerHTML = '<div class="card err">Не удалось загрузить ленту.</div>';
