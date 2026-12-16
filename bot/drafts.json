@@ -1,21 +1,5 @@
 [
   {
-    "source": "CoinDesk",
-    "title": "Binance arranges $6.34 billion to cover losses from record crypto hack",
-    "link": "https://www.coindesk.com/business/2026/10/30/binance-arranges-usd6-34-billion-to-cover-losses-from-record-crypto-hack",
-    "date": "Fri, 30 Oct 2026 12:13:02 +0000",
-    "collected": "2026-10-31",
-    "used": false
-  },
-  {
-    "source": "CoinDesk",
-    "title": "Here's how big bitcoin traders responded after the Binance hack hit",
-    "link": "https://www.coindesk.com/daybook-us/2026/10/30/here-s-how-big-bitcoin-traders-responded-after-the-binance-hack-hit",
-    "date": "Fri, 30 Oct 2026 11:51:26 +0000",
-    "collected": "2026-10-31",
-    "used": false
-  },
-  {
     "source": "Cointelegraph",
     "title": "Binance $6.3B record hack sparks pre-election political chatter",
     "link": "https://cointelegraph.com/news/binance-63b-record-hack-sparks-pre-election-political-chatter?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -1597,6 +1581,22 @@
     "link": "https://decrypt.co/385044/fake-gta-6-pc-ports-are-spreading-crypto-stealing-malware",
     "date": "Mon, 14 Dec 2026 12:20:45 +0000",
     "collected": "2026-12-14",
+    "used": false
+  },
+  {
+    "source": "Decrypt",
+    "title": "Crypto Hack Losses Hit Record $9.6B in 2026 as Binance Heist Dominates: CertiK",
+    "link": "https://decrypt.co/385134/crypto-hack-losses-hit-record-9-6b-in-2026-as-binance-heist-dominates-certik",
+    "date": "Tue, 15 Dec 2026 14:01:02 +0000",
+    "collected": "2026-12-16",
+    "used": false
+  },
+  {
+    "source": "Decrypt",
+    "title": "Cyprus Operation Breaks Up $52M Crypto Investment Scam With 2,600 Victims",
+    "link": "https://decrypt.co/385129/cyprus-operation-breaks-up-52m-crypto-investment-scam-with-2600-victims",
+    "date": "Tue, 15 Dec 2026 11:11:07 +0000",
+    "collected": "2026-12-16",
     "used": false
   }
 ]
