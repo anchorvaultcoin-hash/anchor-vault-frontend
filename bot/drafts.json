@@ -1,14 +1,6 @@
 [
   {
     "source": "Cointelegraph",
-    "title": "Binance $6.3B record hack sparks pre-election political chatter",
-    "link": "https://cointelegraph.com/news/binance-63b-record-hack-sparks-pre-election-political-chatter?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "date": "Sat, 31 Oct 2026 10:21:32 +0000",
-    "collected": "2026-10-31",
-    "used": false
-  },
-  {
-    "source": "Cointelegraph",
     "title": "Binance hackers raced to move billions before it could be frozen",
     "link": "https://cointelegraph.com/magazine/binance-hackers-raced-to-move-billions-before-could-be-frozen?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "date": "Fri, 30 Oct 2026 18:28:38 +0000",
@@ -1597,6 +1589,14 @@
     "link": "https://decrypt.co/385129/cyprus-operation-breaks-up-52m-crypto-investment-scam-with-2600-victims",
     "date": "Tue, 15 Dec 2026 11:11:07 +0000",
     "collected": "2026-12-16",
+    "used": false
+  },
+  {
+    "source": "The Hacker News",
+    "title": "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens",
+    "link": "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
+    "date": "Wed, 16 Dec 2026 22:26:17 +0530",
+    "collected": "2026-12-17",
     "used": false
   }
 ]
