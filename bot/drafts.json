@@ -1,22 +1,6 @@
 [
   {
     "source": "Decrypt",
-    "title": "Binance Hack: Why Bitcoin Didn't Crash Like It Did in 2018",
-    "link": "https://decrypt.co/382257/binance-hack-why-bitcoin-didnt-crash",
-    "date": "Fri, 30 Oct 2026 18:45:03 +0000",
-    "collected": "2026-10-31",
-    "used": false
-  },
-  {
-    "source": "Decrypt",
-    "title": "Secret Service, FBI Join Binance Hack Probe as Circle Freezes $823 Million",
-    "link": "https://decrypt.co/382268/secret-service-fbi-binance-hack-probe",
-    "date": "Fri, 30 Oct 2026 17:50:26 +0000",
-    "collected": "2026-10-31",
-    "used": false
-  },
-  {
-    "source": "Decrypt",
     "title": "Binance Sets Aside $6.34B to Cover Hack Losses, CEO Says 'Your Assets Are Safe'",
     "link": "https://decrypt.co/382237/binance-sets-aside-6-34b-to-cover-hack-losses-ceo-says-your-assets-are-safe",
     "date": "Fri, 30 Oct 2026 16:34:21 +0000",
@@ -1597,6 +1581,22 @@
     "link": "https://thedefiant.io/news/security/fbi-warns-of-north-korean-job-scam-targeting-crypto-staff",
     "date": "Thu, 17 Dec 2026 23:46:29 GMT",
     "collected": "2026-12-18",
+    "used": false
+  },
+  {
+    "source": "Decrypt",
+    "title": "Crypto Thefts Topped a Record $10 Billion in 2026—With North Korea Behind Most of It",
+    "link": "https://decrypt.co/385400/crypto-thefts-record-10-billion-2026-north-korea",
+    "date": "Fri, 18 Dec 2026 21:36:02 +0000",
+    "collected": "2026-12-19",
+    "used": false
+  },
+  {
+    "source": "Decrypt",
+    "title": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
+    "link": "https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi",
+    "date": "Fri, 18 Dec 2026 13:18:36 +0000",
+    "collected": "2026-12-19",
     "used": false
   }
 ]
