@@ -1,38 +1,6 @@
 [
   {
     "source": "Decrypt",
-    "title": "Binance Sets Aside $6.34B to Cover Hack Losses, CEO Says 'Your Assets Are Safe'",
-    "link": "https://decrypt.co/382237/binance-sets-aside-6-34b-to-cover-hack-losses-ceo-says-your-assets-are-safe",
-    "date": "Fri, 30 Oct 2026 16:34:21 +0000",
-    "collected": "2026-10-31",
-    "used": false
-  },
-  {
-    "source": "Decrypt",
-    "title": "Elon Musk, CZ Trade Blows Over SpaceX Shares After $6.4B Binance Hack",
-    "link": "https://decrypt.co/382236/elon-musk-cz-trade-blows-spacex-shares-binance-hack",
-    "date": "Fri, 30 Oct 2026 16:25:06 +0000",
-    "collected": "2026-10-31",
-    "used": false
-  },
-  {
-    "source": "Decrypt",
-    "title": "What is EIP-7702? The Ethereum Upgrade Behind the $6.4B Binance Hack",
-    "link": "https://decrypt.co/resources/what-is-eip-7702-the-ethereum-upgrade-behind-the-6-4b-binance-hack",
-    "date": "Fri, 30 Oct 2026 14:17:34 +0000",
-    "collected": "2026-10-31",
-    "used": false
-  },
-  {
-    "source": "Decrypt",
-    "title": "Morning Minute: Binance’s $6.4B Hack Overshadows Hyperliquid’s Biggest Day",
-    "link": "https://decrypt.co/382225/morning-minute-binances-6-4b-hack-overshadows-hyperliquids-biggest-day",
-    "date": "Fri, 30 Oct 2026 12:31:30 +0000",
-    "collected": "2026-10-31",
-    "used": false
-  },
-  {
-    "source": "Decrypt",
     "title": "TRM and Chainalysis Tie $6.4B Binance Hack to North Korea's TraderTraitor",
     "link": "https://decrypt.co/382224/trm-and-chainalysis-tie-6-4b-binance-hack-to-north-koreas-tradertraitor",
     "date": "Fri, 30 Oct 2026 12:22:04 +0000",
@@ -1597,6 +1565,38 @@
     "link": "https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi",
     "date": "Fri, 18 Dec 2026 13:18:36 +0000",
     "collected": "2026-12-19",
+    "used": false
+  },
+  {
+    "source": "The Hacker News",
+    "title": "Investment Scam Spreads Android Rooting and iOS Malware Targeting 150+ Crypto Wallet Apps",
+    "link": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html",
+    "date": "Mon, 21 Dec 2026 17:00:25 +0530",
+    "collected": "2026-12-21",
+    "used": false
+  },
+  {
+    "source": "The Hacker News",
+    "title": "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist",
+    "link": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
+    "date": "Mon, 21 Dec 2026 12:57:23 +0530",
+    "collected": "2026-12-21",
+    "used": false
+  },
+  {
+    "source": "Decrypt",
+    "title": "North Korea Can Drain a Crypto Exchange in Minutes. Cashing Out Still Takes Months",
+    "link": "https://decrypt.co/385402/north-korea-drain-crypto-exchange-minutes-cashing-takes-months",
+    "date": "Sun, 20 Dec 2026 15:01:04 +0000",
+    "collected": "2026-12-21",
+    "used": false
+  },
+  {
+    "source": "The Defiant",
+    "title": "Initia Remains Halted After $3.5 Million USDC Theft",
+    "link": "https://thedefiant.io/news/hacks/initia-remains-halted-after-3-5-million-usdc-theft",
+    "date": "Mon, 21 Dec 2026 04:38:25 GMT",
+    "collected": "2026-12-21",
     "used": false
   }
 ]
