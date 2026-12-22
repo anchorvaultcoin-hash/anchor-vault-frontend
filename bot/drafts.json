@@ -1,13 +1,5 @@
 [
   {
-    "source": "Decrypt",
-    "title": "TRM and Chainalysis Tie $6.4B Binance Hack to North Korea's TraderTraitor",
-    "link": "https://decrypt.co/382224/trm-and-chainalysis-tie-6-4b-binance-hack-to-north-koreas-tradertraitor",
-    "date": "Fri, 30 Oct 2026 12:22:04 +0000",
-    "collected": "2026-10-31",
-    "used": false
-  },
-  {
     "source": "The Defiant",
     "title": "Binance Attacker Used EIP-7702 to Bypass Wallet Controls, Teng Says",
     "link": "https://thedefiant.io/news/hacks/binance-attacker-used-eip-7702-to-bypass-wallet-controls-teng-says",
@@ -1597,6 +1589,14 @@
     "link": "https://thedefiant.io/news/hacks/initia-remains-halted-after-3-5-million-usdc-theft",
     "date": "Mon, 21 Dec 2026 04:38:25 GMT",
     "collected": "2026-12-21",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
+    "link": "https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Tue, 22 Dec 2026 03:04:09 +0000",
+    "collected": "2026-12-22",
     "used": false
   }
 ]
