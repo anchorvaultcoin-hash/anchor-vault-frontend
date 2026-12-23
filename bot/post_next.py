@@ -26,6 +26,11 @@ def esc(t):
     return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def utm(url, source, campaign="blog"):
+    """Метка площадки для статистики: только сеть и тип поста, никаких данных о человеке."""
+    return f"{url}{'&' if '?' in url else '?'}utm_source={source}&utm_medium=social&utm_campaign={campaign}"
+
+
 def get(url, method="GET"):
     req = urllib.request.Request(url, method=method, headers={"User-Agent": "anchorvaultcoin-bot"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -34,12 +39,12 @@ def get(url, method="GET"):
 
 def build(posts):
     ru = posts.get("ru") or next(iter(posts.values()))
-    parts = [f"🔐 <b>{esc(ru['title'])}</b>\n\n{esc(ru['social'])}\n\n👉 <a href=\"{ru['url']}\">Читать разбор</a>"]
+    parts = [f"🔐 <b>{esc(ru['title'])}</b>\n\n{esc(ru['social'])}\n\n👉 <a href=\"{esc(utm(ru['url'], 'telegram'))}\">Читать разбор</a>"]
     for lang, flag, name in (("en", "🇬🇧", "English"), ("zh", "🇨🇳", "中文")):
         p = posts.get(lang)
         if p and p is not ru:
             parts.append(f"<blockquote expandable>{flag} <b>{name}: {esc(p['title'])}</b>\n\n{esc(p['social'])}\n\n"
-                         f"<a href=\"{p['url']}\">{p['url']}</a></blockquote>")
+                         f"<a href=\"{esc(utm(p['url'], 'telegram'))}\">{p['url']}</a></blockquote>")
     text = "\n\n".join(parts)
     while len(text) > LIMIT and len(parts) > 1:
         parts.pop(); text = "\n\n".join(parts)
@@ -63,7 +68,7 @@ def send_max(token, chat, posts, image_url):
     sys.path.insert(0, HERE)
     from hack_bot import post_max  # проверенная загрузка картинки в MAX
     ru = posts.get("ru") or next(iter(posts.values()))
-    text = f"🔐 {ru['title']}\n\n{ru['social']}\n\n👉 {ru['url']}"
+    text = f"🔐 {ru['title']}\n\n{ru['social']}\n\n👉 {utm(ru['url'], 'max')}"
     path = os.path.join(tempfile.mkdtemp(), "card.jpg")
     req = urllib.request.Request(image_url, headers={"User-Agent": "anchorvaultcoin-bot"})
     with urllib.request.urlopen(req, timeout=60) as r, open(path, "wb") as f:

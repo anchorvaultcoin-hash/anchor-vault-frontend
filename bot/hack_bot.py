@@ -284,6 +284,11 @@ def pick(state):
 
 
 # ---------------------------------------------------------------------------
+def with_utm(text, source):
+    """Метка площадки в ссылке на сайт: только сеть и тип поста, никаких данных о человеке."""
+    return text.replace(f"Сайт: {SITE}\n", f"Сайт: {SITE}/?utm_source={source}&utm_medium=social&utm_campaign=hacks\n")
+
+
 def build_text(it, kind):
     amount = amount_of(it["title"] + " " + it["desc"])
     date = it["date"].strftime("%d.%m.%Y")
@@ -562,14 +567,14 @@ def main():
     mt, mc = os.environ.get("MAX_BOT_TOKEN"), os.environ.get("MAX_CHAT_ID")
     if mt and mc:
         try:
-            post_max(mt, mc, text, card)
+            post_max(mt, mc, with_utm(text, 'max'), card)
             sent.append("max")
         except Exception as e:
             print("MAX: ошибка:", e)
     tt, tc = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT")
     if tt and tc and os.environ.get("HACK_TO_TELEGRAM", "1") == "1":
         try:
-            post_telegram(tt, tc, text, card)
+            post_telegram(tt, tc, with_utm(text, 'telegram'), card)
             sent.append("telegram")
         except Exception as e:
             print("Telegram: ошибка:", e)
