@@ -27,6 +27,12 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 - No own node and no intermediaries: the app works through public block explorers (for Bitcoin it cross-checks two of them).
 - Reserve address: a BTC or LTC vault cannot be opened without one. In an emergency one button sends the vault’s money to it; the project fee for this is 10%. The reserve address can be changed only after a 7-day wait; vaults already opened send to the address set when they were opened.
 
+## Honest limits
+- The project is young, has few users so far and is run by one developer, Vitaliy Sokolov.
+- The Hexens audit covers the Ethereum contract only. The Bitcoin/Litecoin vaults and the desktop app have not had an independent audit, but they are not closed: their source code is public at https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo (BUSL-1.1, source-available). Deposits there are capped.
+- ANCR has no market price that the project offers or promises, and it is not needed to use a vault.
+- Fees of 5–20 % apply only to emergency operations; a normal withdrawal costs 0.5 %.
+- Hardware wallets and multisigs are other valid ways to protect crypto and can be combined with a vault. Try the test networks first: https://anchorvaultcoin.com/test.html
 ## Apps
 
 - Desktop app v1.5.0 — Windows, macOS (Apple Silicon, Intel), Linux; one-button signed updates: [downloads and SHA-256 checksums](https://github.com/anchorvaultcoin-hash/anchor-vault-frontend/tree/desktop-downloads). Release list SHA256SUMS is signed by the Creator's Ed25519 release key: f881f543afc1644374f15460045400ca9ce9fb3f58861c6ad0212449295b4782
@@ -75,6 +81,12 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 - Без своего узла и без посредников: приложение работает через публичные обозреватели блоков (для Bitcoin сверяет два источника).
 - Резервный адрес: без него сейф BTC или LTC не открыть. При опасности одной кнопкой деньги сейфа уходят на него; комиссия проекта за это — 10 %. Поменять адрес можно только через 7 дней ожидания; уже открытые сейфы выводят на адрес, заданный при их открытии.
 
+## Честно об ограничениях
+- Проект молодой, пользователей пока мало, ведёт его один разработчик — Vitaliy Sokolov.
+- Аудит Hexens покрывает только контракт Ethereum. Сейфы Bitcoin/Litecoin и настольное приложение независимый аудит не проходили, но они не закрытые: исходный код опубликован на https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo (лицензия BUSL-1.1). Вклад в них ограничен.
+- Рыночной цены ANCR проект не предлагает и не обещает; для работы сейфа ANCR не нужен.
+- Комиссии 5–20 % берутся только за экстренные операции; обычный вывод стоит 0,5 %.
+- Аппаратный кошелёк и мультиподпись — тоже рабочие способы защиты, их можно сочетать с сейфом. Сначала попробуйте тестовые сети: https://anchorvaultcoin.com/test.html
 ## Приложения
 
 - Настольное приложение 1.5.0 — Windows, macOS (Apple Silicon, Intel), Linux; обновление по кнопке с подписью Creator: [загрузки и контрольные суммы SHA-256](https://github.com/anchorvaultcoin-hash/anchor-vault-frontend/tree/desktop-downloads). Список SHA256SUMS подписан ключом выпуска Creator (Ed25519): f881f543afc1644374f15460045400ca9ce9fb3f58861c6ad0212449295b4782
