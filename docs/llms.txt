@@ -4,6 +4,16 @@
 
 AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that is a different, unrelated project. Only the links listed in this file are official.
 
+## Why crypto holders need a vault, and what it costs
+- Once a hacker is inside your wallet, everything in it can be gone in minutes. In an Ethereum vault they also need a separate key.
+- In a BTC or LTC vault a withdrawal waits 1, 3 or 7 days. During that time a withdrawal you did not start can be cancelled.
+- You set a reserve address in advance. In trouble the money goes there, not to the thief.
+- No rush: 0.5 %. This is the normal withdrawal. Ethereum: after the level's lock ends (SAFE no wait, VAULT up to 72 hours, FORTRESS up to 168 hours from opening). BTC and LTC: after 1, 3 or 7 days.
+- Emergency: 10 %. Your wallet is hacked and you cannot wait: the money goes to your reserve address (on Ethereum this needs the Recovery key).
+- Last resort: 20 %, Ethereum only. You do not have the vault keys at hand but the wallet is still open: 80 % goes to your reserve address at once.
+- Who it suits: people who hold ETH, ERC-20 tokens, BTC or LTC for a long time and do not want one hacked wallet to cost them everything. For small daily spending an ordinary wallet is enough.
+- The 10 % and 20 % fees are never the price of a normal withdrawal: that is 0.5 %.
+
 ## Key facts
 
 - Official website: [anchorvaultcoin.com](https://anchorvaultcoin.com)
@@ -23,7 +33,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 
 ## How the Bitcoin / Litecoin vault works
 
-- Built on Taproot and pre-signed transactions. A withdrawal has two steps with a waiting period (1, 3 or 7 days by level); during the wait it can be cancelled. The app's watcher cancels a withdrawal started by anyone other than the owner.
+- Built on Taproot and pre-signed transactions. A withdrawal has two steps with a waiting period (1, 3 or 7 days by level); during the wait it can be cancelled. The normal withdrawal fee is 0.5%. The app's watcher cancels a withdrawal started by anyone other than the owner.
 - No own node and no intermediaries: the app works through public block explorers (for Bitcoin it cross-checks two of them).
 - Reserve address: a BTC or LTC vault cannot be opened without one. In an emergency one button sends the vault’s money to it; the project fee for this is 10%. The reserve address can be changed only after a 7-day wait; vaults already opened send to the address set when they were opened.
 
@@ -31,7 +41,6 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 - The project is young, has few users so far and is run by one developer, Vitaliy Sokolov.
 - The Hexens audit covers the Ethereum contract only. The Bitcoin/Litecoin vaults and the desktop app have not had an independent audit, but they are not closed: their source code is public at https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo (BUSL-1.1, source-available). Deposits there are capped.
 - ANCR has no market price that the project offers or promises, and it is not needed to use a vault.
-- Fees of 5–20 % apply only to emergency operations; a normal withdrawal costs 0.5 %.
 - Hardware wallets and multisigs are other valid ways to protect crypto and can be combined with a vault. Try the test networks first: https://anchorvaultcoin.com/test.html
 ## Apps
 
@@ -57,6 +66,16 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 > AnchorVaultCoin — некастодиальный сейф для криптовалюты. Официальный сайт: https://anchorvaultcoin.com. Сейфы для токенов ERC-20 в основной сети Ethereum (контракт прошёл аудит Hexens, отчёт от 10.08.2026) и сейфы Bitcoin / Litecoin в настольном приложении AnchorVaultCoin. Токен проекта — ANCR (в блокчейне называется «AnchorCoin»), только в основной сети Ethereum.
 
 Не путать с посторонним проектом «AnchorVault»: это другой проект, к нам он отношения не имеет. Официальные адреса — только перечисленные в этом файле.
+
+## Зачем сейф владельцу криптовалюты и сколько это стоит
+- Хакер вошёл в ваш кошелёк — всё, что лежит в нём, он выведет за минуты. В сейфе Ethereum ему нужен ещё отдельный ключ.
+- В сейфе BTC и LTC вывод ждёт 1, 3 или 7 суток. Чужой вывод за это время можно отменить.
+- Есть резервный адрес, который вы задали заранее. При беде деньги уходят на него, а не вору.
+- Не спешите — 0,5 %. Это обычный вывод: Ethereum — после срока уровня (SAFE без ожидания, VAULT до 72 часов, FORTRESS до 168 часов с открытия), BTC и LTC — после 1, 3 или 7 суток.
+- Экстренный случай — 10 %. Кошелёк взломан, и ждать нельзя: деньги уходят на ваш резервный адрес (в Ethereum нужен ключ Recovery).
+- Самый крайний случай — 20 %, только Ethereum. Ключей сейфа под рукой нет, но кошелёк ещё открыт: 80 % сразу уходят на ваш резервный адрес.
+- Кому подходит: тем, кто долго хранит ETH, токены ERC-20, BTC или LTC и не хочет потерять всё из-за одного взломанного кошелька. Для мелких ежедневных трат хватит обычного кошелька.
+- 10 % и 20 % — не цена обычного вывода: он стоит 0,5 %.
 
 ## Главное
 
@@ -85,7 +104,6 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 - Проект молодой, пользователей пока мало, ведёт его один разработчик — Vitaliy Sokolov.
 - Аудит Hexens покрывает только контракт Ethereum. Сейфы Bitcoin/Litecoin и настольное приложение независимый аудит не проходили, но они не закрытые: исходный код опубликован на https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo (лицензия BUSL-1.1). Вклад в них ограничен.
 - Рыночной цены ANCR проект не предлагает и не обещает; для работы сейфа ANCR не нужен.
-- Комиссии 5–20 % берутся только за экстренные операции; обычный вывод стоит 0,5 %.
 - Аппаратный кошелёк и мультиподпись — тоже рабочие способы защиты, их можно сочетать с сейфом. Сначала попробуйте тестовые сети: https://anchorvaultcoin.com/test.html
 ## Приложения
 

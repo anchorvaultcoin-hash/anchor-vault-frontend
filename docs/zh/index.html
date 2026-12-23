@@ -621,6 +621,13 @@ h2.v2bt{text-align:left;font-size:1.08rem;margin:0 0 12px;font-weight:700}
   </div>
 </section>
 
+<section id="why-vault" style="padding:45px 0 10px">
+  <div class="container">
+    <div class="card" id="why" style="max-width:680px;margin:0 auto 24px"><h3 id="whyVT">已经有钱包，为什么还需要保险库</h3><ul style="margin:12px 0 0;padding-left:20px;color:var(--text2);font-size:.95rem;line-height:1.7"><li id="whyV1" style="margin-bottom:8px">黑客一旦进入您的钱包，里面的资产几分钟内就可能被转走。而以太坊保险库还需要一把独立的密钥。</li><li id="whyV2" style="margin-bottom:8px">BTC 和 LTC 保险库的提款要等待 1、3 或 7 天。在此期间，可以取消不是您发起的提款。</li><li id="whyV3" style="margin-bottom:8px">您提前设置备用地址。遇到危险时，资金转到该地址，而不是小偷手里。</li></ul></div>
+    <div class="card" id="fees" style="max-width:680px;margin:0 auto 24px"><h3 id="feeT">费用由您选择</h3><ul style="margin:12px 0 0;padding-left:20px;color:var(--text2);font-size:.95rem;line-height:1.7"><li id="fee1" style="margin-bottom:8px">不着急：0.5 %。这是普通提款。以太坊：在级别锁定期结束后（SAFE 无需等待，VAULT 自开设起最长 72 小时，FORTRESS 最长 168 小时）；BTC 和 LTC：等待 1、3 或 7 天后。</li><li id="fee2" style="margin-bottom:8px">紧急情况：10 %。钱包被入侵、无法等待时，资金转到您的备用地址（以太坊需要 Recovery 密钥）。</li><li id="fee3" style="margin-bottom:8px">最后手段：20 %，仅限以太坊。手边没有保险库密钥，但钱包仍可打开：80 % 立即转到您的备用地址。</li></ul></div>
+  </div>
+</section>
+
 <section id="video" style="padding:55px 0 10px">
   <div class="container">
     <h2 style="text-align:center;margin-bottom:24px">🎬 <span class="gold" id="videoTitle">视频介绍</span></h2>
@@ -654,7 +661,7 @@ h2.v2bt{text-align:left;font-size:1.08rem;margin:0 0 12px;font-weight:700}
       <div class="card"><div class="icon">🔐</div><h3 id="feat1Title">双因素保护</h3><p id="feat1Desc">以太坊保险库的每笔提现和转账都需要钱包加上独立密钥：日常操作用主密钥，紧急情况用紧急密钥。黑客即使进入您的钱包，也没有保险库密钥。</p></div>
       <div class="card"><div class="icon">⚡</div><h3 id="feat2Title">速度或延迟——由您选择</h3><p id="feat2Desc">SAFE 级别下提现、转账和存款即时完成。VAULT 和 FORTRESS 级别下，开设保险库后提现在所选时间内锁定——最长 72 小时和 168 小时。</p></div>
       <div class="card"><div class="icon">🛡</div><h3 id="feat3Title">紧急地址</h3><p id="feat3Desc">预先设定。只有等待 7 天后才能更改，等待期间您可随时取消更改。</p></div>
-      <div class="card"><div class="icon">🚨</div><h3 id="feat4Title">紧急提款</h3><p id="feat4Desc">即时提现 80% 至储备地址。无需签名。争分夺秒之时。</p></div>
+      <div class="card"><div class="icon">🚨</div><h3 id="feat4Title">紧急提款</h3><p id="feat4Desc">仅作最后手段：80 % 立即转到您的备用地址，无需保险库密钥签名。如果时间充裕，普通提款只需 0.5 %。</p></div>
     </div>
   </div>
 </section>
@@ -758,7 +765,7 @@ h2.v2bt{text-align:left;font-size:1.08rem;margin:0 0 12px;font-weight:700}
       <p id="notList">❌ 不承诺利润<br>❌ 不是投资产品<br>❌ 不保证代币增长<br>❌ 不提供匿名性<br>❌ 不隐藏交易</p>
       <p style="margin-top:16px;color:var(--text);font-weight:600" id="notNote">AnchorVaultCoin 仅用于增强资产存储安全性。</p>
     </div>
-    <div class="card" id="honest" style="max-width:680px;margin:28px auto 0"><h3 id="honT">关于项目的实话</h3><ul style="margin:12px 0 0;padding-left:20px;color:var(--text2);font-size:.95rem;line-height:1.7"><li id="hon1" style="margin-bottom:8px">项目还很年轻：合约自 2026-08-15 起在以太坊上运行，目前用户不多。项目由一位开发者 Vitaliy Sokolov 维护。</li><li id="hon2" style="margin-bottom:8px">Hexens 审计只覆盖以太坊合约。比特币和莱特币保险库尚未经过独立审计，因此单个保险库的存入金额有上限。</li><li id="hon3" style="margin-bottom:8px">BTC/LTC 保险库和桌面应用的源代码已在 GitHub 公开，任何人都可以检查。</li><li id="hon4" style="margin-bottom:8px">以太坊保险库费用：开设和存入按级别为 0.5 / 1.5 / 2 %，普通提款 0.5 %。紧急操作费用更高，为 5–20 %，用于应急，而不是日常提款。</li><li id="hon5" style="margin-bottom:8px">保护加密资产还有其他方式：硬件钱包、多重签名。请比较后选择适合自己的方案，不要把所有资产放在一处。</li></ul></div>
+    <div class="card" id="honest" style="max-width:680px;margin:28px auto 0"><h3 id="honT">关于项目的实话</h3><ul style="margin:12px 0 0;padding-left:20px;color:var(--text2);font-size:.95rem;line-height:1.7"><li id="hon1" style="margin-bottom:8px">项目还很年轻：合约自 2026-08-15 起在以太坊上运行，目前用户不多。项目由一位开发者 Vitaliy Sokolov 维护。</li><li id="hon2" style="margin-bottom:8px">Hexens 审计只覆盖以太坊合约。比特币和莱特币保险库尚未经过独立审计，因此单个保险库的存入金额有上限。</li><li id="hon3" style="margin-bottom:8px">BTC/LTC 保险库和桌面应用的源代码已在 GitHub 公开，任何人都可以检查。</li><li id="hon4" style="margin-bottom:8px">除提款外，以太坊保险库的开设和存入也收费：按级别为 0.5 / 1.5 / 2 %。其他紧急操作：提前关闭 5 %，用 Recovery 密钥提到任意地址 15 %。</li><li id="hon5" style="margin-bottom:8px">保护加密资产还有其他方式：硬件钱包、多重签名。请比较后选择适合自己的方案，不要把所有资产放在一处。</li></ul></div>
   </div>
 </section>
 
@@ -990,7 +997,7 @@ Android (v1.3.0):
       feat1Title:"Двухфакторная защита", feat1Desc:"Для Ethereum-сейфов каждый вывод и перевод требует кошелька и отдельного ключа: рабочего для обычных операций, аварийного — для экстренных. Хакер вошёл в кошелёк, но ключей сейфа у него нет.",
       feat2Title:"Скорость или задержка — на выбор", feat2Desc:"На уровне SAFE вывод, перевод и пополнение проходят сразу. На уровнях VAULT и FORTRESS вывод закрыт выбранное время после открытия сейфа — до 72 и до 168 часов.",
       feat3Title:"Аварийный адрес", feat3Desc:"Задаётся заранее. Сменить его можно только через 7 дней ожидания, и всё это время смену можно отменить.",
-      feat4Title:"Сверхсрочный вывод", feat4Desc:"Мгновенный вывод 80% на резерв. Без подписей. Когда каждая секунда на счету.",
+      feat4Title:"Сверхсрочный вывод", feat4Desc:"Только для крайнего случая: 80 % сразу на ваш резервный адрес, без подписи ключами сейфа. Если время есть, обычный вывод стоит 0,5 %.",
       whoTitle1:"Для тех, кто хранит ", whoTitle2:"надолго",
       whoDesc:"AnchorVaultCoin — для тех, кто не хочет держать все сбережения в одном повседневном кошельке. Начните с тестовой сети, потом с небольшой суммы.",
       who1:"Начинающие", who1desc:"Попробуйте сейф бесплатно на тестовых монетах, прежде чем вносить настоящие.",
@@ -1020,7 +1027,7 @@ Android (v1.3.0):
       heroTagline:"Сейфы для токенов Ethereum, Bitcoin и Litecoin",
       hexThanks:"Аудит безопасности провела Hexens в рамках Builder Support Ecosystem Program. Спасибо команде за поддержку ранних разработчиков.",
       ancrContractText:"Контракт токена ANCR",
-      honT:"Честно о проекте", hon1:"Проект молодой: контракт работает в Ethereum с 15.08.2026, пользователей пока мало. Ведёт его один разработчик — Vitaliy Sokolov.", hon2:"Аудит Hexens проверял только контракт Ethereum. Сейфы Bitcoin и Litecoin независимый аудит не проходили, поэтому вклад в них ограничен.", hon3:"Код BTC/LTC и настольного приложения опубликован на GitHub: его может проверить каждый.", hon4:"Комиссии сейфа Ethereum: открытие и пополнение — 0,5 / 1,5 / 2 % по уровню, обычный вывод — 0,5 %. Экстренные операции дороже: 5–20 %. Они нужны на случай беды, а не для обычного вывода.", hon5:"Есть и другие способы защиты: аппаратный кошелёк, мультиподпись. Сравните и выберите своё. Не храните всё в одном месте.",
+      whyVT:"Зачем сейф, если есть кошелёк", whyV1:"Хакер вошёл в ваш кошелёк — всё, что лежит в нём, он выведет за минуты. В сейфе Ethereum ему нужен ещё отдельный ключ.", whyV2:"В сейфе BTC и LTC вывод ждёт 1, 3 или 7 суток. Чужой вывод за это время можно отменить.", whyV3:"Есть резервный адрес, который вы задали заранее. При беде деньги уходят на него, а не вору.", feeT:"Комиссию выбираете вы", fee1:"Не спешите — 0,5 %. Это обычный вывод: Ethereum — после срока уровня (SAFE без ожидания, VAULT до 72 часов, FORTRESS до 168 часов с открытия), BTC и LTC — после 1, 3 или 7 суток.", fee2:"Экстренный случай — 10 %. Кошелёк взломан, и ждать нельзя: деньги уходят на ваш резервный адрес (в Ethereum нужен ключ Recovery).", fee3:"Самый крайний случай — 20 %, только Ethereum. Ключей сейфа под рукой нет, но кошелёк ещё открыт: 80 % сразу уходят на ваш резервный адрес.", honT:"Честно о проекте", hon1:"Проект молодой: контракт работает в Ethereum с 15.08.2026, пользователей пока мало. Ведёт его один разработчик — Vitaliy Sokolov.", hon2:"Аудит Hexens проверял только контракт Ethereum. Сейфы Bitcoin и Litecoin независимый аудит не проходили, поэтому вклад в них ограничен.", hon3:"Код BTC/LTC и настольного приложения опубликован на GitHub: его может проверить каждый.", hon4:"Кроме вывода, есть комиссия за открытие и пополнение сейфа Ethereum: 0,5 / 1,5 / 2 % по уровню. Другие экстренные операции: досрочное закрытие — 5 %, вывод на любой адрес ключом Recovery — 15 %.", hon5:"Есть и другие способы защиты: аппаратный кошелёк, мультиподпись. Сравните и выберите своё. Не храните всё в одном месте.",
       notTitleText:"Что AnchorVaultCoin НЕ делает",
       notNote:"AnchorVaultCoin предназначен исключительно для повышения безопасности хранения активов.",
       statusTitleText:"Статус проекта",
@@ -1066,7 +1073,7 @@ Android (v1.3.0):
       feat1Title:"Two-factor protection", feat1Desc:"For Ethereum vaults, every withdrawal and transfer needs your wallet plus a separate key: the Main key for everyday operations, the Emergency key for emergencies. A hacker may get into your wallet, but they do not have the vault keys.",
       feat2Title:"Speed or delay — your choice", feat2Desc:"On the SAFE level withdrawals, transfers and deposits go through at once. On VAULT and FORTRESS, withdrawals stay locked for the chosen time after the vault is opened — up to 72 and up to 168 hours.",
       feat3Title:"Emergency address", feat3Desc:"Set in advance. It can only be changed after a 7-day wait, and you can cancel the change at any time during it.",
-      feat4Title:"Super-urgent exit", feat4Desc:"Instant 80% withdrawal to your reserve. No signature required. For when every second counts.",
+      feat4Title:"Super-urgent exit", feat4Desc:"For the last resort only: 80 % goes to your reserve address at once, with no vault key signature. If you have time, a normal withdrawal costs 0.5 %.",
       whoTitle1:"Built for ", whoTitle2:"long-term storage",
       whoDesc:"AnchorVaultCoin is for people who do not want all their savings in one everyday wallet. Start on a test network, then with a small amount.",
       who1:"Newcomers", who1desc:"Try the vault free with test coins before you put in real ones.",
@@ -1097,7 +1104,7 @@ Android (v1.3.0):
       ancrTitleText:"— the project token",
       ancrContractText:"ANCR token contract",
       hexThanks:"Security audit by Hexens through their Builder Support Ecosystem Program. Thanks to the team for supporting early builders.",
-      honT:"Honest facts about the project", hon1:"The project is young: the contract has been live on Ethereum since 2026-08-15 and there are few users so far. It is run by one developer, Vitaliy Sokolov.", hon2:"The Hexens audit covered the Ethereum contract only. The Bitcoin and Litecoin vaults have not had an independent audit, which is why deposits into them are capped.", hon3:"The source code of the BTC/LTC vaults and the desktop app is published on GitHub, so anyone can check it.", hon4:"Ethereum vault fees: opening and deposits 0.5 / 1.5 / 2 % by level, normal withdrawal 0.5 %. Emergency operations cost more, 5–20 %: they are for trouble, not for everyday withdrawals.", hon5:"There are other ways to protect crypto: a hardware wallet, a multisig. Compare them and pick what suits you. Do not keep everything in one place.",
+      whyVT:"Why a vault if you already have a wallet", whyV1:"Once a hacker is inside your wallet, everything in it can be gone in minutes. In an Ethereum vault they also need a separate key.", whyV2:"In a BTC or LTC vault a withdrawal waits 1, 3 or 7 days. During that time a withdrawal you did not start can be cancelled.", whyV3:"You set a reserve address in advance. In trouble the money goes there, not to the thief.", feeT:"You choose the fee", fee1:"No rush: 0.5 %. This is the normal withdrawal. Ethereum: after the level's lock ends (SAFE no wait, VAULT up to 72 hours, FORTRESS up to 168 hours from opening). BTC and LTC: after 1, 3 or 7 days.", fee2:"Emergency: 10 %. Your wallet is hacked and you cannot wait: the money goes to your reserve address (on Ethereum this needs the Recovery key).", fee3:"Last resort: 20 %, Ethereum only. You do not have the vault keys at hand but the wallet is still open: 80 % goes to your reserve address at once.", honT:"Honest facts about the project", hon1:"The project is young: the contract has been live on Ethereum since 2026-08-15 and there are few users so far. It is run by one developer, Vitaliy Sokolov.", hon2:"The Hexens audit covered the Ethereum contract only. The Bitcoin and Litecoin vaults have not had an independent audit, which is why deposits into them are capped.", hon3:"The source code of the BTC/LTC vaults and the desktop app is published on GitHub, so anyone can check it.", hon4:"Besides withdrawals, there is a fee for opening and topping up an Ethereum vault: 0.5 / 1.5 / 2 % by level. Other emergency operations: early closure 5 %, withdrawal to any address with the Recovery key 15 %.", hon5:"There are other ways to protect crypto: a hardware wallet, a multisig. Compare them and pick what suits you. Do not keep everything in one place.",
       notTitleText:"What AnchorVaultCoin does NOT do",
       notList:"❌ Does not promise profits\n❌ Is not an investment product\n❌ Does not guarantee token growth\n❌ Does not provide anonymity\n❌ Does not hide transactions",
       notNote:"AnchorVaultCoin is designed solely to enhance asset storage security.",
@@ -1141,7 +1148,7 @@ Android (v1.3.0):
       feat1Title:"双因素保护", feat1Desc:"以太坊保险库的每笔提现和转账都需要钱包加上独立密钥：日常操作用主密钥，紧急情况用紧急密钥。黑客即使进入您的钱包，也没有保险库密钥。",
       feat2Title:"速度或延迟——由您选择", feat2Desc:"SAFE 级别下提现、转账和存款即时完成。VAULT 和 FORTRESS 级别下，开设保险库后提现在所选时间内锁定——最长 72 小时和 168 小时。",
       feat3Title:"紧急地址", feat3Desc:"预先设定。只有等待 7 天后才能更改，等待期间您可随时取消更改。",
-      feat4Title:"紧急提款", feat4Desc:"即时提现 80% 至储备地址。无需签名。争分夺秒之时。",
+      feat4Title:"紧急提款", feat4Desc:"仅作最后手段：80 % 立即转到您的备用地址，无需保险库密钥签名。如果时间充裕，普通提款只需 0.5 %。",
       whoTitle1:"适合", whoTitle2:"长期存放",
       whoDesc:"AnchorVaultCoin 适合不想把全部积蓄放在一个日常钱包里的人。请先在测试网试用，再从小额开始。",
       who1:"新手", who1desc:"存入真实资产之前，先用测试币免费试用保险库。",
@@ -1172,7 +1179,7 @@ Android (v1.3.0):
       ancrTitleText:"— 项目代币",
       ancrContractText:"ANCR 代币合约",
       hexThanks:"安全审计由 Hexens 通过其 Builder Support Ecosystem Program 提供。感谢团队对早期开发者的支持。",
-      honT:"关于项目的实话", hon1:"项目还很年轻：合约自 2026-08-15 起在以太坊上运行，目前用户不多。项目由一位开发者 Vitaliy Sokolov 维护。", hon2:"Hexens 审计只覆盖以太坊合约。比特币和莱特币保险库尚未经过独立审计，因此单个保险库的存入金额有上限。", hon3:"BTC/LTC 保险库和桌面应用的源代码已在 GitHub 公开，任何人都可以检查。", hon4:"以太坊保险库费用：开设和存入按级别为 0.5 / 1.5 / 2 %，普通提款 0.5 %。紧急操作费用更高，为 5–20 %，用于应急，而不是日常提款。", hon5:"保护加密资产还有其他方式：硬件钱包、多重签名。请比较后选择适合自己的方案，不要把所有资产放在一处。",
+      whyVT:"已经有钱包，为什么还需要保险库", whyV1:"黑客一旦进入您的钱包，里面的资产几分钟内就可能被转走。而以太坊保险库还需要一把独立的密钥。", whyV2:"BTC 和 LTC 保险库的提款要等待 1、3 或 7 天。在此期间，可以取消不是您发起的提款。", whyV3:"您提前设置备用地址。遇到危险时，资金转到该地址，而不是小偷手里。", feeT:"费用由您选择", fee1:"不着急：0.5 %。这是普通提款。以太坊：在级别锁定期结束后（SAFE 无需等待，VAULT 自开设起最长 72 小时，FORTRESS 最长 168 小时）；BTC 和 LTC：等待 1、3 或 7 天后。", fee2:"紧急情况：10 %。钱包被入侵、无法等待时，资金转到您的备用地址（以太坊需要 Recovery 密钥）。", fee3:"最后手段：20 %，仅限以太坊。手边没有保险库密钥，但钱包仍可打开：80 % 立即转到您的备用地址。", honT:"关于项目的实话", hon1:"项目还很年轻：合约自 2026-08-15 起在以太坊上运行，目前用户不多。项目由一位开发者 Vitaliy Sokolov 维护。", hon2:"Hexens 审计只覆盖以太坊合约。比特币和莱特币保险库尚未经过独立审计，因此单个保险库的存入金额有上限。", hon3:"BTC/LTC 保险库和桌面应用的源代码已在 GitHub 公开，任何人都可以检查。", hon4:"除提款外，以太坊保险库的开设和存入也收费：按级别为 0.5 / 1.5 / 2 %。其他紧急操作：提前关闭 5 %，用 Recovery 密钥提到任意地址 15 %。", hon5:"保护加密资产还有其他方式：硬件钱包、多重签名。请比较后选择适合自己的方案，不要把所有资产放在一处。",
       notTitleText:"AnchorVaultCoin 不做什么",
       notList:"❌ 不承诺利润\n❌ 不是投资产品\n❌ 不保证代币增长\n❌ 不提供匿名性\n❌ 不隐藏交易",
       notNote:"AnchorVaultCoin 仅用于增强资产存储安全性。",
@@ -1350,7 +1357,7 @@ Android (v1.3.0):
     if(t.ancrTitleText) setText('ancrTitleText', t.ancrTitleText);
     if(t.ancrContractText) setText('ancrContractText', t.ancrContractText);
     // Видео, Bitcoin и Litecoin, факты, лимиты
-    ['honT','hon1','hon2','hon3','hon4','hon5','heroPainTxt','heroBtnTest','heroPainLink','videoTitle','utxoS1','utxoS2','utxoS3','utxoS4','utxoDesc','utxo1Title','utxo1Desc','utxo2Title','utxo2Desc','utxo3Title','utxo3Desc','utxo4Title','utxo4Desc','utxoDl','dlNew','dlKey','vfDesk','vfSig','vfFull',
+    ['whyVT','whyV1','whyV2','whyV3','feeT','fee1','fee2','fee3','honT','hon1','hon2','hon3','hon4','hon5','heroPainTxt','heroBtnTest','heroPainLink','videoTitle','utxoS1','utxoS2','utxoS3','utxoS4','utxoDesc','utxo1Title','utxo1Desc','utxo2Title','utxo2Desc','utxo3Title','utxo3Desc','utxo4Title','utxo4Desc','utxoDl','dlNew','dlKey','vfDesk','vfSig','vfFull',
      'teamTitle','teamDesc','teamRole','contactTitle','contactNote','factsTitle','factSiteL','factTokL','factTok','factNetL','factNet','factNet2','factAuditL','factAudit','factAuditLink','factResL','factSrc','utxoSrc','factNotAff','fLimits']
       .forEach(function(k){ if(t[k]) setText(k, t[k]); });
     if(t.utxoTitle1) setGold('utxoTitle', t.utxoTitle1, t.utxoTitle2);
