@@ -627,6 +627,11 @@ h2.v2bt{text-align:left;font-size:1.08rem;margin:0 0 12px;font-weight:700}
     <div id="videoBox" style="position:relative;max-width:860px;margin:0 auto;aspect-ratio:16/9;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#000">
       <iframe src="https://www.youtube-nocookie.com/embed/xBUwaPHiyR8" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="AnchorVaultCoin — видео-обзор"></iframe>
     </div>
+    <div id="lostBox" style="max-width:860px;margin:34px auto 0;padding:22px 24px;border:1px solid var(--border);border-radius:14px;text-align:center">
+      <h3 id="lostT" style="margin:0 0 8px;font-size:1.5em;color:#e0ac4c">助记词丢了？把钱退回给自己。</h3>
+      <p id="lostB" style="margin:0 0 10px">退回您自己的紧急地址：立即退回手续费 20%，等待后仅 0.5%。</p>
+      <p id="lostN" style="margin:0;font-size:.85em;opacity:.75">以太坊保险库：需提前设置紧急地址，且钱包仍在应用中打开。0.5% 方式需要 Main 密钥。</p>
+    </div>
   </div>
 </section>
 
@@ -1209,6 +1214,10 @@ Android (v1.3.0):
       if(vf.getAttribute('src') !== vsrc){ vf.setAttribute('src', vsrc); }
       vf.setAttribute('title', code === 'ru' ? 'AnchorVaultCoin — видео-обзор' : 'AnchorVaultCoin — video review');
     }
+
+    // Лозунг: фраза кошелька потеряна, короткий вариант
+    const LOST = {"ru": ["Потеряли фразу? Верните деньги себе.", "На свой резервный адрес: сразу за 20 % или после ожидания за 0,5 %.", "Сейф Ethereum: резервный адрес задан заранее, кошелёк ещё открыт в программе. Для 0,5 % нужен ключ Main."], "en": ["Lost your phrase? Send the money back to yourself.", "To your own emergency address: now for 20%, or after the wait for 0.5%.", "Ethereum vault: the emergency address is set in advance and your wallet is still open in the app. The 0.5% option needs the Main key."], "zh": ["助记词丢了？把钱退回给自己。", "退回您自己的紧急地址：立即退回手续费 20%，等待后仅 0.5%。", "以太坊保险库：需提前设置紧急地址，且钱包仍在应用中打开。0.5% 方式需要 Main 密钥。"]};
+    ['lostT','lostB','lostN'].forEach((id, i) => setText(id, (LOST[code] || LOST.en)[i]));
 
     // SEO: заголовок и описание под выбранный язык (иначе hreflang обещает
     // en/zh, а робот видит один русский документ по трём адресам)
