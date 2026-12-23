@@ -1,37 +1,5 @@
 [
   {
-    "source": "The Defiant",
-    "title": "Binance Attacker Used EIP-7702 to Bypass Wallet Controls, Teng Says",
-    "link": "https://thedefiant.io/news/hacks/binance-attacker-used-eip-7702-to-bypass-wallet-controls-teng-says",
-    "date": "Fri, 30 Oct 2026 15:30:15 GMT",
-    "collected": "2026-10-31",
-    "used": false
-  },
-  {
-    "source": "The Defiant",
-    "title": "Binance’s Teng Targets Sunday Withdrawal Restart After Hack",
-    "link": "https://thedefiant.io/news/hacks/binance-s-teng-targets-sunday-withdrawal-restart-after-hack",
-    "date": "Fri, 30 Oct 2026 14:38:19 GMT",
-    "collected": "2026-10-31",
-    "used": false
-  },
-  {
-    "source": "The Hacker News",
-    "title": "CVSS 10.0 LXD, MicroCloud Flaw Lets Attackers Impersonate Trusted Clients Without a Private Key",
-    "link": "https://thehackernews.com/2026/11/critical-lxd-and-microcloud-flaw-cvss.html",
-    "date": "Sun, 01 Nov 2026 14:21:31 +0530",
-    "collected": "2026-11-01",
-    "used": false
-  },
-  {
-    "source": "The Hacker News",
-    "title": "FBI Links North Korea's TraderTraitor to Record $6.43 Billion Binance Crypto Heist",
-    "link": "https://thehackernews.com/2026/11/fbi-links-north-koreas-tradertraitor-to.html",
-    "date": "Sun, 01 Nov 2026 12:33:00 +0530",
-    "collected": "2026-11-01",
-    "used": false
-  },
-  {
     "source": "CoinDesk",
     "title": "Binance opens crypto withdrawals in phases starting with bitcoin following $6.3 billion hack",
     "link": "https://www.coindesk.com/markets/2026/11/01/binance-opens-crypto-withdrawals-in-phases-starting-with-bitcoin-following-usd6-3-billion-hack",
@@ -1597,6 +1565,38 @@
     "link": "https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "date": "Tue, 22 Dec 2026 03:04:09 +0000",
     "collected": "2026-12-22",
+    "used": false
+  },
+  {
+    "source": "BleepingComputer",
+    "title": "Man pleads guilty to laundering crypto stolen in $190 million heist",
+    "link": "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/",
+    "date": "Wed, 23 Dec 2026 03:30:49 -0500",
+    "collected": "2026-12-23",
+    "used": false
+  },
+  {
+    "source": "The Hacker News",
+    "title": "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets",
+    "link": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html",
+    "date": "Wed, 23 Dec 2026 17:11:17 +0530",
+    "collected": "2026-12-23",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "Paribu puts hot wallet theft at $13.6M as withdrawals resume",
+    "link": "https://cointelegraph.com/news/paribu-13-6-million-hot-wallet-theft-withdrawals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Wed, 23 Dec 2026 12:05:05 +0000",
+    "collected": "2026-12-23",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "Crypto exchange Paribu to cover losses after hot wallet theft",
+    "link": "https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Wed, 23 Dec 2026 07:02:33 +0000",
+    "collected": "2026-12-23",
     "used": false
   }
 ]
