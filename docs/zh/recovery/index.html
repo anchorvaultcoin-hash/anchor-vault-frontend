@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>保险库恢复 — Recovery 密钥与紧急地址 | AnchorVaultCoin</title>
-<meta name="description" content="AnchorVaultCoin 恢复机制：Recovery 密钥、更换需等待 7 天的紧急地址、紧急提取与极速提取、密钥更换。">
+<meta name="description" content="AnchorVaultCoin 恢复机制：Recovery 密钥、更换需等待 7 天且可取消的紧急地址、紧急提取与超紧急提取、密钥更换。丢失 Main 密钥时资金不动，可用 Recovery 密钥换一对新密钥。">
 <link rel="canonical" href="https://anchorvaultcoin.com/zh/recovery/">
 <link rel="alternate" hreflang="ru" href="https://anchorvaultcoin.com/recovery/">
 <link rel="alternate" hreflang="en" href="https://anchorvaultcoin.com/en/recovery/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AnchorVaultCoin">
 <meta property="og:title" content="保险库恢复 — Recovery 密钥与紧急地址 | AnchorVaultCoin">
-<meta property="og:description" content="AnchorVaultCoin 恢复机制：Recovery 密钥、更换需等待 7 天的紧急地址、紧急提取与极速提取、密钥更换。">
+<meta property="og:description" content="AnchorVaultCoin 恢复机制：Recovery 密钥、更换需等待 7 天且可取消的紧急地址、紧急提取与超紧急提取、密钥更换。丢失 Main 密钥时资金不动，可用 Recovery 密钥换一对新密钥。">
 <meta property="og:url" content="https://anchorvaultcoin.com/zh/recovery/">
 <meta property="og:image" content="https://anchorvaultcoin.com/og-v2.png">
 <meta property="og:image:alt" content="AnchorVaultCoin">
@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="/css/v2.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "保险库恢复 — Recovery 密钥与紧急地址 | AnchorVaultCoin", "description": "AnchorVaultCoin 恢复机制：Recovery 密钥、更换需等待 7 天的紧急地址、紧急提取与极速提取、密钥更换。", "url": "https://anchorvaultcoin.com/zh/recovery/", "inLanguage": "zh-Hans", "isPartOf": {"@id": "https://anchorvaultcoin.com/#website"}, "publisher": {"@id": "https://anchorvaultcoin.com/#org"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AnchorVaultCoin", "item": "https://anchorvaultcoin.com/"}, {"@type": "ListItem", "position": 2, "name": "恢复", "item": "https://anchorvaultcoin.com/zh/recovery/"}]}}</script>
 <style id="v2soc-css">.v2soc{border-top:1px solid var(--border,#1e2736);font-size:13px}.v2soc .container{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:flex-end;padding-top:5px;padding-bottom:5px}.v2soc a{color:var(--text2,#9aa4b2);text-decoration:none}.v2soc a:hover{color:var(--gold,#e6be50)}@media(max-width:768px){.v2soc .container{justify-content:center}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "丢失 Main 密钥还能恢复访问吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以：用 Recovery 密钥签署更换两把密钥，保险库获得新的一对密钥，资金不动。"}}, {"@type": "Question", "name": "为什么需要应急地址？", "acceptedAnswer": {"@type": "Answer", "text": "它是无密钥紧急操作时资金唯一的去向。只能在等待 7 天后更改，且更改可以取消。"}}, {"@type": "Question", "name": "紧急操作的费用是多少？", "acceptedAnswer": {"@type": "Answer", "text": "退回应急地址 10%，取款到任意地址 15%，提前关闭 5%，超紧急取款 20%。"}}]}</script>
 </head>
 <body>
 <header class="v2h"><div class="container v2h-in">
@@ -51,6 +52,7 @@
 <section class="pg-sec v2box"><h2>紧急操作与手续费</h2><ul class="v2ok"><li>退回紧急地址（Recovery 密钥）— 10%。</li><li>提取到任意地址（Recovery 密钥）— 15%。</li><li>提前关闭保险库（Recovery 密钥）— 5%。</li><li>无需签名的极速提取到紧急地址 — 20%。</li><li>BTC/LTC：紧急提取到紧急地址 — 10%。</li></ul></section>
 <section class="pg-sec v2box"><h2>如果丢失 Main 密钥</h2><p>用 Recovery 密钥签署密钥更换 — 保险库获得新的一对密钥，资金不动。如果两把密钥都丢失，仍可从您的钱包发起极速提取到紧急地址。</p></section>
 <section class="pg-sec v2box"><h2>延伸阅读</h2><div class="pg-rel"><a href="/zh/security/">双密钥如何工作</a><a href="/zh/ethereum-vault/">以太坊保险库</a><a href="/zh/faq/">常见问题</a></div></section>
+<section class="pg-sec v2box" id="howto"><h2>分步操作</h2><ol><li>钱包有风险但密钥安全——用 Recovery 密钥把资金退回应急地址或更换密钥。</li><li>Main 密钥丢失——用 Recovery 密钥签署更换密钥，资金留在保险库中。</li><li>两把密钥都丢失——从您的钱包发起超紧急取款到应急地址。</li><li>BTC 或 LTC 保险库有风险——一键紧急取款到应急地址。</li></ol></section><section class="pg-sec v2box" id="page-faq"><h2>常见问题</h2><details class="pg-q"><summary>丢失 Main 密钥还能恢复访问吗？</summary><p>可以：用 Recovery 密钥签署更换两把密钥，保险库获得新的一对密钥，资金不动。</p></details><details class="pg-q"><summary>为什么需要应急地址？</summary><p>它是无密钥紧急操作时资金唯一的去向。只能在等待 7 天后更改，且更改可以取消。</p></details><details class="pg-q"><summary>紧急操作的费用是多少？</summary><p>退回应急地址 10%，取款到任意地址 15%，提前关闭 5%，超紧急取款 20%。</p></details></section><section class="pg-sec v2box" id="blog-links"><h2>博客文章</h2><ul><li><a href="https://blog.anchorvaultcoin.com/odin-izolirovannyy-klyuch-zh.html">一把隔离的密钥：钱包被盗不应意味着失去一切</a></li><li><a href="https://blog.anchorvaultcoin.com/chto-proizoydet-esli-ukrali-privatnyy-klyuch-ili-zh.html">如果私钥或助记词被盗，会发生什么？深入解析 AnchorVaultCoin 的防护机制</a></li><li><a href="https://blog.anchorvaultcoin.com/a-teper-nemnogo-s-yumorom-kogda-derzhish-krupnuyu-zh.html">轻松一点：持有大额加密资产时，备用地址最好单独保管。</a></li></ul><p><a href="https://blog.anchorvaultcoin.com/zh/">全部博客文章 →</a></p></section>
 </main>
 <footer class="pg-foot"><div class="container">
 <div class="v2logo"><img src="/img/brand-logo-96.webp" width="36" height="36" alt="" loading="lazy"><span class="v2logo-t"><b>AnchorVaultCoin</b><small>Ethereum BTC/LTC</small></span></div>

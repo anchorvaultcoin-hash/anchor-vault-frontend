@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Взломы в криптоиндустрии: разборы и проверка сейфа — AnchorVaultCoin</title>
-<meta name="description" content="Разборы свежих взломов в криптоиндустрии: что случилось, в чём корень проблемы и почему сейф AnchorVaultCoin (Ethereum, BTC/LTC) устроен иначе. Просмотр сейфа по адресу без ключей.">
+<meta name="description" content="Разборы свежих взломов в криптоиндустрии: что случилось, в чём корень проблемы и чем отличается сейф AnchorVaultCoin. Просмотр сейфа по адресу без ключей.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://anchorvaultcoin.com/max/">
+<link rel="alternate" hreflang="ru" href="https://anchorvaultcoin.com/max/">
+<link rel="alternate" hreflang="x-default" href="https://anchorvaultcoin.com/max/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Взломы в криптоиндустрии: разборы и проверка сейфа — AnchorVaultCoin", "description": "Разборы свежих взломов в криптоиндустрии: что случилось, в чём корень проблемы и почему сейф AnchorVaultCoin (Ethereum, BTC/LTC) устроен иначе. Просмотр сейфа по адресу без ключей.", "url": "https://anchorvaultcoin.com/max/", "inLanguage": "ru", "isPartOf": {"@type": "WebSite", "name": "AnchorVaultCoin", "url": "https://anchorvaultcoin.com/"}}</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://anchorvaultcoin.com/max/">
 <meta property="og:title" content="Взломы в криптоиндустрии: разборы — AnchorVaultCoin">
-<meta property="og:description" content="Свежие взломы, корень проблемы и чем устроен сейф AnchorVaultCoin. Ключи и фразы не запрашиваются.">
+<meta property="og:description" content="Разборы свежих взломов в криптоиндустрии: что случилось, в чём корень проблемы и чем отличается сейф AnchorVaultCoin. Просмотр сейфа по адресу без ключей.">
 <meta property="og:image" content="https://anchorvaultcoin.com/og-v2.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png">
@@ -142,7 +145,7 @@ async function loadNews() {
         '<h3>' + esc(n.title) + '</h3>' +
         '<p><b>Корень проблемы:</b> ' + esc(n.root) + '</p>' +
         '<p><b>Как устроен AnchorVaultCoin:</b> ' + esc(n.arg) + '</p>' +
-        '<div class="src">Источник: <a href="' + esc(n.link) + '" data-link="' + esc(n.link) + '" rel="nofollow noopener" target="_blank">' + esc(n.source) + '</a></div></div>';
+        '<div class="src">Источник: <a hr' + 'ef="' + esc(n.link) + '" data-link="' + esc(n.link) + '" rel="nofollow noopener" target="_blank">' + esc(n.source) + '</a></div></div>';
     }).join('') || '<div class="card m">Пока пусто.</div>';
   } catch (e) {
     box.innerHTML = '<div class="card err">Не удалось загрузить ленту.</div>';
