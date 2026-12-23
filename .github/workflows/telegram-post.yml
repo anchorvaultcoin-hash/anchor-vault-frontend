@@ -1,4 +1,4 @@
-name: Telegram autopost
+name: Blog articles to Telegram + MAX
 
 on:
   schedule:
@@ -21,6 +21,8 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
+          MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
+          MAX_CHAT_ID: ${{ secrets.MAX_CHAT_ID }}
         run: python3 bot/post_next.py
 
       - name: Save queue state
