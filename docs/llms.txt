@@ -26,7 +26,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 
 - Every withdrawal and transfer needs two things: a transaction from the owner's wallet and an EIP-712 signature by a separate key. Everyday operations are signed by the Main key, emergency operations by the Emergency (Recovery) key. Both keys must differ from the owner's wallet, so a hacker who gets into the wallet still does not have the vault keys.
 - The emergency address is set in advance and can only be changed after a 7-day delay.
-- Levels: SAFE, VAULT, FORTRESS — deposit fee 0.5 / 1.5 / 2 %, withdrawal lock after opening up to 0 / 72 / 168 hours. Normal withdrawal fee 0.5 %.
+- Levels: SAFE, VAULT, FORTRESS — opening and deposit fee 0.5 / 1.5 / 2 % (there is no separate 0.2 % opening fee; that figure is from an old draft), withdrawal lock after opening up to 0 / 72 / 168 hours. Normal withdrawal fee 0.5 %.
 - Emergency exits: early closure (5 %), withdrawal to the backup address (10 %), withdrawal to any address with the Emergency key (15 %), instant withdrawal without keys to the emergency address only (20 %).
 - A vault can be transferred to another owner inside the contract; the funds never leave the contract.
 - ANCR is not required to open a vault: a vault opens in any supported token and fees are taken in that same token. From all fees on ANCR vaults, 20 % is burned and 35 % goes to the reward pool for welcome bonuses; the Creator cannot withdraw the reward pool. There is no governance or voting. ANCR is not an investment product.
