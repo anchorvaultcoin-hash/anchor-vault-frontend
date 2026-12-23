@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<script>(function(){var m=location.search.match(/[?&]lang=(en|zh)\b/);if(m&&(location.pathname==='/'||location.pathname==='/index.html')){location.replace('/'+m[1]+'/'+location.hash);}})();</script>
 <link rel="canonical" href="https://anchorvaultcoin.com/" />
 <link rel="alternate" hreflang="ru" href="https://anchorvaultcoin.com/" />
-<link rel="alternate" hreflang="en" href="https://anchorvaultcoin.com/?lang=en" />
-<link rel="alternate" hreflang="zh-Hans" href="https://anchorvaultcoin.com/?lang=zh" />
-<link rel="alternate" hreflang="x-default" href="https://anchorvaultcoin.com/" />
+<link rel="alternate" hreflang="en" href="https://anchorvaultcoin.com/en/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://anchorvaultcoin.com/zh/" />
+<link rel="alternate" hreflang="x-default" href="https://anchorvaultcoin.com/en/" />
 <meta name="yandex-verification" content="f9f0347d4935dc76" />
 <meta name="mailru-domain" content="q5ltlW03I9iUMz4b" />
 <meta name="msvalidate.01" content="71DFE5F509F27612F436F1E38D48D749" />
@@ -1230,7 +1231,7 @@ Android (v1.3.0):
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', meta.desc);
     const canon = document.querySelector('link[rel="canonical"]');
-    if (canon) canon.setAttribute('href', 'https://anchorvaultcoin.com/' + (code === 'ru' ? '' : '?lang=' + code));
+    if (canon) canon.setAttribute('href', 'https://anchorvaultcoin.com/' + (code === 'ru' ? '' : code + '/'));
     document.documentElement.lang = code === 'zh' ? 'zh-Hans' : code;
     const ogLocaleMap = {ru:'ru_RU', en:'en_US', zh:'zh_CN'};
     const ogLocale = document.querySelector('meta[property="og:locale"]');
@@ -1347,6 +1348,9 @@ Android (v1.3.0):
   // Определить язык: ?lang=xx > localStorage > navigator
   function detectLang(){
     try{
+      const pm = window.location.pathname.match(/^\/(en|zh)\//);
+      if(pm) return pm[1];
+      if(window.location.pathname === '/' || window.location.pathname === '/index.html') return 'ru';
       const u = new URLSearchParams(window.location.search);
       const qp = u.get('lang');
       if(qp && Object.prototype.hasOwnProperty.call(LANG, qp)) return qp;
@@ -1361,8 +1365,10 @@ Android (v1.3.0):
   langSelect.addEventListener('change', function(){
     const v = this.value;
     if(Object.prototype.hasOwnProperty.call(LANG, v)){
-      applyLang(v);
       try{localStorage.setItem('av_lang', v);}catch(e){}
+      var target = v === 'ru' ? '/' : '/' + v + '/';
+      if(window.location.pathname !== target){ window.location.href = target + window.location.hash; return; }
+      applyLang(v);
     }
   });
 
