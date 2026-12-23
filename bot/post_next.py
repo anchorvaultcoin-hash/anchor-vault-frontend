@@ -1,128 +1,78 @@
 """
-Публикует следующий пост из очереди bot/posts.json в Telegram-канал.
-Ничего не сочиняет сам — только берёт готовый текст и отправляет.
+Telegram-бот канала AnchorVaultCoin: публикует НОВУЮ статью бота блога, каждую ровно один раз.
 
-Поддерживает трёхъязычные посты: если у поста есть поля ru/en/zh,
-они склеиваются в одно сообщение через разделитель. Если есть только
-поле text — отправляется как есть (старый формат, обратная совместимость).
+Откуда берёт: tools/autobot/last.json в репозитории блога (anchor-vault-blog) — его пишет
+бот блога после выхода статьи (пн/чт). Если статья уже публиковалась (bot/tg_posted.json)
+или страница ещё не открылась — ничего не отправляет. Старой очереди по кругу больше нет.
 
-Когда очередь заканчивается, все посты помечаются непрочитанными заново,
-и цикл начинается с начала. Канал не замолкает никогда.
-
-Нужны переменные окружения (задаются как GitHub Secrets):
+Секреты (уже заданы в этом репозитории):
   TELEGRAM_BOT_TOKEN — токен от @BotFather
-  TELEGRAM_CHAT      — юзернейм канала вида "@anchorvaultcoin" (или числовой chat_id)
+  TELEGRAM_CHAT      — канал, например "@AnchorVaultCoin"
 """
 import json
 import os
 import sys
-import urllib.request
 import urllib.parse
+import urllib.request
 
-POSTS_FILE = os.path.join(os.path.dirname(__file__), "posts.json")
-TELEGRAM_LIMIT = 4096
-
-
-def esc(text):
-    """Экранирует символы, ломающие HTML-разметку Telegram."""
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+HERE = os.path.dirname(os.path.abspath(__file__))
+LOG = os.path.join(HERE, "tg_posted.json")
+LAST_URL = "https://raw.githubusercontent.com/anchorvaultcoin-hash/anchor-vault-blog/main/tools/autobot/last.json"
+LIMIT = 4096
 
 
-def build_text(post):
-    """Собирает сообщение: русский открыто, переводы под сворачиваемыми блоками."""
-    if post.get("text"):
-        return esc(post["text"]), False
-
-    ru = post.get("ru", "")
-    if not ru:
-        parts = [post[l] for l in ("en", "zh") if post.get(l)]
-        return (esc(parts[0]) if parts else ""), False
-
-    emoji = post.get("emoji", "\U0001F510")
-
-    # Эмодзи приклеиваем к заголовку — это первая строка текста
-    lines = ru.split("\n")
-    lines[0] = f"{emoji} {lines[0]}"
-    body = esc("\n".join(lines))
-
-    blocks = [f"<b>{esc(lines[0])}</b>" + body[len(esc(lines[0])):]]
-
-    if post.get("en"):
-        blocks.append(
-            "<blockquote expandable>\U0001F1EC\U0001F1E7 <b>English</b>\n\n"
-            + esc(post["en"]) + "</blockquote>"
-        )
-    if post.get("zh"):
-        blocks.append(
-            "<blockquote expandable>\U0001F1E8\U0001F1F3 <b>\u4e2d\u6587</b>\n\n"
-            + esc(post["zh"]) + "</blockquote>"
-        )
-
-    text = "\n\n".join(blocks)
-    if len(text) > TELEGRAM_LIMIT:
-        print(f"ВНИМАНИЕ: пост id={post.get('id')} длиннее лимита, отправляю только ru.")
-        text = body
-    return text, True
+def esc(t):
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def save(posts):
-    with open(POSTS_FILE, "w", encoding="utf-8") as f:
-        json.dump(posts, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+def get(url, method="GET"):
+    req = urllib.request.Request(url, method=method, headers={"User-Agent": "anchorvaultcoin-bot"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.status, r.read().decode("utf-8", "replace")
+
+
+def build(posts):
+    ru = posts.get("ru") or next(iter(posts.values()))
+    parts = [f"🔐 <b>{esc(ru['title'])}</b>\n\n{esc(ru['social'])}\n\n👉 <a href=\"{ru['url']}\">Читать разбор</a>"]
+    for lang, flag, name in (("en", "🇬🇧", "English"), ("zh", "🇨🇳", "中文")):
+        p = posts.get(lang)
+        if p and p is not ru:
+            parts.append(f"<blockquote expandable>{flag} <b>{name}: {esc(p['title'])}</b>\n\n{esc(p['social'])}\n\n"
+                         f"<a href=\"{p['url']}\">{p['url']}</a></blockquote>")
+    text = "\n\n".join(parts)
+    while len(text) > LIMIT and len(parts) > 1:
+        parts.pop(); text = "\n\n".join(parts)
+    return ru["url"], text
 
 
 def main():
-    token = os.environ.get("TELEGRAM_BOT_TOKEN")
-    chat = os.environ.get("TELEGRAM_CHAT")
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT")
     if not token or not chat:
-        print("Нет TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT в secrets — проверь настройки репозитория.")
-        sys.exit(1)
-
-    with open(POSTS_FILE, "r", encoding="utf-8") as f:
-        posts = json.load(f)
-
-    if not posts:
-        print("Файл posts.json пуст — добавь посты.")
-        return
-
-    next_post = next((p for p in posts if not p.get("posted")), None)
-
-    if next_post is None:
-        print("Очередь пройдена до конца, начинаю цикл заново.")
-        for p in posts:
-            p["posted"] = False
-        next_post = posts[0]
-
-    text, use_html = build_text(next_post)
-    if not text:
-        print(f"У поста id={next_post.get('id')} нет текста — пропускаю и помечаю выполненным.")
-        next_post["posted"] = True
-        save(posts)
-        return
-
-    url = f"https://api.telegram.org/bot{token}/sendMessage"
-    payload = {
-        "chat_id": chat,
-        "text": text,
-        "disable_web_page_preview": "true",
-    }
-    if use_html:
-        payload["parse_mode"] = "HTML"
-    data = urllib.parse.urlencode(payload).encode()
-    req = urllib.request.Request(url, data=data)
+        sys.exit("Нет TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT в secrets.")
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            result = resp.read().decode()
-            print("Ответ Telegram:", result)
+        last = json.loads(get(LAST_URL)[1])
     except Exception as e:
-        print("Ошибка отправки в Telegram:", e)
-        sys.exit(1)
-
-    next_post["posted"] = True
-    save(posts)
-
-    left = sum(1 for p in posts if not p.get("posted"))
-    print(f"Опубликован пост id={next_post['id']}. Осталось в очереди: {left}")
+        print("Новых статей бота пока нет:", e); return
+    url, text = build(last["posts"])
+    log = json.load(open(LOG)) if os.path.exists(LOG) else []
+    if url in log:
+        print("Уже опубликовано, дублей не будет:", url); return
+    try:
+        if get(url, "HEAD")[0] != 200:
+            raise RuntimeError("не 200")
+    except Exception as e:
+        print("Страница ещё не открылась, попробую в следующий раз:", url, e); return
+    payload = {"chat_id": chat, "text": text, "parse_mode": "HTML",
+               "link_preview_options": json.dumps({"url": url, "prefer_large_media": True, "show_above_text": True})}
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage",
+                                 data=urllib.parse.urlencode(payload).encode())
+    with urllib.request.urlopen(req, timeout=30) as r:
+        res = json.loads(r.read().decode())
+    if not res.get("ok"):
+        sys.exit(f"Telegram отказал: {res}")
+    log.append(url)
+    json.dump(log, open(LOG, "w"), ensure_ascii=False, indent=1)
+    print("Опубликовано:", url, "message_id", res["result"]["message_id"])
 
 
 if __name__ == "__main__":
