@@ -38,7 +38,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 - [Website](https://anchorvaultcoin.com)
 - [Whitepaper](https://anchorvaultcoin.com/en/whitepaper/)
 - [GitHub](https://github.com/anchorvaultcoin-hash)
-- [Blog](https://anchorvaultcoin-hash.github.io/anchor-vault-blog/)
+- [Blog](https://blog.anchorvaultcoin.com/)
 - [Telegram](https://t.me/AnchorVaultCoin)
 - [X](https://x.com/Anchorvaultcoin)
 - [Discord](https://discord.gg/ydKjw4pAwH)
@@ -84,7 +84,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 
 - [Сайт](https://anchorvaultcoin.com)
 - [GitHub](https://github.com/anchorvaultcoin-hash)
-- [Блог](https://anchorvaultcoin-hash.github.io/anchor-vault-blog/)
+- [Блог](https://blog.anchorvaultcoin.com/)
 - [Telegram](https://t.me/AnchorVaultCoin)
 - [X](https://x.com/Anchorvaultcoin)
 - [Discord](https://discord.gg/ydKjw4pAwH)
