@@ -120,3 +120,6 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 - [Telegram](https://t.me/AnchorVaultCoin)
 - [X](https://x.com/Anchorvaultcoin)
 - [Discord](https://discord.gg/ydKjw4pAwH)
+- [Видео: как работает сейф BTC/LTC (RU)](https://youtu.be/C7irSzGsmMk)
+- [Video: Bitcoin and Litecoin vault demo (EN)](https://youtu.be/Eo2vhQ41uk0)
+- [视频：比特币和莱特币保险库演示 (ZH)](https://youtu.be/5ASpTWqWra4)
