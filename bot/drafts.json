@@ -1,22 +1,6 @@
 [
   {
     "source": "CoinDesk",
-    "title": "Binance opens crypto withdrawals in phases starting with bitcoin following $6.3 billion hack",
-    "link": "https://www.coindesk.com/markets/2026/11/01/binance-opens-crypto-withdrawals-in-phases-starting-with-bitcoin-following-usd6-3-billion-hack",
-    "date": "Sun, 01 Nov 2026 10:35:42 +0000",
-    "collected": "2026-11-01",
-    "used": false
-  },
-  {
-    "source": "CoinDesk",
-    "title": "FBI confirms North Korea's role in $6 billion Binance hack, asks DeFi community to block BTC, ETH, SOL addresses",
-    "link": "https://www.coindesk.com/policy/2026/10/31/fbi-confirms-north-korea-s-role-in-usd6-billion-binance-hack-asks-defi-community-to-block-btc-eth-sol-addresses",
-    "date": "Sun, 01 Nov 2026 01:10:05 +0000",
-    "collected": "2026-11-01",
-    "used": false
-  },
-  {
-    "source": "CoinDesk",
     "title": "A stolen iPhone, $14,000 in losses and London's crypto theft problem",
     "link": "https://www.coindesk.com/business/2026/11/01/a-stolen-iphone-usd14-000-in-losses-and-london-s-crypto-theft-problem",
     "date": "Sat, 31 Oct 2026 16:09:30 +0000",
@@ -1597,6 +1581,22 @@
     "link": "https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "date": "Wed, 23 Dec 2026 07:02:33 +0000",
     "collected": "2026-12-23",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
+    "link": "https://cointelegraph.com/news/singapore-police-tether-recover-38m-in-stolen-crypto-in-6-hours?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Thu, 24 Dec 2026 05:10:15 +0000",
+    "collected": "2026-12-24",
+    "used": false
+  },
+  {
+    "source": "The Defiant",
+    "title": "Drift Hack Suit Tests Circle’s Duty to Freeze USDC",
+    "link": "https://thedefiant.io/news/regulation/drift-hack-suit-tests-circle-s-duty-to-freeze-usdc",
+    "date": "Thu, 24 Dec 2026 01:14:35 GMT",
+    "collected": "2026-12-24",
     "used": false
   }
 ]
