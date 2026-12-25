@@ -1,14 +1,6 @@
 [
   {
     "source": "CoinDesk",
-    "title": "A stolen iPhone, $14,000 in losses and London's crypto theft problem",
-    "link": "https://www.coindesk.com/business/2026/11/01/a-stolen-iphone-usd14-000-in-losses-and-london-s-crypto-theft-problem",
-    "date": "Sat, 31 Oct 2026 16:09:30 +0000",
-    "collected": "2026-11-01",
-    "used": false
-  },
-  {
-    "source": "CoinDesk",
     "title": "Binance says it has replaced 90% of stolen crypto after massive $6.3 billion breach",
     "link": "https://www.coindesk.com/business/2026/10/31/binance-says-it-has-replaced-90-of-stolen-crypto-after-massive-usd6-3-billion-breach",
     "date": "Sat, 31 Oct 2026 15:24:10 +0000",
@@ -1597,6 +1589,14 @@
     "link": "https://thedefiant.io/news/regulation/drift-hack-suit-tests-circle-s-duty-to-freeze-usdc",
     "date": "Thu, 24 Dec 2026 01:14:35 GMT",
     "collected": "2026-12-24",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "Butter Network urges users to revoke token approvals as exploit losses top $3 million",
+    "link": "https://cointelegraph.com/news/butter-network-urges-users-to-revoke-token-approvals-as-exploit-losses-top-3-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Fri, 25 Dec 2026 03:04:51 +0000",
+    "collected": "2026-12-25",
     "used": false
   }
 ]
