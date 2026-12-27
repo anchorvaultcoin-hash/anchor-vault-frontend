@@ -48,10 +48,7 @@ A single-page web panel for the vault contract. It never creates or stores keys:
 ## Applications
 
 * **Web:** AnchorVaultCoin Vault Dashboard
-* **Android:** `AnchorVaultCoin.apk`
-* **Linux:** `AnchorVaultCoin-Linux.deb`
-* **Windows:** `AnchorVaultCoin-Setup-Windows.exe`
-* **macOS:** `AnchorVaultCoin-Mac.dmg`
+* **Android, Windows, macOS, Linux:** a new version is being prepared
 
 Always verify application checksums before use.
 
