@@ -3537,13 +3537,14 @@ window.trParseHandoff=function(){
   for(const k of need) if(d[k]===undefined||d[k]===null||d[k]===''){toast(t('t_bad_payload'),'warning');return;}
   for(const k of ['from','to','newMainKey','newRecoveryKey'])
     if(!ethers.isAddress(String(d[k]))||String(d[k])===ZERO){toast(t('t_bad_payload'),'warning');return;}
+  if(!/^\d{1,78}$/.test(String(d.vaultId))||!/^\d{1,12}$/.test(String(d.deadline))){toast(t('t_bad_payload'),'warning');return;}
   if(String(d.to).toLowerCase()!==String(S.user||'').toLowerCase()){toast(t('t_acc_not_you'),'warning',9000);return;}
   if(String(d.from).toLowerCase()===String(S.user||'').toLowerCase()){toast(t('t_bad_payload'),'warning');return;}
   if(Number(d.deadline)<=Math.floor(Date.now()/1000)){toast(t('t_acc_expired'),'warning',8000);return;}
   S.accData=d;
   $('acc-details').innerHTML=`<div class="nc ncw" style="font-size:11px;line-height:1.8">
     <div>${t('tr_from')}: <code>${sh(d.from,8,6)}</code></div>
-    <div>${t('ib_vault')} #${String(d.vaultId)}</div>
+    <div>${t('ib_vault')} #${E(d.vaultId)}</div>
     <div>${t('key_main')}: <code>${sh(d.newMainKey,8,6)}</code></div>
     <div>${t('key_backup')}: <code>${sh(d.newRecoveryKey,8,6)}</code></div>
     <div>${t('tr_sig_valid')}: ${new Date(Number(d.deadline)*1000).toLocaleString()}</div>
