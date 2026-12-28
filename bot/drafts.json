@@ -1,14 +1,6 @@
 [
   {
     "source": "CoinDesk",
-    "title": "A Nasdaq-listed company may sell $450 million bitcoin, citing Binance hack and quantum fears",
-    "link": "https://www.coindesk.com/markets/2026/10/31/a-nasdaq-listed-company-may-sell-usd450-million-bitcoin-citing-binance-hack-and-quantum-fears",
-    "date": "Sat, 31 Oct 2026 12:49:47 +0000",
-    "collected": "2026-11-01",
-    "used": false
-  },
-  {
-    "source": "CoinDesk",
     "title": "The $6.3 billion Binance hack paradox: Centralization made the hack possible, but also saved $3 billion",
     "link": "https://www.coindesk.com/business/2026/10/31/the-usd6-3-billion-binance-hack-paradox-centralization-made-the-hack-possible-but-also-saved-usd3-billion",
     "date": "Sat, 31 Oct 2026 12:00:00 +0000",
@@ -1597,6 +1589,14 @@
     "link": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
     "date": "Sat, 26 Dec 2026 10:32:34 -0500",
     "collected": "2026-12-27",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "No ‘Merry Christmas’ for crypto as holiday hacks hit record high",
+    "link": "https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Mon, 28 Dec 2026 06:33:01 +0000",
+    "collected": "2026-12-28",
     "used": false
   }
 ]
