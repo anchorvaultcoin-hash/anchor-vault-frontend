@@ -225,7 +225,7 @@ input[type=checkbox]:checked::after{content:"✓";position:absolute;top:50%;left
 /* STAT BLOCK */
 .st{background:#0f1318;border:1px solid #1e2536;border-radius:7px;padding:9px 11px}
 .stl{font-size:9px;color:#7c8aa0;text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-bottom:2px}
-.stv{font-size:13px;font-weight:700;font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,'Roboto Mono','Droid Sans Mono',monospace;word-break:break-all;color:#e2e8f0}
+.stv{font-size:13px;font-weight:700;font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,'Roboto Mono','Droid Sans Mono',monospace;word-break:normal;overflow-wrap:anywhere;color:#e2e8f0}
 .stv.g{color:#d4a843}.stv.ok{color:#22c55e}.stv.w{color:#5ba3c9}.stv.d{color:#e07070}
 
 /* SPINNER */
@@ -265,6 +265,8 @@ input[type=checkbox]:checked::after{content:"✓";position:absolute;top:50%;left
 #tb{position:fixed;top:62px;right:10px;z-index:300;display:flex;flex-direction:column;gap:5px;max-width:320px;width:calc(100vw - 20px)}
 #tb{pointer-events:none}.tst .tx{pointer-events:auto}
 @media(max-width:1199px){body:has(.mbg.show) #tb{top:auto;bottom:12px}}
+@media(max-width:767px){#tb{top:auto;bottom:12px}}                       /* на телефоне сверху баланс и адрес: сообщение их закрывало */
+@media(max-width:767px){body:has(#accbar) #tb{bottom:120px}}
 .tst{background:#181e2c;border-radius:8px;padding:9px 12px;display:flex;align-items:flex-start;gap:7px;font-size:11.5px;animation:tin .2s ease;box-shadow:0 8px 24px rgba(0,0,0,.6)}
 @keyframes tin{from{transform:translateX(110%);opacity:0}}
 .tx{cursor:pointer;color:#7c8aa0;flex-shrink:0;margin-left:4px}.tx:hover{color:#e2e8f0}
@@ -424,10 +426,11 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .ni[data-r="em"] .ico svg.i{color:#ff4d5e}
 .v2sys .ok{color:#25c26e}.v2sys .bad{color:#ff4d5e}
 .v2ver{font-size:11px;color:#7184ab;padding:2px 2px 0}
-@media(min-width:768px){ body.v2-home #ibar{display:none} }
+@media(min-width:768px){ body.v2-home:not(.badnet) #ibar{display:none} }
 .v2h{--line:#1b2d55;--line-2:#24396b;--gold:#f2b632;--gold-2:#ffd36b;--gold-3:#c88a12;--gold-dim:rgba(242,182,50,.14);--text:#e8eefc;--text-2:#a9b6d3;--text-3:#7184ab;--ok:#25c26e;--ok-bg:rgba(37,194,110,.12);--danger:#ff4d5e;--danger-bg:rgba(255,77,94,.12);--bg-1:#081329;--bg-2:#0c1a36;--bg-3:#10224a;
   display:flex;flex-direction:column;gap:8px;color:var(--text);font-size:13px;line-height:1.35}
 .v2h button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.v2h .nc .btn{font-size:11.5px;font-weight:600;color:#e2e8f0;background:linear-gradient(180deg,#14284f,#0c1a36);border:1px solid var(--v2-line2)}
 .v2h .muted{color:var(--text-3)}
 .v2h .gold{color:var(--gold)}
 .v2h .card{background:linear-gradient(180deg,rgba(16,34,74,.75),rgba(10,22,48,.85));border:1px solid var(--line-2);border-radius:10px;padding:0;margin:0}
@@ -467,7 +470,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .v2h .view button.on{border-color:var(--gold);color:var(--gold)}
 .v2h .grid3{display:grid;grid-template-columns:minmax(200px,230px) minmax(220px,290px) 1fr;gap:8px;min-height:0;align-items:start}
 .v2h .col{display:flex;flex-direction:column;min-height:0}
-.v2h .col>header{white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px 7px;font-weight:600;font-size:12.5px}
+.v2h .col>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:9px 10px 7px;font-weight:600;font-size:12.5px}
 .v2h .addbtn{width:22px;height:22px;border:1px solid var(--line-2);border-radius:5px;display:grid;place-items:center}
 .v2h .list{padding:0 6px 6px;overflow:auto;max-height:560px}
 .v2h .tok{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:7px;border:1px solid transparent}
@@ -479,7 +482,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .v2h .tok .v small,.v2h .tok .hm-usd{display:block;font-size:10.5px;color:var(--text-3);margin:0;text-align:right}
 .v2h .tok .hm-usd.stale{color:#fbbf24}
 .v2h.compact .tok{padding:3px 8px}.v2h.compact .tok .ic,.v2h.compact .tok .coin{width:16px;height:16px;font-size:9px}.v2h.compact .tok .n small{display:none}
-.v2h .goldbtn{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:6px;font-size:11px;font-weight:700;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1d1503}
+.v2h .goldbtn{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:6px;font-size:11px;font-weight:700;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1d1503}
 .v2h .vault{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:0 6px 6px;border:1px solid var(--line-2);border-radius:8px;background:rgba(8,19,41,.6);cursor:pointer}
 .v2h .vault.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(242,182,50,.35);background:var(--gold-dim)}
 .v2h .vault .m{flex:1;min-width:0}
@@ -534,7 +537,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .v2h .netbox .d{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
 .v2h .netbox .link{margin:0 0 0 auto}
 .v2h .actions{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.v2h .act-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:72px;border-radius:8px;border:1px solid var(--line-2);background:linear-gradient(180deg,#14284f,#0c1a36);font-size:12px;font-weight:600;text-align:center;line-height:1.15}
+.v2h .act-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px;padding:6px 4px;border-radius:8px;border:1px solid var(--line-2);background:linear-gradient(180deg,#14284f,#0c1a36);font-size:12px;font-weight:600;text-align:center;line-height:1.15}
 .v2h .act-btn svg{width:26px;height:26px}
 .v2h .act-btn.primary{background:linear-gradient(180deg,var(--gold-2),var(--gold) 60%,var(--gold-3));color:#1d1503;border-color:var(--gold-2)}
 .v2h .act-btn.danger{background:linear-gradient(180deg,rgba(255,77,94,.28),rgba(120,16,32,.55));border-color:var(--danger);color:#ffd0d5}
@@ -543,7 +546,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .v2h .hm-note{font-size:11px;color:var(--text-2)}
 @media (max-width:1400px){ .v2h .search{width:150px} .v2h .net{padding:0 9px} }
 @media (max-width:1240px){ .v2h .grid3{grid-template-columns:200px 220px 1fr} .v2h .net small{display:none} .v2h .status .hide-s{display:none}
-  .v2h .keys{grid-template-columns:1fr 1fr} .v2h .key.em{grid-column:span 2} .v2h .act-btn{height:62px;font-size:11px} .v2h .hero{display:none} }
+  .v2h .keys{grid-template-columns:1fr 1fr} .v2h .key.em{grid-column:span 2} .v2h .act-btn{min-height:62px;font-size:11px} .v2h .hero{display:none} }
 @media (max-width:1100px){ .v2h .status .hide-m{display:none} .v2h .grid3{grid-template-columns:1fr 1fr} .v2h .vcard{grid-column:1/3} .v2h .stats .stat b{font-size:15px} }
 @media (max-width:767px){ .v2h .v2top{display:none} .v2h .grid3{grid-template-columns:minmax(0,1fr)} .v2h .vcard{grid-column:auto}
   .v2h .hm-vaults{order:1} .v2h .vcard{order:2} .v2h .hm-tok{order:3} .v2h .search{margin-left:0;flex:1;width:auto}
@@ -655,7 +658,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
       </div>
     </div>
     <div class="nc ncw mb3" data-i18n="reserve_warn">
-      Адрес задаётся ОДИН РАЗ. Именно на него уйдут средства в экстренном случае, если вы потеряете оба ключа. Изменить можно только через 7 дней. Используйте отдельный надёжный кошелёк, не тот, что подключён сейчас.
+      Сюда уйдут средства в экстренном случае, например если вы потеряете оба ключа. Первый раз адрес ставится сразу, а любая смена ждёт 7 дней. Укажите отдельный надёжный кошелёк, не тот, что подключён сейчас.
     </div>
     <div class="mb3">
       <label class="lbl" data-i18n="reserve_field">Аварийный адрес</label>
@@ -675,7 +678,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
     </div>
     <div class="flex justify-end gap2">
       <button class="btn btnsm" id="ge-cancel" data-i18n="btn_later">Позже</button>
-      <button class="btn btnw btnsm" id="ge-ok" disabled data-i18n="reserve_set_btn">Установить навсегда</button>
+      <button class="btn btnw btnsm" id="ge-ok" disabled data-i18n="reserve_set_btn">Установить адрес</button>
     </div>
   </div>
 </div>
@@ -779,6 +782,7 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
     <div id="prole" class="hidden" style="margin:8px 10px 0"></div>
 
     <!-- PAGE -->
+    <div id="emw"></div><div id="pnw"></div>
     <div id="page"></div>
 
     <!-- CONSOLE -->
@@ -828,6 +832,7 @@ const DEPLOY = {
     rETH:   { address:'0xae78736Cd615f374D3085123A210448E74Fc6393', symbol:'rETH',   decimals:18 },
     RPL:    { address:'0xD33526068D116cE69F19A9ee46F0bd304F21A51f', symbol:'RPL',    decimals:18 },
     USDe:   { address:'0x4c9EDD5852cd905f086C759E8383e09bff1E68B3', symbol:'USDe',   decimals:18 },
+    LINK:   { address:'0x514910771AF9Ca656af840dff83E8264EcF986CA', symbol:'LINK',   decimals:18 },
   },
 };
 
@@ -1014,43 +1019,67 @@ async function netClock(){
   if(S.tskew) log(t('lg_clock'),'warning');
 }
 
+/* Один вопрос сразу нескольким узлам: трём независимым и узлу кошелька. Молчащие не в счёт. */
+async function askAll(fn, ms = 8000){
+  await ensureRpcPool().catch(()=>{});
+  const src = RPC_POOL.slice(0, 3).map(r => ({ r, p: r.p }));
+  if(S.prov && S.netOK && Date.now() > (S.provBad||0)) src.push({ wal: true, p: S.prov });
+  const got = await Promise.all(src.map(async s => {
+    try{ const v = await within(fn(s.p), ms); return { ...s, v, k: v.map(String).join('|') }; }catch(e){ return null; }
+  }));
+  return got.filter(Boolean);
+}
+/* Ответ большинства: так ответили хотя бы двое и больше, чем как-либо иначе. Нет такого — null. */
+function most(got){
+  const n = {}; for(const g of got) n[g.k] = (n[g.k]||0) + 1;
+  const [a, b] = Object.keys(n).sort((x, y) => n[y] - n[x]);
+  return a !== undefined && n[a] > 1 && (b === undefined || n[a] > n[b]) ? got.find(g => g.k === a) : null;
+}
+/* Кто говорит не то, что большинство, того дальше не спрашиваем. Вернёт true, если это узел кошелька: он отдыхает десять минут. */
+function dropOdd(got, win){
+  let wal = false;
+  for(const g of got) if(g.k !== win.k){
+    if(g.wal){ wal = true; S.provBad = Date.now() + 600000; }
+    else { const i = RPC_POOL.indexOf(g.r); if(i >= 0) RPC_POOL.splice(i, 1); }
+  }
+  return wal;
+}
 async function quorumGuard(who = S.user, vid = S.vid){
   try{
     if(!who || !vid || vid === 0n) return true;
-    await ensureRpcPool();
-    const pool = RPC_POOL.slice(0, 3);
-    if(pool.length < 2){
-      log(t('lg_q_one'),'warning');
-      return await cdlg(t('qg_title'), t('qg_single'));
-    }
-    // Все узлы читают один и тот же блок: иначе соседние блоки дают ложное расхождение,
-    // а подменённый узел мог бы отвечать «из другого времени».
-    const heights = (await Promise.all(pool.map(r => within(r.p.getBlockNumber(), 6000).catch(() => null)))).filter(h => Number.isFinite(h));
+    // Независимые узлы и узел кошелька: с его слов человек видел сейф на экране, поэтому сверяем и его.
+    const seen = (await askAll(async p => [await p.getBlockNumber()], 6000)).map(g => ({ ...g, h: Number(g.v[0]) })).filter(g => Number.isFinite(g.h));
     // Ни один узел не назвал высоту — общий блок не выбрать: это не сверка, а «без сверки».
-    if(!heights.length){ log(t('lg_q_noheight'),'warning'); return await cdlg(t('qg_title'), t('qg_unconfirmed')); }
-    // Общий блок — самый ранний из названных, но не старше QG_MAX_LAG блоков от самого свежего: отставший
-    // (или подставной) узел не утянет сверку в старое состояние — его ответ просто не засчитается.
-    const QG_MAX_LAG = 10, top = Math.max(...heights);
-    const tag = Math.min(...heights.filter(h => top - h <= QG_MAX_LAG));
-    const results = await Promise.all(pool.map(async r => {
-      try{
-        const c  = new ethers.Contract(C.CONTRACT, ABI, r.p), o = { blockTag: tag };
-        const [au, co, em] = await within(Promise.all([c.getVaultAuth(who, vid, o), c.getVaultCore(who, vid, o), c.globalEmergency(who, o)]), 8000);
-        // nonce, оба ключа, токен, сумма, уровень и аварийный адрес (куда уйдёт экстренный вывод)
-        return [au[0], au[1], au[2], co[1], co[2], co[4], em].map(String).join('|');
-      }catch(e){ return null; }
-    }));
-    const ok = results.filter(Boolean);
-    if(ok.length < 2){
+    if(!seen.length){ log(t('lg_q_noheight'),'warning'); return await cdlg(t('qg_title'), t('qg_unconfirmed')); }
+    if(seen.length < 2){ log(t('lg_q_one'),'warning'); return await cdlg(t('qg_title'), t('qg_single')); }
+    // Все узлы читают один и тот же блок: иначе соседние блоки дают ложное расхождение,
+    // а подменённый узел мог бы отвечать «из другого времени». Общий блок — самый ранний из названных, но не старше
+    // QG_MAX_LAG блоков от самого свежего: отставший (или подставной) узел не утянет сверку в старое состояние.
+    const QG_MAX_LAG = 10, top = Math.max(...seen.map(g => g.h));
+    const tag = Math.min(...seen.map(g => g.h).filter(h => top - h <= QG_MAX_LAG)), o = { blockTag: tag };
+    const got = await askAll(async p => {
+      const c = new ethers.Contract(C.CONTRACT, ABI, p);
+      const [au, co, em] = await Promise.all([c.getVaultAuth(who, vid, o), c.getVaultCore(who, vid, o), c.globalEmergency(who, o)]);
+      // nonce, оба ключа, токен, сумма, уровень и аварийный адрес (куда уйдёт экстренный вывод)
+      return [au[0], au[1], au[2], co[1], co[2], co[4], em];
+    });
+    if(got.length < 2){
       log(t('lg_q_answered'),'warning');
       return await cdlg(t('qg_title'), t('qg_unconfirmed'));
     }
-    if(!ok.every(v => v === ok[0])){
+    // Один неверный узел не должен запирать сейф: решает большинство. Поровну или все разные — подпись не ставим.
+    const win = most(got);
+    if(!win){
       log(t('lg_q_mismatch'),'error');
+      if(RPC_POOL.length > 3) RPC_POOL.push(RPC_POOL.shift());         // в следующий раз спросим и других
       toast(t('qg_mismatch'), 'error', 12000);
       return false;
     }
-    log(`${L3('Данные сейфа сверены, узлов','Vault data checked, nodes','保险库数据已核对，节点数')}: ${ok.length} (${L3('блок','block','区块')} ${tag})`, 'success');
+    if(got.some(g => g.k !== win.k)){
+      log(t('lg_q_odd'),'warning');
+      if(dropOdd(got, win)){ toast(t('qg_wallet'), 'warning', 15000); route(S.route); return false; }
+    }
+    log(`${L3('Данные сейфа сверены, узлов','Vault data checked, nodes','保险库数据已核对，节点数')}: ${got.filter(g => g.k === win.k).length} (${L3('блок','block','区块')} ${tag})`, 'success');
     return true;
   }catch(e){
     log(t('lg_q_pre')+perr(e), 'warning');
@@ -1075,6 +1104,96 @@ const NET_NAME = C.CHAIN===1?'Ethereum':'Sepolia';
    t('ключ') возвращает строку на текущем языке (S.lang).
    ================================================================ */
 const I18N = {
+  sign_phone:{ru:"Подпишет ключ сейфа из приложения на телефоне. Подтвердите на телефоне.",en:"The vault key in the app on your phone will sign. Confirm on the phone.",zh:"将由手机应用中的保险库密钥签名。请在手机上确认。"},
+  acc_wc_go:{ru:"Подключиться заново",en:"Reconnect",zh:"重新连接"},
+  acc_wc_off:{ru:"Откройте в телефоне этот счёт и нажмите «Подключиться заново»: появится новый QR-код. Введённое сохранится.",en:"Open this account on the phone and press “Reconnect”: a new QR code will appear. What you typed is kept.",zh:"请在手机上打开此账户，然后点“重新连接”，页面会显示新的二维码。您输入的内容会保留。"},
+  acc_off_title:{ru:"Связь с телефоном закрыта",en:"The connection to your phone is closed",zh:"与手机的连接已关闭"},
+  acc_wc:{ru:"Страница не видит этот счёт в телефоне. Откройте его в кошельке на телефоне и нажмите «Подключиться заново». Если телефон предложит выбрать счета, отметьте свой счёт и оба ключа сейфа. Введённое сохранится.",en:"The page cannot see this account on your phone. Open it in the phone wallet and press “Reconnect”. If the phone offers a choice of accounts, tick your own account and both vault keys. What you typed is kept.",zh:"页面在您的手机上看不到此账户。请在手机钱包中打开它，然后点“重新连接”。如果手机让您选择账户，请勾选您自己的账户和保险库的两个密钥。您输入的内容会保留。"},
+  w_wc_gone:{ru:"Связь с телефоном закрыта. Деньги на месте. Подключитесь заново и проверьте баланс, прежде чем что-то повторять.",en:"The connection to your phone was closed. Your money is in place. Connect again and check the balance before repeating anything.",zh:"与手机的连接已关闭，资金安然无恙。请重新连接，并在重复任何操作前先核对余额。"},
+  w_wc_mute:{ru:"Сервер WalletConnect не отвечает. Деньги на месте. Войдите через расширение браузера или откройте эту страницу во встроенном браузере кошелька на телефоне.",en:"The WalletConnect server is not responding. Your money is in place. Connect with a browser extension, or open this page in the browser inside your phone wallet.",zh:"WalletConnect 服务器没有响应，资金安然无恙。请使用浏览器扩展程序连接，或在手机钱包内置的浏览器中打开本页面。"},
+  gd_do_off:{ru:"Запрос на паузу будет снят",en:"The pause request will be withdrawn",zh:"暂停申请将被撤回"},
+  gd_do_on:{ru:"Пауза включится сразу, снять её может только Creator",en:"The pause starts at once, only the Creator can lift it",zh:"立即暂停，只有创建者可以解除"},
+  gd_do_req:{ru:"Начнётся отсчёт 2 дней, после него паузу можно включить",en:"A 2-day countdown starts, after it the pause can be started",zh:"开始 2 天倒计时，之后可执行暂停"},
+  gd_do:{ru:"Что произойдёт",en:"What happens",zh:"操作结果"},
+  gd_due:{ru:"Пауза запрошена, срок ожидания вышел: её уже можно включить.",en:"A pause has been requested and the waiting time is over: it can be started now.",zh:"已申请暂停，等待期已过，现在即可执行。"},
+  gd_wait:{ru:"Пауза запрошена. Включить её можно с {d}.",en:"A pause has been requested. It can be started from {d}.",zh:"已申请暂停，可从 {d} 起执行。"},
+  vl_keys:{ru:"Сделано не на этой странице. Деньги на месте: {y}. Если это вы с другого устройства, всё в порядке. Если не вы, прежние ключи уже не подходят: откройте «Аварийный вывод» и нажмите «Мгновенный вывод», деньги придут на ваш аварийный адрес, комиссия 20%.",en:"It was not done on this page. Your money is in place: {y}. If it was you on another device, all is well. If not, your old keys no longer work: open “Emergency withdrawal” and press “Instant withdrawal”, the money will go to your emergency address, 20% fee.",zh:"并非在本页面操作。资金仍在：{y}。如果是您在其他设备上操作，则一切正常。如果不是，原来的密钥已失效：请打开“紧急提款”并点击“即时提款”，资金将转到您的紧急地址，手续费 20%。"},
+  vl_keys_t:{ru:"Ключи сейфа {k} сменили",en:"The keys of the {k} vault were changed",zh:"{k} 保险库的密钥已更换"},
+  vl_shut:{ru:"Из него ушло {x}, не с этой страницы. Если это вы с другого устройства или получатель принял ваш сейф, всё в порядке. Если не вы, проверьте аварийный адрес: деньги могли прийти туда. Новый сейф открывайте только на новом кошельке.",en:"{x} left it, not from this page. If it was you on another device, or the recipient accepted your vault, all is well. If not, check your emergency address: the money may have arrived there. Open a new vault only on a new wallet.",zh:"其中的 {x} 已转出，且并非在本页面操作。如果是您在其他设备上操作，或接收方已接受您的保险库，则一切正常。如果不是，请检查您的紧急地址：资金可能已到账。请仅在新钱包上开设新的保险库。"},
+  vl_shut_t:{ru:"Сейф {k} закрыт",en:"The {k} vault is closed",zh:"{k} 保险库已关闭"},
+  vl_less:{ru:"Вывод сделан не на этой странице. Остальное на месте: {y}. Если это вы с другого устройства, всё в порядке. Если не вы, выведите остаток на новый кошелёк: обычный вывод, комиссия 0,5%.",en:"This withdrawal was not made on this page. The rest is in place: {y}. If it was you on another device, all is well. If not, withdraw the rest to a new wallet: a normal withdrawal, 0.5% fee.",zh:"该提款不是在本页面进行的。其余资金仍在：{y}。如果是您在其他设备上操作，则一切正常。如果不是，请将余额提取到新钱包：常规提款，手续费 0.5%。"},
+  vl_less_t:{ru:"Из сейфа вывели {x}",en:"{x} was withdrawn from the vault",zh:"已从保险库提取 {x}"},
+  pause_note:{ru:"Контракт на паузе: открыть, пополнить и передать сейф сейчас нельзя. Вывести можно, деньги на месте.",en:"The contract is paused: opening, topping up and transferring a vault are unavailable for now. Withdrawals work, your money is in place.",zh:"合约已暂停：目前无法开设、充值或转让保险库。可以提款，资金安然无恙。"},
+  frame_go:{ru:"Открыть в отдельной вкладке",en:"Open in a separate tab",zh:"在单独的标签页中打开"},
+  frame_t:{ru:"Эта страница открыта внутри чужого сайта. Для вашей безопасности пульт здесь не работает.",en:"This page is opened inside another website. For your safety the panel does not work here.",zh:"此页面在其他网站内打开。为了您的安全，面板在此处无法使用。"},
+  t_acc_other:{ru:"Эта подпись получателя не от этих данных. Так бывает, если вы подписали передачу заново. Скопируйте данные и отправьте получателю ещё раз: пусть подпишет новые.",en:"This recipient signature is not for this data. That happens if you signed the transfer again. Copy the data and send it to the recipient once more: they need to sign the new one.",zh:"此接收方签名与当前数据不符。如果您重新签署了转移，就会出现这种情况。请复制数据并再次发送给接收方，由其重新签名。"},
+  tr_more:{ru:"Ищу ваши прежние запросы…",en:"Looking for your earlier requests…",zh:"正在查找您以前的请求…"},
+  tip_wd_amount:{ru:"Сколько вывести. Комиссия 0,5% берётся из этой суммы. «Всё» забирает весь остаток и закрывает сейф.",en:"How much to withdraw. The 0.5% fee is taken from this amount. “All” takes the whole balance and closes the vault.",zh:"要提取的数量。0.5% 的手续费从该金额中扣除。“全部”会取出全部余额并关闭保险库。"},
+  wd_dust:{ru:"Останется совсем мало, а место этого токена будет занято: новый сейф в нём не открыть. Чтобы забрать всё и закрыть сейф, нажмите «Отмена», затем «Всё» над полем суммы.",en:"Very little will stay, and the place of this token will be taken: a new vault in it cannot be opened. To take everything and close the vault, press “Cancel”, then “All” above the amount.",zh:"剩余数量极少，而该代币的位置仍被占用，无法再开设新的保险库。若要全部取出并关闭保险库，请点击“取消”，然后点击金额上方的“全部”。"},
+  wd_left:{ru:"Останется в сейфе",en:"Will stay in the vault",zh:"保险库剩余"},
+  wd_all:{ru:"Всё",en:"All",zh:"全部"},
+  w_none:{ru:"Кошелька в этом браузере не видно. Установите расширение, например MetaMask или Rabby, и обновите страницу или подключите кошелёк с телефона.",en:"No wallet is visible in this browser. Install an extension, for example MetaMask or Rabby, and reload the page, or connect a wallet from your phone.",zh:"此浏览器中未发现钱包。请安装扩展程序（例如 MetaMask 或 Rabby）并刷新页面，或连接手机上的钱包。"},
+  home_tokfail:{ru:"Список новых токенов сейчас не прочитался. Если сейф открыт в новом токене, он появится здесь позже, деньги на месте.",en:"The list of new tokens could not be read right now. If your vault is in a new token, it will appear here later, your money is in place.",zh:"目前无法读取新代币列表。如果您的保险库使用的是新代币，它稍后会显示在这里，资金仍在原处。"},
+  pend_view:{ru:"Посмотреть в сети",en:"View on the network",zh:"在区块浏览器中查看"},
+  pend_wait:{ru:"Подождать",en:"Wait",zh:"等待"},
+  pend_go:{ru:"Это другая операция",en:"It is a different one",zh:"这是另一笔"},
+  pend_dark_q:{ru:"Сеть пока не видит прошлую операцию. Откройте кошелёк: если её там нет, продолжайте.",en:"The network does not see the previous transaction yet. Open your wallet: if it is not there, continue.",zh:"网络暂时看不到上一笔交易。请打开钱包：如果那里没有它，请继续。"},
+  pend_dark:{ru:"Сеть пока не видит эту операцию. Откройте кошелёк: там видно, отправлена ли она.",en:"The network does not see this transaction yet. Open your wallet: it shows whether it was sent.",zh:"网络暂时看不到这笔交易。请打开钱包，那里会显示它是否已发送。"},
+  pend_q:{ru:"Сеть её ещё не подтвердила, повторять её не нужно. Если вы делаете другую операцию, продолжайте: она пройдёт следом.",en:"The network has not confirmed it yet, there is no need to repeat it. If you are making a different transaction, continue: it will go through after it.",zh:"网络尚未确认，无需重复。如果您要进行的是另一笔操作，请继续：它会随后完成。"},
+  pend_t:{ru:"Прошлая операция ещё в пути",en:"The previous transaction is still on its way",zh:"上一笔交易仍在途中"},
+  pend_bar:{ru:"Операция ещё в пути, повторять не нужно. Результат появится здесь.",en:"The transaction is still on its way, no need to repeat it. The result will appear here.",zh:"交易仍在途中，无需重复。结果会显示在这里。"},
+  steth_note:{ru:"Доход stETH приходит прибавкой в кошельке. В сейфе прибавка не засчитается, и забрать её будет нельзя. Для сейфа лучше wstETH: он есть в этом же списке, и доход в нём не теряется.",en:"stETH pays its rewards by growing in your wallet. Inside a vault that growth is not credited and cannot be taken out. wstETH suits a vault better: it is in the same list and its rewards are not lost.",zh:"stETH 的收益体现为钱包中数量的增加。存入保险库后，增加的部分不会计入，也无法取出。保险库更适合存放 wstETH：它在同一列表中，收益不会丢失。"},
+  em_cheaper:{ru:"Обычным выводом пришло бы {x}, комиссия 0,5 %.",en:"The normal withdrawal would bring {x}, the fee is 0.5%.",zh:"常规提款可到账 {x}，手续费 0.5%。"},
+  em_normal_shut:{ru:"Обычный вывод с комиссией 0,5 % откроется {date}.",en:"The normal withdrawal with the 0.5% fee opens on {date}.",zh:"手续费 0.5% 的常规提款将于 {date} 开放。"},
+  em_normal_btn:{ru:"Обычный вывод",en:"Normal withdrawal",zh:"常规提款"},
+  em_normal:{ru:"Кошелёк и основной ключ у вас? Тогда дешевле обычный вывод: комиссия 0,5 %.",en:"Do you still have your wallet and your main key? Then the normal withdrawal is cheaper: 0.5% fee.",zh:"钱包和主密钥仍在您手中？那么常规提款更便宜：手续费 0.5%。"},
+  lk_tile_off:{ru:"уже прошла",en:"already over",zh:"已结束"},
+  lk_tile_on:{ru:"до {date}",en:"until {date}",zh:"至 {date}"},
+  lk_row_off:{ru:"открыт: срок прошёл {date}",en:"open: the time was over on {date}",zh:"开放：期限已于 {date} 结束"},
+  lk_row_on:{ru:"закрыт до {date}",en:"closed until {date}",zh:"关闭至 {date}"},
+  lk_row:{ru:"Обычный вывод",en:"Normal withdrawal",zh:"常规提款"},
+  lk_delay_no:{ru:"Сейф открыт давно, и даже самая долгая задержка закончилась {date}: вывод она уже не закроет. Чтобы закрыть вывод, используйте заморозку ниже.",en:"The vault was opened long ago, and even the longest delay ended on {date}: it will no longer hold a withdrawal. To hold withdrawals, use the freeze below.",zh:"保险库早已开设，即使最长的延迟也已于 {date} 结束，不再能阻止提款。如需阻止提款，请使用下方的冻结功能。"},
+  lk_delay_off:{ru:"Задержка уже прошла {date}: обычный вывод открыт.",en:"The delay was over on {date}: the normal withdrawal is open.",zh:"延迟已于 {date} 结束：常规提款已开放。"},
+  lk_delay_on:{ru:"Сейчас задержка закрывает обычный вывод до {date}.",en:"The delay currently keeps the normal withdrawal closed until {date}.",zh:"当前延迟使常规提款关闭至 {date}。"},
+  lk_frozen:{ru:"Сейф заморожен до {date}.",en:"The vault is frozen until {date}.",zh:"保险库已冻结至 {date}。"},
+  lk_max:{ru:"Заморозить можно не больше чем на 5 лет. Выберите дату ближе.",en:"A freeze can last 5 years at most. Choose an earlier date.",zh:"冻结最长为 5 年。请选择更早的日期。"},
+  lk_shorter:{ru:"Сейф уже заморожен до {date}. Заморозку можно только продлить: выберите дату позже.",en:"The vault is already frozen until {date}. A freeze can only be extended: choose a later date.",zh:"保险库已冻结至 {date}。冻结只能延长：请选择更晚的日期。"},
+  lk_early:{ru:"Сейф заморожен до {date}: до этого дня досрочное закрытие не работает.",en:"The vault is frozen until {date}: early close does not work before that day.",zh:"保险库已冻结至 {date}：在此之前无法提前关闭。"},
+  lk_tr:{ru:"Передать сейф можно с {date}: до этого действует задержка или заморозка.",en:"The vault can be transferred from {date}: until then a delay or a freeze is in force.",zh:"保险库可自 {date} 起转让：在此之前延迟或冻结仍然有效。"},
+  lk_wd:{ru:"Обычный вывод откроется {date}. Раньше деньги можно забрать только экстренными способами, раздел «Аварийный вывод».",en:"The normal withdrawal opens on {date}. Before that the money can be taken out only in the emergency ways, the “Emergency withdrawal” section.",zh:"常规提款将于 {date} 开放。在此之前只能通过紧急方式取出资金，请见“紧急提款”部分。"},
+  ew_tile:{ru:"проверьте",en:"check it",zh:"请核对"},
+  ew_notyours:{ru:"⚠ Этот аварийный адрес сменили недавно. Если он не ваш, нажмите «Отмена» и выведите деньги запасным ключом, «{any}».",en:"⚠ This emergency address was changed recently. If it is not yours, press Cancel and withdraw the money with the backup key, “{any}”.",zh:"⚠ 该紧急地址最近被更改过。如果不是您的，请点“取消”，并用备用密钥提款，“{any}”。"},
+  ew_ask:{ru:"Вы сами назначили этот адрес? Если нет, нажмите «Отмена»: после ответа «Подтвердить» страница об этом адресе больше не предупредит.",en:"Did you set this address yourself? If not, press Cancel: once you confirm, this page will not warn you about this address again.",zh:"这个地址是您自己设置的吗？如果不是，请点“取消”：确认后本页面将不再就此地址提醒您。"},
+  ew_cancel:{ru:"Отменить смену",en:"Cancel the change",zh:"取消更改"},
+  ew_out:{ru:"Вывести деньги",en:"Withdraw the money",zh:"取出资金"},
+  ew_yes:{ru:"Это я",en:"It was me",zh:"是我"},
+  ew_was:{ru:"Прежний адрес",en:"Previous address",zh:"之前的地址"},
+  ew_done_no:{ru:"Это не вы? Значит, в ваш кошелёк вошёл чужой, и ждать нельзя. Выведите деньги на новый кошелёк: обычный вывод основным ключом, комиссия 0,5 %. На прежний кошелёк не выводите. Фразы никому не говорите и нигде не вводите. Если сейф заморожен, выведите запасным ключом, «{any}».",en:"Not you? Then someone else is in your wallet, and there is no time to wait. Withdraw the money to a new wallet: a normal withdrawal with the main key, 0.5% fee. Do not withdraw to the old wallet. Do not tell anyone your phrases and do not type them anywhere. If the vault is frozen, withdraw with the backup key, “{any}”.",zh:"不是您？说明有人进入了您的钱包，不能再等。请把资金提取到新钱包：用主密钥进行常规提款，手续费 0.5%。不要提取到旧钱包。不要把助记词告诉任何人，也不要在任何地方输入。如果保险库已冻结，请用备用密钥，“{any}”。"},
+  ew_done:{ru:"Теперь деньги сейфа можно вывести на новый адрес без ключей сейфа.",en:"The vault money can now be withdrawn to the new address without the vault keys.",zh:"现在无需保险库密钥即可将保险库资金提取到新地址。"},
+  ew_done_t:{ru:"⚠ Ваш аварийный адрес сменили",en:"⚠ Your emergency address has been changed",zh:"⚠ 您的紧急地址已被更改"},
+  ew_plan_no:{ru:"Это не вы? Значит, в ваш кошелёк вошёл чужой. Время есть до {date}. Создайте новый кошелёк на другом устройстве и выведите деньги на него: обычный вывод основным ключом, комиссия 0,5 %. На прежний кошелёк не выводите. Фразы никому не говорите и нигде не вводите. Отмена смены только даёт время: вор может назначить её снова. Если сейф заморожен дольше этого срока, выведите на нынешний аварийный адрес.",en:"Not you? Then someone else is in your wallet. You have until {date}. Create a new wallet on another device and withdraw the money to it: a normal withdrawal with the main key, 0.5% fee. Do not withdraw to the old wallet. Do not tell anyone your phrases and do not type them anywhere. Cancelling the change only buys time: the thief can schedule it again. If the vault is frozen beyond that date, withdraw to the current emergency address.",zh:"不是您？说明有人进入了您的钱包。在 {date} 之前您还有时间。请在另一台设备上创建新钱包，并把资金提取过去：用主密钥进行常规提款，手续费 0.5%。不要提取到旧钱包。不要把助记词告诉任何人，也不要在任何地方输入。取消更改只能争取时间：窃贼可以再次发起。如果保险库冻结到该日期之后，请提取到当前的紧急地址。"},
+  ew_plan:{ru:"Деньги пока на месте. С {date} их можно будет вывести на новый адрес без ключей сейфа.",en:"Your money is still in place. From {date} it can be withdrawn to the new address without the vault keys.",zh:"资金目前仍在原处。自 {date} 起，无需保险库密钥即可将其提取到新地址。"},
+  ew_plan_t:{ru:"⚠ Меняют ваш аварийный адрес",en:"⚠ Your emergency address is being changed",zh:"⚠ 有人正在更改您的紧急地址"},
+  rk_q:{ru:"После передачи сейфом управляет тот, у кого эти ключи, а здесь указаны ваши счета. Передаёте сейф другому человеку? Попросите у него адреса его ключей. Переносите на свой второй кошелёк? Тогда продолжайте.",en:"After the transfer the vault is controlled by whoever holds these keys, and these are your own accounts. Giving the vault to another person? Ask them for the addresses of their keys. Moving it to your own second wallet? Then continue.",zh:"转让后，谁持有这些密钥，谁就控制保险库，而这里填写的是您自己的账户。要转给他人？请向对方索取其密钥地址。要转到您自己的另一个钱包？那么请继续。"},
+  rk_t:{ru:"Чьи это ключи?",en:"Whose keys are these?",zh:"这是谁的密钥？"},
+  same_no:{ru:"Выбрать другой",en:"Choose another",zh:"选择其他"},
+  same_yes:{ru:"Продолжить",en:"Continue",zh:"继续"},
+  same_em_q:{ru:"Этот адрес взят из подключённого кошелька. Если его создала та же секретная фраза, вор, узнавший её, получит и аварийный вывод. Надёжнее адрес от другой фразы или аппаратного кошелька. Если это он и есть, продолжайте.",en:"This address comes from the connected wallet. If the same secret phrase created it, a thief who learns it also gets the emergency withdrawal. An address from another phrase or a hardware wallet is safer. If that is what it is, continue.",zh:"该地址取自已连接的钱包。如果它由同一组助记词生成，窃贼得知后也能得到紧急提款的资金。使用另一组助记词或硬件钱包的地址更安全。如果正是这样，请继续。"},
+  same_em_t:{ru:"Адрес из этого же кошелька?",en:"An address from this same wallet?",zh:"地址来自同一个钱包？"},
+  same_q:{ru:"Эти ключи взяты из подключённого кошелька. Если их создала та же секретная фраза, вор, узнавший её, заберёт и кошелёк, и сейф. Надёжнее ключи от другой секретной фразы или аппаратного кошелька: их можно добавить в этот же кошелёк. Если так и сделано, продолжайте.",en:"These keys come from the connected wallet. If the same secret phrase created them, a thief who learns it takes both the wallet and the vault. Keys from another secret phrase or from a hardware wallet are safer: you can add them to this same wallet. If you have already done so, continue.",zh:"这些密钥取自已连接的钱包。如果它们由同一组助记词生成，窃贼得知后就能同时拿走钱包和保险库。使用另一组助记词或硬件钱包的密钥更安全：可以把它们添加到这个钱包中。如果您已经这样做了，请继续。"},
+  same_t:{ru:"Ключи от этого же кошелька?",en:"Keys from this same wallet?",zh:"密钥来自同一个钱包？"},
+  ew_none:{ru:"Смена аварийного адреса сейчас не назначена.",en:"No change of the emergency address is scheduled now.",zh:"目前没有已安排的紧急地址更改。"},
+  tr_acc_sum:{ru:"До отправки отправитель ещё может изменить сумму: проверьте её, когда сейф придёт.",en:"Until it is sent the sender can still change the amount: check it when the vault arrives.",zh:"在发送之前，发送方仍可更改金额：保险库到达后请核对。"},
+  t_acc_changed:{ru:"Сумма в сейфе изменилась. Проверьте новые цифры и подпишите ещё раз.",en:"The amount in the vault has changed. Check the new figures and sign again.",zh:"保险库中的金额已变化。请核对新的数字后重新签名。"},
+  t_acc_novault:{ru:"У отправителя сейчас нет такого сейфа: он закрыт или уже передан. Попросите новые данные.",en:"The sender has no such vault now: it is closed or already transferred. Ask for new data.",zh:"发送方目前没有该保险库：它已关闭或已被转移。请索取新的数据。"},
+  t_acc_far:{ru:"Срок в этих данных больше суток. Такие не подписывайте: попросите отправителя создать данные заново.",en:"This data is valid for more than a day. Do not sign it: ask the sender to create the data again.",zh:"这些数据的有效期超过一天。请勿签名：请让发送方重新创建数据。"},
+  t_tr_deadkeys:{ru:"Ключи, которые указал отправитель, не годятся: этими адресами нельзя подписывать. Отклоните запрос и попросите отправить его заново с вашими ключами.",en:"The keys set by the sender cannot be used: these addresses cannot sign. Reject the request and ask to send it again with your keys.",zh:"发送方设置的密钥无法使用：这些地址不能签名。请拒绝该请求，并请对方使用您的密钥重新发送。"},
+  tr_keys_unread:{ru:"Ключи этого сейфа прочитать не удалось. До приёма спросите отправителя, какие ключи он указал: оба должны быть вашими.",en:"The keys of this vault could not be read. Before accepting, ask the sender which keys were set: both must be yours.",zh:"无法读取此保险库的密钥。接收前请询问发送方设置了哪些密钥：两把都必须属于您。"},
+  tr_keys_q:{ru:"Ключи сейфа назначил отправитель. Принимайте, только если оба адреса ваши: с чужими ключами деньги можно достать лишь мгновенным выводом, комиссия 20%.",en:"The vault keys were chosen by the sender. Accept only if both addresses are yours: with someone else’s keys the money can only be taken out by the instant withdrawal, 20% fee.",zh:"保险库密钥由发送方指定。仅当两个地址都属于您时才接收：若密钥属于他人，资金只能通过即时提款取出，手续费 20%。"},
+  lg_q_odd:{ru:"Один из узлов сети ответил не так, как остальные. Его ответ не учтён",en:"One network node answered differently from the others. Its answer was ignored",zh:"有一个网络节点的回答与其他节点不同，已忽略其回答"},
+  qg_wallet:{ru:"Узел вашего кошелька показывает другие данные о сейфе, чем независимые узлы. Страница перешла на независимые: проверьте данные и повторите.",en:"Your wallet’s node shows different data about the vault than the independent nodes. The page has switched to the independent ones: check the data and try again.",zh:"您钱包的节点显示的保险库数据与独立节点不一致。页面已切换到独立节点：请核对数据后重试。"},
+  t_key_notkey:{ru:"Этот адрес не годится для ключа: это контракт или пустой адрес, подписать им нельзя. Возьмите адрес обычного счёта из своего кошелька.",en:"This address cannot be a key: it is a contract or an empty address and cannot sign. Take the address of a regular account from your wallet.",zh:"该地址不能用作密钥：它是合约或空地址，无法签名。请使用您钱包中普通账户的地址。"},
+  ad_sink:{ru:"Это адрес контракта, а не кошелька: отправленное туда не вернуть. Пополнить сейф можно в разделе «Мой сейф».",en:"This is a contract address, not a wallet: anything sent there cannot be returned. To top up a vault, use the “My vault” section.",zh:"这是合约地址，不是钱包：转入的资产无法取回。如需为保险库充值，请使用“我的保险库”。"},
   l_hide_look:{ru:"Окно скрыто, сверка идёт дальше. Вопрос появится сам, нажимать ещё раз не нужно",en:"The window is hidden, the check goes on. The question will appear by itself, no need to press again",zh:"窗口已隐藏，核对仍在继续。确认窗口会自动出现，无需再次点击"},
   l_look:{ru:"Сверяем данные в сети…",en:"Checking the data on the network…",zh:"正在核对链上数据…"},
   pay_close:{ru:"После этого сейф закроется.",en:"The vault closes after this.",zh:"此后保险库将关闭。"},
@@ -1215,7 +1334,7 @@ const I18N = {
   hm_net_status:{ru:"Статус сетей:",en:"Network status:",zh:"网络状态："},
   hm_bal_ancr:{ru:"Баланс ANCR:",en:"ANCR balance:",zh:"ANCR 余额："},
   hm_in_vaults:{ru:"В сейфах:",en:"In vaults:",zh:"保险库数："},
-  hm_usd_total:{ru:"Общий баланс (USD):",en:"Total balance (USD):",zh:"总余额（美元）："},
+  hm_usd_total:{ru:"Всего в кошельке и сейфах (USD):",en:"Total in the wallet and vaults (USD):",zh:"钱包与保险库合计（美元）："},
   hm_tab_erc:{ru:"Активы (ERC-20)",en:"Assets (ERC-20)",zh:"资产（ERC-20）"},
   hm_search:{ru:"Поиск токена…",en:"Search token…",zh:"搜索代币…"},
   hm_view_list:{ru:"Список",en:"List",zh:"列表"},
@@ -1248,7 +1367,7 @@ const I18N = {
   hm_check_exp:{ru:"Проверить в Etherscan",en:"Check on Etherscan",zh:"在 Etherscan 查看"},
   hm_em_fee:{ru:"комиссия 5–20%",en:"fee 5–20%",zh:"手续费 5–20%"},
   hm_hist_go:{ru:"Все операции сейфа — в разделе «История операций».",en:"All vault operations are in “Transaction history”.",zh:"保险库的所有操作见“操作历史”。"},
-  hm_set_go:{ru:"Задержка вывода, блокировка и резервная копия меняются в «Настройках сейфа».",en:"Withdrawal delay, lock and backup are changed in “Vault settings”.",zh:"提款延迟、锁定和备份在“保险库设置”中修改。"},
+  hm_set_go:{ru:"Задержка вывода, заморозка и смена ключей находятся в «Настройках сейфа».",en:"Withdrawal delay, freeze and key change are in “Vault settings”.",zh:"提款延迟、冻结和更换密钥请见“保险库设置”。"},
   hm_no_utxo:{ru:"BTC и LTC — в приложении AnchorVaultCoin (ПК и телефон).",en:"BTC and LTC are in the AnchorVaultCoin app (desktop and phone).",zh:"BTC 和 LTC 在 AnchorVaultCoin 应用（电脑和手机）中。"},
   sys_contract_ok:{ru:"Контракт: OK",en:"Contract: OK",zh:"合约：正常"},
   sys_contract_bad:{ru:"Контракт: нет кода",en:"Contract: no code",zh:"合约：无代码"},
@@ -1328,7 +1447,7 @@ const I18N = {
   t_addr_copied:{ru:"Адрес кошелька скопирован",en:"Wallet address copied",zh:"钱包地址已复制"},
   t_ctr_copied:{ru:"Адрес контракта скопирован",en:"Contract address copied",zh:"合约地址已复制"},
   t_copy_failed:{ru:"Не удалось скопировать — выделите текст и скопируйте вручную",en:"Could not copy — select the text and copy it manually",zh:"无法复制——请选中文本并手动复制"},
-  t_no_wallet:{ru:"Установите кошелёк или запустите в приложении",en:"Install a wallet or open in the app",zh:"请安装钱包或在应用中打开"},
+  t_no_wallet:{ru:"Кошелёк не найден. Установите расширение, например MetaMask или Rabby, и обновите страницу",en:"Wallet not found. Install an extension, for example MetaMask or Rabby, and reload the page",zh:"未找到钱包。请安装扩展程序，例如 MetaMask 或 Rabby，然后刷新页面"},
   t_bad_addr:{ru:"Неверный адрес",en:"Invalid address",zh:"地址无效"},
   t_not_own:{ru:"Нельзя свой адрес",en:"Cannot use your own address",zh:"不能使用自己的地址"},
   t_res_set:{ru:"Аварийный адрес установлен",en:"Emergency address set",zh:"紧急地址已设置"},
@@ -1341,7 +1460,7 @@ const I18N = {
   t_keys_same:{ru:"Ключи должны различаться",en:"The keys must be different",zh:"两个密钥必须不同"},
   t_keys_wallet:{ru:"Ключи не должны совпадать с вашим кошельком — иначе теряется двойная защита",en:"Keys must differ from your wallet — otherwise the double protection is lost",zh:"密钥不得与您的钱包相同，否则双重保护将失效"},
   t_keys_res:{ru:"Ключи не должны совпадать с аварийным адресом — иначе защита слабеет",en:"Keys must differ from the emergency address — otherwise protection weakens",zh:"密钥不得与紧急地址相同，否则防护会减弱"},
-  t_bad_amt:{ru:"Неверная сумма",en:"Invalid amount",zh:"金额无效"},
+  t_bad_amt:{ru:"Неверная сумма: нужно число больше нуля, например 1.5. Лишние знаки после точки уберите.",en:"Invalid amount: enter a number above zero, for example 1.5, without extra decimal places.",zh:"金额无效：请输入大于零的数字，例如 1.5，并去掉多余的小数位。"},
   t_min_dep:{ru:"Минимум 0.01 ",en:"Minimum 0.01 ",zh:"最低 0.01 "},
   t_need_appr:{ru:"Сначала нажмите «Разрешить токены»",en:"Press “Approve tokens” first",zh:"请先点击「授权代币」"},
   t_vault_open:{ru:"Сейф открыт",en:"Vault opened",zh:"保险库已开设"},
@@ -1356,7 +1475,7 @@ const I18N = {
   tip_tr_newmain:{ru:"Ключ, которым получатель будет пользоваться каждый день. Спросите адрес у него — свой не подставляйте.",en:"The key the recipient will use every day. Ask them for the address — do not use your own.",zh:"接收方日常使用的密钥。请向对方索取地址，不要填写自己的。"},
   tip_tr_newrec:{ru:"Запасной ключ получателя на случай потери основного. Тоже его адрес, не ваш.",en:"The recipient's backup key in case the main one is lost. Their address, not yours.",zh:"接收方的备用密钥，用于主密钥丢失时。同样填对方地址，不是您的。"},
   tip_mode_fast:{ru:"Вы отправляете запрос, получатель подтверждает его в своём приложении. Проще всего, если он тоже пользуется AnchorVaultCoin.",en:"You send a request and the recipient confirms it in their app. Simplest option if they also use AnchorVaultCoin.",zh:"您发送请求，接收方在其应用中确认。若对方同样使用 AnchorVaultCoin，这是最简单的方式。"},
-  tip_mode_adv:{ru:"Вы обмениваетесь подписями вручную и сами отправляете транзакцию. Нужно, если получатель пользуется другим кошельком.",en:"You exchange signatures by hand and send the transaction yourself. Needed when the recipient uses a different wallet.",zh:"双方手动交换签名，由您发送交易。当接收方使用其他钱包时需要此方式。"},
+  tip_mode_adv:{ru:"Вы обмениваетесь подписями вручную и сами отправляете транзакцию. Получатель только подписывает, для этого ETH ему не нужен.",en:"You exchange signatures by hand and send the transaction yourself. The recipient only signs and needs no ETH for that.",zh:"双方手动交换签名，由您发送交易。接收方只需签名，无需为此准备 ETH。"},
   tip_acceptsig:{ru:"Длинная строка, которую пришлёт получатель после того, как подпишет согласие у себя.",en:"The long string the recipient sends back after signing their consent.",zh:"接收方签署同意后回传给您的一长串字符。"},
   tip_acc_paste:{ru:"Текст, который прислал отправитель. Начинается с фигурной скобки.",en:"The text the sender gave you. It starts with a curly brace.",zh:"发送方给您的文本，以花括号开头。"},
   nav_tr_out:{ru:"Исходящие переводы",en:"Outgoing transfers",zh:"发出的转移"},
@@ -1364,16 +1483,16 @@ const I18N = {
   tr_mode_fast:{ru:"Быстрая передача",en:"Quick transfer",zh:"快速转移"},
   tr_mode_adv:{ru:"Расширенная передача",en:"Advanced transfer",zh:"高级转移"},
   tr_fast_note:{ru:"Вы отправляете запрос, получатель подтверждает его у себя. У него есть 48 часов. Пока он не подтвердил, сейф удерживается и операции с ним недоступны; запрос можно отозвать. Комиссия 0,5%.",en:"You send a request and the recipient confirms it on their side within 48 hours. While it is pending the vault is held and no operations are possible; you can withdraw the request. Fee 0.5%.",zh:"您发送请求，接收方在其一侧确认，期限 48 小时。在此期间保险库被锁定，无法进行操作；您可以撤回请求。手续费 0.5%。"},
-  tr_adv_note:{ru:"Обе стороны подписывают согласие, после чего вы отправляете одну транзакцию. Подходит, когда получатель не пользуется этим приложением. Комиссия 0,5%.",en:"Both sides sign their consent, then you send a single transaction. Useful when the recipient does not use this app. Fee 0.5%.",zh:"双方各自签署同意，然后由您发送一笔交易。适用于接收方未使用本应用的情况。手续费 0.5%。"},
+  tr_adv_note:{ru:"Обе стороны подписывают согласие, после чего вы отправляете одну транзакцию. Получатель только подписывает: раздел «Принять сейф» на этой же странице. На всё есть 12 часов. Комиссия 0,5%.",en:"Both sides sign their consent, then you send a single transaction. The recipient only signs: the “Accept a vault” section of this same page. You have 12 hours for it all. Fee 0.5%.",zh:"双方各自签署同意，然后由您发送一笔交易。接收方只需在本页面的「接收保险库」部分签名。全部步骤须在 12 小时内完成。手续费 0.5%。"},
   tr_adv_step1:{ru:"Шаг 1 · Подписать как отправитель",en:"Step 1 · Sign as sender",zh:"第 1 步 · 以发送方签名"},
   tr_adv_step2:{ru:"Шаг 2 · Отправить транзакцию",en:"Step 2 · Send the transaction",zh:"第 2 步 · 发送交易"},
   tr_handoff:{ru:"Передайте это получателю",en:"Send this to the recipient",zh:"请将此内容发送给接收方"},
-  tr_handoff_hint:{ru:"Получатель откроет раздел «Принять сейф», вставит эти данные и вернёт вам свою подпись.",en:"The recipient opens “Accept a vault”, pastes this data and sends their signature back to you.",zh:"接收方打开「接收保险库」，粘贴这些数据并把签名回传给您。"},
+  tr_handoff_hint:{ru:"Получатель откроет на этой же странице раздел «Принять сейф», вставит эти данные и вернёт вам свою подпись. До ответа не закрывайте и не обновляйте страницу: ваша подпись хранится только в ней. В другие разделы переходить можно.",en:"The recipient opens “Accept a vault” on this same page, pastes this data and sends their signature back to you. Until then do not close or reload the page: your signature is kept only in it. You can go to other sections.",zh:"接收方在本页面打开「接收保险库」，粘贴这些数据并把签名回传给您。在此之前请勿关闭或刷新页面：您的签名只保存在此页面中。您可以切换到其他部分。"},
   tr_acceptsig:{ru:"Подпись получателя",en:"Recipient signature",zh:"接收方签名"},
   tr_send_req:{ru:"Отправить запрос",en:"Send request",zh:"发送请求"},
   tr_fee_note:{ru:"Комиссия перевода 0,5%.",en:"Transfer fee 0.5%.",zh:"转移手续费 0.5%。"},
   tr_fast_confirm:{ru:"Сейф будет удержан до ответа получателя, но не дольше 48 часов. Если он не ответит, средства можно вернуть себе.",en:"The vault stays held until the recipient replies, at most 48 hours. If there is no reply you can reclaim the funds.",zh:"保险库将保持锁定，直至接收方回应，最长 48 小时。若无回应，您可以取回资金。"},
-  tr_locked_now:{ru:"Вы отправили запрос на передачу этого сейфа, поэтому остальные операции с ним закрыты. Деньги на месте. Чтобы вернуть управление, отзовите запрос в разделе «Исходящие переводы».",en:"You sent a request to transfer this vault, so its other operations are closed for now. Your funds are in place. To get control back, cancel the request under “Outgoing transfers”.",zh:"您已发出转移此保险库的请求，因此其他操作暂时关闭。资金安全无恙。如需恢复控制，请在“发出的转移”中撤回请求。"},
+  tr_locked_now:{ru:"Вы отправили запрос на передачу этого сейфа, поэтому остальные операции с ним закрыты. Деньги на месте. Чтобы вернуть управление, отзовите запрос в разделе «Исходящие переводы». Если прошло 48 часов, нажмите там «Вернуть себе»: сам сейф не освободится.",en:"You sent a request to transfer this vault, so its other operations are closed for now. Your funds are in place. To get control back, cancel the request under “Outgoing transfers”. If 48 hours have passed, press “Reclaim” there: the vault is not released by itself.",zh:"您已发出转移此保险库的请求，因此其他操作暂时关闭。资金安全无恙。如需恢复控制，请在“发出的转移”中撤回请求。若已超过 48 小时，请在该处点击“取回”：保险库不会自动解除锁定。"},
   tr_from:{ru:"Отправитель",en:"From",zh:"发送方"},
   tr_to:{ru:"Получатель",en:"To",zh:"接收方"},
   tr_expires:{ru:"Осталось",en:"Time left",zh:"剩余时间"},
@@ -1470,10 +1589,10 @@ const I18N = {
   open_amount:{ru:"Сумма",en:"Amount",zh:"金额"},
   open_fee:{ru:"Комиссия за открытие",en:"Opening fee",zh:"开设手续费"},
   open_net:{ru:"Окажется в сейфе",en:"Lands in the vault",zh:"实际存入保险库"},
-  t_below_min:{ru:"После комиссии в сейф попадёт меньше минимума ({m}). Увеличьте сумму.",en:"After the fee the vault would hold less than the minimum ({m}). Increase the amount.",zh:"扣除手续费后，保险库内金额将低于最低限额（{m}）。请增加金额。"},
+  t_below_min:{ru:"Мало: после комиссии в сейф попадёт меньше минимума ({m}). Введите не меньше {n}.",en:"Too little: after the fee the vault would get less than the minimum ({m}). Enter at least {n}.",zh:"金额过低：扣除手续费后，存入保险库的数量将低于最低限额（{m}）。请至少输入 {n}。"},
   key_main:{ru:"Основной ключ",en:"Main key",zh:"主密钥"},
   key_backup:{ru:"Запасной ключ",en:"Backup key",zh:"备用密钥"},
-  open_keys_warn:{ru:"Сохраните оба ключа! Без них операции с сейфом невозможны.",en:"Save both keys! Without them no vault operation is possible.",zh:"请保存两把密钥！否则无法对保险库进行任何操作。"},
+  open_keys_warn:{ru:"Сохраните оба ключа. Без основного не сделать обычный вывод. Потеряете оба: останется только «Мгновенный вывод» на аварийный адрес, комиссия 20%.",en:"Save both keys. Without the main key a normal withdrawal is impossible. If you lose both, only “Instant withdrawal” to your emergency address remains, with a 20% fee.",zh:"请保存好两把密钥。没有主密钥就无法进行常规提款。若两把都丢失，只能使用“即时提款”转到紧急地址，手续费 20%。"},
   open_unverified:{ru:"Не удалось проверить заранее: {list}. Контракт проверит это сам и откажет, если что-то не так.",en:"Could not be pre-checked: {list}. The contract checks it itself and rejects the operation if something is wrong.",zh:"无法预先检查：{list}。合约会自行检查，不符合时会拒绝该操作。"},
   chk_emerg:{ru:"аварийный адрес",en:"emergency address",zh:"紧急地址"},
   chk_support:{ru:"поддержка токена",en:"token support",zh:"代币支持"},
@@ -1488,8 +1607,8 @@ const I18N = {
   hint_use_recover:{ru:"<b>💡 Подсказка:</b> адрес совпадает с вашим аварийным. Для этого случая дешевле «Вывод на аварийный адрес» — комиссия 10% вместо 15%.",en:"<b>💡 Tip:</b> this is your emergency address. “Withdraw to emergency address” is cheaper here — 10% instead of 15%.",zh:"<b>💡 提示：</b>该地址就是您的紧急地址。此时使用「提取至紧急地址」更划算 — 手续费 10% 而非 15%。"},
   hint_use_early:{ru:"<b>💡 Подсказка:</b> адрес совпадает с вашим кошельком. Для этого случая дешевле «Досрочное закрытие» — комиссия 5% вместо 15%.",en:"<b>💡 Tip:</b> this is your own wallet. “Early closure” is cheaper here — 5% instead of 15%.",zh:"<b>💡 提示：</b>该地址就是您自己的钱包。此时使用「提前关闭」更划算 — 手续费 5% 而非 15%。"},
   reserve_set_title:{ru:"Задать аварийный адрес",en:"Set emergency address",zh:"设置紧急地址"},
-  reserve_set_note:{ru:"Задаётся навсегда. Смена занимает 7 дней.",en:"Set permanently. Changing it takes 7 days.",zh:"永久设置。更改需 7 天。"},
-  reserve_confirm_q:{ru:"Семь дней прошло, применить новый адрес?",en:"Seven days have passed — apply the new address?",zh:"已过 7 天，应用新地址？"},
+  reserve_set_note:{ru:"Ставится сразу. Сменить потом можно, но смена ждёт 7 дней.",en:"Takes effect at once. You can change it later, but a change waits 7 days.",zh:"立即生效。以后可以更改，但更改需等待 7 天。"},
+  reserve_confirm_q:{ru:"Семь дней прошло. Дальше аварийный вывод пойдёт на этот адрес. Если он не ваш, нажмите «Отмена».",en:"Seven days have passed. From now on emergency withdrawals will go to this address. If it is not yours, press Cancel.",zh:"已过 7 天。此后紧急提款将转到该地址。如果不是您的地址，请点“取消”。"},
   reserve_cancel_q:{ru:"Отменить запланированную смену адреса?",en:"Cancel the scheduled address change?",zh:"取消已计划的地址更改？"},
   t_tok_read:{ru:"Не удалось прочитать токен",en:"Could not read the token",zh:"无法读取代币"},
   t_need_tok:{ru:"Сначала укажите адрес токена",en:"Enter the token address first",zh:"请先输入代币地址"},
@@ -1542,13 +1661,13 @@ const I18N = {
 
   reserve_title:{ru:"Задайте аварийный адрес",en:"Set an emergency address",zh:"设置紧急地址"},
   reserve_subtitle:{ru:"Обязательно перед открытием первого сейфа",en:"Required before opening your first vault",zh:"开设第一个保险库前必须设置"},
-  reserve_warn:{ru:"Адрес задаётся ОДИН РАЗ. Именно на него уйдут средства в экстренном случае, если вы потеряете оба ключа. Изменить можно только через 7 дней. Используйте отдельный надёжный кошелёк, не тот, что подключён сейчас.",en:"This address is set ONCE. Funds go here in an emergency if you lose both keys. It can only be changed after 7 days. Use a separate secure wallet, not the one connected now.",zh:"该地址只设置一次。若您丢失两把密钥，紧急情况下资金将转入此地址。只能在 7 天后更改。请使用单独的安全钱包，而非当前连接的钱包。"},
+  reserve_warn:{ru:"Сюда уйдут средства в экстренном случае, например если вы потеряете оба ключа. Первый раз адрес ставится сразу, а любая смена ждёт 7 дней. Укажите отдельный надёжный кошелёк, не тот, что подключён сейчас.",en:"Funds go here in an emergency, for example if you lose both keys. The first address is set at once, any later change waits 7 days. Use a separate secure wallet, not the one connected now.",zh:"紧急情况下（例如您丢失两把密钥）资金将转入此地址。首次设置立即生效，之后每次更改需等待 7 天。请使用单独的安全钱包，而非当前连接的钱包。"},
   reserve_field:{ru:"Аварийный адрес",en:"Emergency address",zh:"紧急地址"},
   reserve_field_hint:{ru:"Должен отличаться от вашего текущего кошелька",en:"Must differ from your current wallet",zh:"必须与您当前的钱包不同"},
   reserve_check1:{ru:"Понимаю, что адрес нельзя сразу изменить после установки",en:"I understand the address cannot be changed right after setting",zh:"我明白设置后无法立即更改地址"},
   reserve_check2:{ru:"Этот адрес не совпадает с моим кошельком, у меня есть к нему доступ",en:"This address differs from my wallet and I have access to it",zh:"该地址与我的钱包不同，且我拥有其访问权限"},
   reserve_check3:{ru:"Секретная фраза кошелька с этим адресом сохранена надёжно",en:"The secret phrase of the wallet with this address is stored safely",zh:"该地址所属钱包的助记词已安全保存"},
-  reserve_set_btn:{ru:"Установить навсегда",en:"Set permanently",zh:"永久设置"},
+  reserve_set_btn:{ru:"Установить адрес",en:"Set the address",zh:"设置地址"},
   reserve_done:{ru:"Аварийный адрес установлен",en:"Emergency address set",zh:"紧急地址已设置"},
   reserve_current:{ru:"Текущий аварийный адрес",en:"Current emergency address",zh:"当前紧急地址"},
   reserve_change_title:{ru:"🔄 Изменить (занимает 7 дней)",en:"🔄 Change (takes 7 days)",zh:"🔄 更改（需 7 天）"},
@@ -1563,16 +1682,16 @@ const I18N = {
   open_name:{ru:"Название сейфа",en:"Vault name",zh:"保险库名称"},
   open_name_ph:{ru:"Например: Долгосрочные сбережения",en:"e.g. Long-term savings",zh:"例如：长期储蓄"},
   open_mainkey:{ru:"Основной ключ (адрес кошелька)",en:"Main key (wallet address)",zh:"主密钥（钱包地址）"},
-  open_mainkey_hint:{ru:"Адрес отдельного кошелька. Для вывода, настроек, передачи.",en:"A separate wallet address. For withdrawals, settings, transfers.",zh:"独立钱包地址。用于提款、设置、转移。"},
+  open_mainkey_hint:{ru:"Отдельный счёт, лучше от другой секретной фразы. Для вывода, настроек, передачи.",en:"A separate account, preferably from another secret phrase. For withdrawals, settings, transfers.",zh:"独立账户，最好来自另一组助记词。用于提款、设置、转移。"},
   open_reckey:{ru:"Запасной ключ (адрес кошелька)",en:"Backup key (wallet address)",zh:"备用密钥（钱包地址）"},
-  open_reckey_hint:{ru:"Ещё один отдельный счёт. Нужен для экстренных операций и смены ключей.",en:"One more separate account. Used for emergencies and for changing the keys.",zh:"另一个单独的账户，用于紧急操作和更换密钥。"},
-  open_amount_hint:{ru:"Минимум 0.01. Из суммы удержится небольшая комиссия за открытие.",en:"Minimum 0.01. A small opening fee is deducted from the amount.",zh:"最低 0.01。将从金额中扣除少量开设费。"},
+  open_reckey_hint:{ru:"Ещё один отдельный счёт, тоже лучше от другой фразы. Нужен для экстренных операций и смены ключей.",en:"One more separate account, also preferably from another phrase. Used for emergencies and for changing the keys.",zh:"另一个独立账户，同样最好来自另一组助记词。用于紧急操作和更换密钥。"},
+  open_amount_hint:{ru:"От 0.0103: часть уйдёт на комиссию за открытие, а в сейф должно попасть не меньше 0.01.",en:"From 0.0103: a part goes to the opening fee, and at least 0.01 must reach the vault.",zh:"至少 0.0103：其中一部分为开设手续费，而存入保险库的数量不得低于 0.01。"},
   open_receive:{ru:"В сейф получите",en:"You'll receive in the vault",zh:"保险库内将收到"},
   open_agree:{ru:"Я понимаю, как устроены ключи, и отвечаю за их хранение",en:"I understand how the keys work and I'm responsible for storing them",zh:"我了解密钥的运作方式，并负责保管它们"},
   open_btn_approve:{ru:"1. Разрешить токены",en:"1. Approve tokens",zh:"1. 授权代币"},
   open_btn_open:{ru:"2. Открыть сейф",en:"2. Open vault",zh:"2. 开设保险库"},
   open_done:{ru:"Сейф открыт!",en:"Vault opened!",zh:"保险库已开设！"},
-  open_save_keys:{ru:"Сохраните ключи! Без них операции невозможны.",en:"Save your keys! Without them operations are impossible.",zh:"请保存密钥！没有它们将无法操作。"},
+  open_save_keys:{ru:"Сохраните оба ключа. Без основного не сделать обычный вывод. Потеряете оба: останется только «Мгновенный вывод» на аварийный адрес, комиссия 20%.",en:"Save both keys. Without the main key a normal withdrawal is impossible. If you lose both, only “Instant withdrawal” to your emergency address remains, with a 20% fee.",zh:"请保存好两把密钥。没有主密钥就无法进行常规提款。若两把都丢失，只能使用“即时提款”转到紧急地址，手续费 20%。"},
   open_already:{ru:"Сейф с этим токеном у вас уже есть, второй открыть нельзя. Чтобы добавить деньги, нажмите «Пополнить».",en:"You already have a vault with this token, and a second one cannot be opened. To add money, press “Deposit”.",zh:"您已有此代币的保险库，无法再开设第二个。如需增加资金，请点击“存入”。"},
   open_need_reserve:{ru:"Задайте аварийный адрес перед открытием сейфа.",en:"Set an emergency address before opening a vault.",zh:"开设保险库前请先设置紧急地址。"},
   lvl_safe:{ru:"БАЗОВЫЙ",en:"BASIC",zh:"基础"},
@@ -1645,7 +1764,7 @@ const I18N = {
   set_freeze_btn:{ru:"Заморозить",en:"Freeze",zh:"冻结"},
 
   guardian_title:{ru:"🛡 Панель Guardian",en:"🛡 Guardian panel",zh:"🛡 守护者面板"},
-  guardian_note:{ru:"Пауза останавливает все операции, кроме вывода и мгновенного вывода.",en:"Pausing stops all operations except withdrawals and instant withdrawal.",zh:"暂停将停止除提款和即时提款外的所有操作。"},
+  guardian_note:{ru:"На паузе нельзя открыть, пополнить и передать сейф, менять задержку и заморозку. Вывод и смена ключей работают. Снять паузу может только Creator.",en:"While paused, vaults cannot be opened, topped up or transferred, and the delay and freeze cannot be changed. Withdrawals and changing keys work. Only the Creator can lift the pause.",zh:"暂停期间无法开设、充值或转让保险库，也不能修改提款延迟和冻结。提款和更换密钥仍可使用。只有创建者可以解除暂停。"},
   guardian_req_pause:{ru:"Запросить паузу (2 дня)",en:"Request pause (2 days)",zh:"申请暂停（2 天）"},
   guardian_emerg_pause:{ru:"⚡ Мгновенная пауза",en:"⚡ Instant pause",zh:"⚡ 即时暂停"},
   guardian_cancel_pause:{ru:"Отменить запрос",en:"Cancel request",zh:"取消申请"},
@@ -1666,12 +1785,12 @@ const I18N = {
   kw_no_gen:{ru:"В браузере пульт ключи не создаёт и не хранит. Новые адреса создайте в своём кошельке (MetaMask, Rabby, Trust и др.) или в приложении AnchorVaultCoin.",en:"In the browser the panel never creates or stores keys. Create new addresses in your wallet (MetaMask, Rabby, Trust, etc.) or in the AnchorVaultCoin app.",zh:"在浏览器中，面板不会创建或存储密钥。请在您的钱包（MetaMask、Rabby、Trust 等）或 AnchorVaultCoin 应用中创建新地址。"},
   w_pick_title:{ru:"🔌 Выберите кошелёк",en:"🔌 Choose a wallet",zh:"🔌 选择钱包"},
   w_wc:{ru:"WalletConnect — кошелёк на телефоне (QR-код)",en:"WalletConnect — phone wallet (QR code)",zh:"WalletConnect — 手机钱包（二维码）"},
-  w_wc_note:{ru:"WalletConnect работает через сторонний сервер-ретранслятор; ключи остаются в вашем кошельке.",en:"WalletConnect uses a third-party relay server; your keys stay in your wallet.",zh:"WalletConnect 通过第三方中继服务器工作；密钥仍保存在您的钱包中。"},
+  w_wc_note:{ru:"WalletConnect работает через сторонний сервер-ретранслятор; ключи остаются в вашем кошельке. Если телефон предложит выбрать счета, отметьте свой счёт и оба ключа сейфа.",en:"WalletConnect uses a third-party relay server; your keys stay in your wallet. If the phone offers a choice of accounts, tick your own account and both vault keys.",zh:"WalletConnect 通过第三方中继服务器工作；密钥仍保存在您的钱包中。如果手机让您选择账户，请勾选您自己的账户和保险库的两个密钥。"},
   w_wc_fail:{ru:"Не удалось подключить WalletConnect",en:"Could not connect WalletConnect",zh:"无法连接 WalletConnect"},
   w_wallet:{ru:"Кошелёк",en:"Wallet",zh:"钱包"},
   t_fill_all:{ru:"Заполните все поля",en:"Fill in all fields",zh:"请填写所有字段"},
   t_bad_address:{ru:"Неверный адрес",en:"Invalid address",zh:"地址无效"},
-  t_bad_amount:{ru:"Неверная сумма",en:"Invalid amount",zh:"金额无效"},
+  t_bad_amount:{ru:"Неверная сумма: нужно число больше нуля, например 1.5. Лишние знаки после точки уберите.",en:"Invalid amount: enter a number above zero, for example 1.5, without extra decimal places.",zh:"金额无效：请输入大于零的数字，例如 1.5，并去掉多余的小数位。"},
   t_enter_amount:{ru:"Укажите сумму",en:"Enter an amount",zh:"请输入金额"},
   t_keys_differ:{ru:"Ключи должны различаться",en:"Keys must be different",zh:"密钥必须不同"},
   t_keys_not_yours:{ru:"Ключи не должны совпадать с вашим кошельком",en:"Keys must differ from your wallet",zh:"密钥不得与您的钱包相同"},
@@ -1682,7 +1801,7 @@ const I18N = {
   // ПОДСКАЗКИ ❓
   tip_mainkey:{ru:"Адрес отдельного счёта для обычных операций: вывод, настройки, передача. Это НЕ тот счёт, что подключён сейчас.",en:"The address of a separate account for regular actions: withdrawals, settings, transfers. This is NOT the account connected now.",zh:"用于日常操作（提款、设置、转让）的单独账户地址。这不是当前连接的账户。"},
   tip_reckey:{ru:"Адрес ещё одного счёта, на экстренный случай. Не должен совпадать с основным ключом. Храните его отдельно.",en:"The address of one more account, for emergencies. It must not match the main key. Keep it apart.",zh:"另一个账户的地址，用于紧急情况。不得与主密钥相同，请单独保管。"},
-  tip_amount:{ru:"Минимум 0.01. Из суммы удержится небольшая комиссия.",en:"Minimum 0.01. A small fee is deducted from the amount.",zh:"最低 0.01。将从金额中扣除少量手续费。"},
+  tip_amount:{ru:"От 0.0103: часть уйдёт на комиссию за вклад, а в сейф должно попасть не меньше 0.01.",en:"From 0.0103: a part goes to the deposit fee, and at least 0.01 must reach the vault.",zh:"至少 0.0103：其中一部分为存款手续费，而存入保险库的数量不得低于 0.01。"},
   tip_reserve:{ru:"Кошелёк, куда уйдут средства в экстренном случае, если вы потеряете оба ключа. Используйте холодный кошелёк.",en:"The wallet where funds go in an emergency if you lose both keys. Use a cold wallet.",zh:"若丢失两把密钥，紧急情况下资金转入的钱包。请使用冷钱包。"},
   tip_level:{ru:"Уровень задаёт комиссию за пополнение и самую длинную задержку, которую можно включить: 0, 72 или 168 часов с момента открытия сейфа.",en:"The level sets the deposit fee and the longest delay you can turn on: 0, 72 or 168 hours from the opening of the vault.",zh:"等级决定存入手续费以及可开启的最长延迟：自保险库开设起 0、72 或 168 小时。"},
   tip_panic:{ru:"Сразу отправляет 80% средств на ваш аварийный адрес. Подтверждение ключом не нужно.",en:"Sends 80% of the funds to your emergency address right away. No key confirmation needed.",zh:"立即将 80% 的资金转入您的紧急地址，无需密钥确认。"},
@@ -1708,7 +1827,7 @@ const I18N = {
   kw_mm_loading:{ru:"Открываю кошелёк…",en:"Opening your wallet…",zh:"正在打开钱包…"},
   kw_mm_pick:{ru:"Выберите аккаунт",en:"Pick an account",zh:"选择账户"},
   kw_mm_none:{ru:"Аккаунты не выбраны. Создайте новый аккаунт в своём кошельке и подключите его.",en:"No accounts selected. Create a new account in your wallet and connect it.",zh:"未选择账户。请在您的钱包中创建新账户并连接。"},
-  kw_mm_hint:{ru:"Совет: заранее создайте в своём кошельке 2 новых аккаунта — они и станут вашими ключами.",en:"Tip: create 2 new accounts in your wallet beforehand — they'll be your keys.",zh:"提示：请提前在您的钱包中创建 2 个新账户——它们将成为您的密钥。"},
+  kw_mm_hint:{ru:"Важно: счета, созданные в одном кошельке, открывает одна секретная фраза. Узнав её, вор получит и ключи. Надёжнее ключи от другой фразы: добавьте в свой кошелёк вторую секретную фразу или аппаратный кошелёк и возьмите счета оттуда.",en:"Important: accounts created in one wallet all open with the same secret phrase. Whoever learns it gets the keys too. Keys from another phrase are safer: add a second secret phrase or a hardware wallet to your wallet and take the accounts from there.",zh:"重要：在同一钱包中创建的账户都由同一组助记词打开。得知它的人也会得到密钥。使用另一组助记词的密钥更安全：请在钱包中添加第二组助记词或硬件钱包，并从那里选取账户。"},
   kw_done:{ru:"Адрес подставлен",en:"Address filled in",zh:"地址已填入"},
 
   // ВСТРОЕННАЯ ПОДПИСЬ
@@ -1731,7 +1850,7 @@ const I18N = {
   op_cancelled:{ru:"Операция отменена",en:"Operation cancelled",zh:"操作已取消"},
   t_no_balance:{ru:"Недостаточно {sym} на балансе. Текущий баланс: {bal} {sym}",en:"Insufficient {sym} balance. Current balance: {bal} {sym}",zh:"余额不足 {sym}。当前余额：{bal} {sym}"},
   t_zero_balance:{ru:"На счёте нет {sym}. Пополните баланс перед операцией.",en:"No {sym} in your account. Please fund your wallet first.",zh:"账户中没有 {sym}，请先充值。"},
-  t_no_gas:{ru:"Не хватает ETH, чтобы заплатить сети за операцию. Пополните кошелёк ETH",en:"Not enough ETH to pay the network fee. Please add ETH to your wallet",zh:"ETH 不足以支付网络费用，请为钱包充值 ETH"},
+  t_no_gas:{ru:"Не хватает ETH, чтобы заплатить сети за операцию. Пополните этот кошелёк небольшой суммой ETH и повторите",en:"Not enough ETH to pay the network for the operation. Add a small amount of ETH to this wallet and try again",zh:"ETH 不足以支付网络费用。请向此钱包转入少量 ETH 后重试"},
   loader_cancel:{ru:"✕ Скрыть окно",en:"✕ Hide",zh:"✕ 隐藏窗口"},
   switch_net:{ru:"Переключение сети...",en:"Switching network...",zh:"正在切换网络..."},
   net_switched:{ru:"Сеть переключена",en:"Network switched",zh:"网络已切换"},
@@ -1789,7 +1908,7 @@ const I18N = {
   // ===== Подсказки операций =====
   ti_op_dep:{ru:"Пополнить существующий сейф этим же токеном. Не требует EIP-712 подписи. Уровень и таймлок сейфа не меняются.",en:"Top up an existing vault with the same token. No EIP-712 signature needed. Vault level and timelock stay the same.",zh:"使用相同代币补充现有保险库。无需 EIP-712 签名。保险库等级和时间锁不变。"},
   ti_op_wd:{ru:"Вывести часть денег из сейфа. Подтверждается основным ключом. Комиссия 0.5%.",en:"Withdraw part of the money from the vault. Confirmed with your main key. 0.5% fee.",zh:"从保险库提取部分资金。用主密钥确认。手续费 0.5%。"},
-  ti_op_xfer:{ru:"Защищённая передача сейфа другому пользователю. Получатель должен принять её в течение 7 дней — иначе истечёт.",en:"Secure vault transfer to another user. Recipient must accept within 7 days, otherwise it expires.",zh:"将保险库安全转移给另一用户。接收方必须在 7 天内接受，否则过期。"},
+  ti_op_xfer:{ru:"Защищённая передача сейфа другому пользователю. Получатель должен принять её в течение 48 часов, иначе запрос истечёт и сейф можно вернуть себе.",en:"Secure vault transfer to another user. The recipient must accept within 48 hours, otherwise the request expires and you can reclaim the vault.",zh:"将保险库安全转移给另一用户。接收方必须在 48 小时内接受，否则请求过期，您可以取回保险库。"},
   ti_op_tl:{ru:"Установить добровольный таймлок на свой сейф. На время таймлока вывод заблокирован для всех — даже для вас.",en:"Set a voluntary timelock on your vault. During the timelock, withdrawals are blocked for everyone, including you.",zh:"为您的保险库设置自愿时间锁。在此期间，所有人（包括您）都不能提取。"},
 
   // ===== Подсказки аварийных =====
@@ -1878,6 +1997,7 @@ const ABI = [
   'function creator() view returns (address)',
   'function guardian() view returns (address)',
   'function paused() view returns (bool)',
+  'function pauseTimestamp() view returns (uint256)',
   'function supportedTokens(address) view returns (bool)',
   'function userVaultCount(address) view returns (uint256)',
   'function activeVaultIdByToken(address,address) view returns (uint256)',
@@ -1974,9 +2094,9 @@ const ERRS={
   ZeroAddress:['Нулевой адрес','Zero address','零地址'],
   InvalidAddress:['Неверный адрес','Invalid address','地址无效'],
   Locked:['Сейф заморожен до даты, которую вы поставили','The vault is frozen until the date you set','保险库已冻结，直到您设定的日期'],
-  ContractPaused:['Контракт на паузе','The contract is paused','合约已暂停'],
+  ContractPaused:['Контракт на паузе: открыть, пополнить и передать сейф сейчас нельзя. Вывести можно, деньги на месте','The contract is paused: opening, topping up and transferring a vault are unavailable for now. Withdrawals work, your money is in place','合约已暂停：目前无法开设、充值或转让保险库。可以提款，资金安然无恙'],
   TokenNotSupported:['Токен не поддерживается','Token not supported','不支持该代币'],
-  DepositBelowMinimum:['Сумма меньше минимума (0.01)','Below the minimum (0.01)','低于最低金额 (0.01)'],
+  DepositBelowMinimum:['Мало: после комиссии в сейф попадёт меньше минимума (0.01). Введите от 0.0103','Too little: after the fee the vault would get less than the minimum (0.01). Enter 0.0103 or more','金额过低：扣除手续费后低于最低限额 (0.01)。请至少输入 0.0103'],
   InvalidAmount:['Неверная сумма','Invalid amount','金额无效'],
   InvalidLevel:['Неверный уровень','Invalid level','等级无效'],
   VaultLimitReached:['Сейф для этого токена уже открыт','You already have a vault for this token','该代币的保险库已开设'],
@@ -2192,6 +2312,9 @@ async function getLogsAdaptive(prov, address, topic, from, to, depth){
    ноль, и скан уходил на 3,6 млн блоков вслепую. С этой константой читать
    нужно лишь блоки от деплоя до текущего. */
 const DEPLOY_BLOCK = 25753821;   // 0xAc362D7b…E929, tx 0xaaf0b406…66ef
+/* До этого блока все токены контракта уже есть в TOKENS (сверено с журналом сети 29.12.2026). Публичные узлы старый журнал
+   почти не отдают, поэтому с самого начала он читается только по кнопке 🔄. При выпуске страницы: сверить и передвинуть. */
+const LIST_BLOCK = 26732000;
 
 async function findDeployBlock(prov, head){
   if(DEPLOY_BLOCK > 0 && DEPLOY_BLOCK <= head) return DEPLOY_BLOCK;
@@ -2249,12 +2372,44 @@ async function syncChainTokensInner(force){
   const topic = tokenSupportedTopic();
   await ensureRpcPool().catch(()=>{});
   const provs = scanProviders(), had = Object.keys(CHAIN_TOKENS).sort().join();
-  if(!topic || !provs.length) return;
+  if(!topic) return;
 
   // Адреса, найденные раньше: список пополняется, а не строится заново.
   let known = [];
   try{ known = JSON.parse(lsGet(TOKKEY, '[]')) || []; }catch(e){ known = []; }
   const before = new Set(known.map(a => String(a).toLowerCase()));
+  const hard = new Set(Object.values(TOKENS).map(t => t.address.toLowerCase()));
+  const fresh = [], dropped = [], who = S.user;
+  const check = async a => {
+    const lc = String(a).toLowerCase();
+    if(hard.has(lc)) return;                   // уже зашит в приложение
+    // Статус спрашиваем ВСЕГДА, даже для уже подхваченных: иначе снятие
+    // токена с поддержки осталось бы незамеченным до перезапуска.
+    let still = false, mine = false;
+    try{ still = await readV(c=>c.supportedTokens(a)); }catch(e){ return; }
+    if(!still){
+      // Creator убрал токен: новый сейф с ним не открыть, но свой открытый сейф человек видит и дальше
+      if(who) mine = await vidOf(who, a).then(v => !!v, () => !!CHAIN_TOKENS[a]);
+      if(!mine){ if(CHAIN_TOKENS[a]){ delete CHAIN_TOKENS[a]; dropped.push(a); } return; }
+    }
+    if(!CHAIN_TOKENS[a]){
+      const meta = await readTokenMeta(a);
+      if(!meta) return;
+      CHAIN_TOKENS[a] = meta;
+      if(still && !before.has(lc)) fresh.push(meta);      // именно новый для этого устройства
+    }
+    CHAIN_TOKENS[a].off = !still;
+  };
+  const shown = () => {
+    fillTokSel();
+    // Инфобар и главная должны увидеть изменение сразу, не дожидаясь перехода.
+    if(S.user && Object.keys(CHAIN_TOKENS).sort().join() !== had) refreshIB().catch(()=>{});
+    if(S.user && S.route==='home' && !uiBusy() && !$('hm-q')?.value) rHome().catch(()=>{});      // свежие суммы без мигания
+  };
+  // Уже известные адреса — до журнала событий: он может не прочитаться, а сейф человек должен видеть
+  await Promise.all(known.map(check));
+  if(Object.keys(CHAIN_TOKENS).sort().join() !== had) shown();
+  if(!provs.length) return;
 
   const head = await readP(x=>x.getBlockNumber());
 
@@ -2263,8 +2418,8 @@ async function syncChainTokensInner(force){
   if(force){ scanned = 0; lsSet(SCNKEY, 0); }
 
   let from, fullScan = false;
-  if(scanned > DEPLOY_BLOCK && !force){
-    from = scanned + 1;                       // догружаем только хвост
+  if(!force){
+    from = Math.max(scanned, LIST_BLOCK) + 1;    // догружаем только хвост
   }else{
     fullScan = true;
     const dep = await findDeployBlock(S.prov, head);
@@ -2309,6 +2464,7 @@ async function syncChainTokensInner(force){
     }
   }
 
+  S.tokFail = !ok;
   if(!ok){
     log('Ни один узел не отдал журнал событий. Список токенов остался прежним — '+
         'нажмите 🔄 у выбора токена или добавьте адрес кнопкой ＋.','error');
@@ -2321,40 +2477,12 @@ async function syncChainTokensInner(force){
   log('Журнал событий прочитан'+(usedHost?' ('+usedHost+')':'')+
       ', блоки '+from+'–'+head+', адресов '+addrs.length, 'info');
 
-  // Проверяем каждый адрес: токен могли и убрать через removeSupportedToken.
-  const hard = new Set(Object.values(TOKENS).map(t => t.address.toLowerCase()));
-  const fresh = [], dropped = [];
-  for(const a of addrs){
-    const lc = String(a).toLowerCase();
-    if(hard.has(lc)) continue;                 // уже зашит в приложение
-    // Статус спрашиваем ВСЕГДА, даже для уже подхваченных: иначе снятие
-    // токена с поддержки осталось бы незамеченным до перезапуска.
-    let still = false;
-    try{ still = await readV(c=>c.supportedTokens(a)); }catch(e){ continue; }
-    if(!still){
-      // Creator убрал токен через removeSupportedToken — убираем и у себя.
-      if(CHAIN_TOKENS[a]){ delete CHAIN_TOKENS[a]; dropped.push(a); }
-      continue;
-    }
-    if(CHAIN_TOKENS[a]) continue;              // уже подхвачен и всё ещё в силе
-    const meta = await readTokenMeta(a);
-    if(!meta) continue;
-    CHAIN_TOKENS[a] = meta;
-    if(!before.has(lc)) fresh.push(meta);      // именно новый для этого устройства
-  }
-
-  if(dropped.length){
-    log('Снято с поддержки: '+dropped.length+' токен(ов)','warning');
-    try{ const st=JSON.parse(lsGet(TOKKEY,'[]')).filter(x=>!dropped.includes(x));
-         lsSet(TOKKEY, JSON.stringify(st)); }catch(e){}
-  }
+  await Promise.all(addrs.filter(a => !before.has(String(a).toLowerCase())).map(check));
+  if(dropped.length) log('Снято с поддержки: '+dropped.length+' токен(ов)','warning');
   const n = Object.keys(CHAIN_TOKENS).length;
   log('Токенов: '+Object.keys(TOKENS).length+' зашитых + '+n+' из контракта = '+
       Object.keys(allTokens()).length, 'info');
-  fillTokSel();
-  // Инфобар и главная должны увидеть изменение сразу, не дожидаясь перехода.
-  if(S.user && Object.keys(CHAIN_TOKENS).sort().join() !== had) refreshIB().catch(()=>{});
-  if(S.user && S.route==='home' && !uiBusy() && !$('hm-q')?.value) rHome().catch(()=>{});      // свежие суммы без мигания
+  shown();
 
   // Уведомление о пополнении списка — пользователь не обязан следить за
   // консолью, чтобы узнать о новом токене.
@@ -2529,7 +2657,9 @@ const sh=(a,h=6,t=4)=>!a?'—':(a.length<=h+t+2?a:a.slice(0,h)+'…'+a.slice(-t)
 const fu=(v,d=18)=>{try{return ethers.formatUnits(v??0n,d);}catch{return '0';}};
 // Короткая запись числа. У малых сумм показываем четыре значащих знака, но не дальше восьмого: 0.00005 — это не «0»
 const tr=(s,m=4)=>{if(!s.includes('.'))return s;const[i,f]=s.split('.');if(i==='0'&&m===4)m=Math.min(8,f.search(/[1-9]/)+4);const r=f.slice(0,m).replace(/0+$/,'');return r?`${i}.${r}`:i;};
-const fd=ts=>ts?new Date(Number(ts)*1000).toLocaleString():'—';
+const LOC=()=>({ru:'ru-RU',zh:'zh-CN'})[S.lang]||'en-GB', DAY={day:'numeric',month:'short',year:'numeric'};
+const fdMs=ms=>new Date(ms).toLocaleString(LOC(),{...DAY,hour:'2-digit',minute:'2-digit'});
+const fd=ts=>ts?fdMs(Number(ts)*1000):'—';
 
 let _logc=0;
 function log(msg,tp='info'){
@@ -2615,10 +2745,95 @@ function txc(name,p,details){
   return txc0(name,p,details).finally(()=>{free();if(ACC.free===free)ACC.free=null;});
 }
 let TX_ASK=false;                                  // кошелёк уже спрашивают: двойной щелчок не просит второй раз
+/* ── Отправленная операция: пока сеть её не подтвердила, помним номер и после обновления страницы, чтобы её не отправили второй раз ── */
+const PEND_ME=new Set(), pendKey=u=>'av45tx:'+C.CHAIN+':'+lcA(u);
+function pendGet(u){try{const o=JSON.parse(lsGet(pendKey(u),'null'));return o&&/^0x[0-9a-f]{64}$/i.test(o.hash)&&Date.now()-o.at<864e5?o:null;}catch(e){return null;}}
+const pendSet=(u,o)=>lsSet(pendKey(u),JSON.stringify(o));
+const pendDrop=(u,h)=>{const o=pendGet(u);if(o&&o.hash===h)pendSet(u,null);};
+const pendNum=(u,h,n)=>{const o=pendGet(u);if(o&&o.hash===h&&o.n!==n)pendSet(u,{...o,n});};
+/* go — ещё в пути, dark — узлы её не видят, ok — прошла, bad — сеть отклонила, gone — вместо неё прошла другая с тем же номером или её нет уже полчаса */
+async function pendLook(u,o){
+  await ensureRpcPool().catch(()=>{});
+  const src=[...RPC_POOL.slice(0,3).map(r=>r.p),...(S.prov?[S.prov]:[])];
+  const ask=f=>Promise.all(src.map(p=>within(f(p),5000).then(x=>x||0,()=>null)));      // 0 — узел такой не знает, null — узел промолчал
+  const done=async()=>{const rc=(await ask(p=>p.getTransactionReceipt(o.hash))).find(Boolean);return rc?(Number(rc.status)===0?'bad':'ok'):'';};
+  const st=await done();if(st)return st;
+  const l=await ask(p=>p.getTransaction(o.hash)), tx=l.find(Boolean), n=tx?tx.nonce:o.n;
+  if(tx)pendNum(u,o.hash,n);
+  if(n>=0&&await readP(p=>p.getTransactionCount(u)).catch(()=>-1)>n)return await done()||'gone';
+  const age=Date.now()-o.at;
+  return tx||l.filter(x=>x===0).length<2||age<18e4?'go':age<18e5?'dark':'gone';
+}
+function pendBar(o,st){
+  const b=$('pnw');if(!b)return;
+  const h=o?`<div class="nc nci mb3">⏳ ${o.lang===S.lang&&o.name?`<b>${E(o.name)}</b>. `:''}${E(t(st==='dark'?'pend_dark':'pend_bar'))} <a href="${C.EXP}/tx/${E(o.hash)}" target="_blank" rel="noopener noreferrer" style="color:#d4a843">${E(t('pend_view'))} ↗</a></div>`:'';
+  if(b.innerHTML!==h&&b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;}
+}
+let PEND_ON=false;
+async function pendTick(){
+  if(PEND_ON)return;
+  PEND_ON=true;try{await pendTick0();}finally{PEND_ON=false;}
+}
+async function pendTick0(){
+  const u=S.user,o=u&&pendGet(u);
+  if(!o){pendBar(null);return;}
+  if(PEND_ME.has(o.hash)){pendBar($('lov').classList.contains('show')?null:o);return;}      // её ждёт сама операция
+  const st=await pendLook(u,o);
+  if(S.user!==u||PEND_ME.has(o.hash))return;
+  if(st==='go'||st==='dark'){pendBar(o,st);return;}
+  vlOwn(u);pendDrop(u,o.hash);pendBar(null);
+  const nm=o.lang===S.lang?o.name:t('txc_op');
+  if(st!=='gone')toast(st==='ok'?`✓ ${nm}`:`${nm}: ${t('tx_reverted')}`,st==='ok'?'success':'error',9000);
+  await refreshIB().catch(()=>{});
+  if(!uiBusy())route(S.route);
+}
+/* ── Что было в сейфах в прошлый раз ──
+   Деньги ушли или ключи сменились не с этой страницы: говорим сразу и спокойно. Помнит только этот браузер: сумму и адреса ключей. */
+const VLK=u=>'av45vl:'+lcA(C.CONTRACT).slice(2,10)+':'+lcA(u), VLW={at:0,run:null,ids:[]};
+function vlGet(u){try{const m=JSON.parse(lsGet(VLK(u),'{}'));return m&&typeof m==='object'&&!Array.isArray(m)?m:{};}catch(e){return{};}}
+const vlPut=(u,m)=>lsSet(VLK(u),JSON.stringify(m));
+const vlOwn=u=>{const m=vlGet(u);m.own=Date.now();vlPut(u,m);};                      // операция с этой страницы: перемены после неё сделал сам человек
+const vlRest=u=>!!pendGet(u)||Date.now()-(vlGet(u).own||0)<6e4;                       // своя операция идёт или только что прошла: узлы ещё могут отвечать по-разному
+const vlWatch=()=>VLW.run=VLW.run||vlLook().catch(()=>{}).finally(()=>{VLW.run=null;});
+function vlSeen(rows){VLW.ids=rows.map(r=>String(r.vid));const m=vlGet(S.user);if(VLW.ids.some(i=>!m[i])||Date.now()-VLW.at>2e4)vlWatch();}
+async function vlLook(){
+  const u=S.user;if(!u||vlRest(u))return;
+  const seen=new Set(), next=()=>[...VLW.ids,...Object.keys(vlGet(u)).filter(k=>/^\d+$/.test(k))].find(k=>!seen.has(k));      // сейф, показанный по ходу проверки, тоже попадёт в неё
+  for(let id;seen.size<30&&(id=next())!==undefined;){
+    seen.add(id);VLW.at=Date.now();
+    const got=most(await askAll(async pr=>{
+      const c=new ethers.Contract(C.CONTRACT,ABI,pr);
+      try{const[co,au]=await Promise.all([c.getVaultCore(u,id),c.getVaultAuth(u,id)]);return Number(co[3])===2?['',0n,'','']:[co[1],co[2],au[1],au[2]];}
+      catch(e){if(errName(e)==='BadVaultId')return['',0n,'',''];throw e;}              // переданный сейф контракт стирает
+    }));
+    if(S.user!==u||vlRest(u))return;
+    if(!got)continue;                                                                  // узлы молчат или разошлись: не гадаем
+    const[tok,amt,mk,rk]=got.v,m=vlGet(u),o=m[id],tk=tok?tokByAddr(tok):o&&{symbol:o.k,decimals:o.d};
+    if(!tk)continue;
+    const x=v=>tr(fu(v,tk.decimals),8)+' '+tk.symbol, say=(k,to,key)=>notify('warn',t(k+'_t').replace('{k}',tk.symbol).replace('{x}',x(BigInt(o.a)-amt)),t(k).replace('{x}',x(BigInt(o.a)-amt)).replace('{y}',x(amt)),['vl',lcA(u),id,key].join(':'),to);
+    if(o&&!((m.own||0)>=o.t)){
+      if(!tok)say('vl_shut','home','shut');
+      else{
+        if(BigInt(o.a)>amt)say('vl_less','ops',o.a+'>'+amt);
+        if(o.m!==lcA(mk)||o.r!==lcA(rk))say('vl_keys','em',lcA(mk)+lcA(rk));
+      }
+    }
+    if(tok)m[id]={a:String(amt),m:lcA(mk),r:lcA(rk),k:tk.symbol,d:Number(tk.decimals),t:Date.now()};else delete m[id];
+    vlPut(u,m);
+  }
+}
+async function pendFree(u){
+  const o=pendGet(u);if(!o)return true;
+  const st=await pendLook(u,o);
+  if(st!=='go'&&st!=='dark'){if(!PEND_ME.has(o.hash)){pendDrop(u,o.hash);pendBar(null);}return true;}
+  const dark=st==='dark';
+  return cdlg(t('pend_t'),`${o.lang===S.lang&&o.name?`<b>${E(o.name)}</b>. `:''}${E(t(dark?'pend_dark_q':'pend_q'))}`,t(dark?'same_yes':'pend_go'),t('pend_wait'));
+}
 async function txc0(name,p,details){
   if(TX_ASK){toast(t('acc_pending'),'info',5000);return null;}
-  TX_ASK=true;let mine=true,lv=0;const who=S.user;const free=()=>{if(mine)mine=TX_ASK=false;};
+  TX_ASK=true;let mine=true,lv=0,sent='';const who=S.user;const free=()=>{if(mine)mine=TX_ASK=false;};
   try{
+    if(!await pendFree(who)){free();return null;}
     if(details !== false){
       await confirmTx(name, details || '');
     }
@@ -2636,17 +2851,23 @@ async function txc0(name,p,details){
       // отмена в интерфейсе его не остановит.
       throw new Error('txc: транзакцию нужно передавать функцией — txc(name, ()=>contract.method())');
     }
-    const tx=await p();free();
+    const tx=await p();free();sent=tx.hash;PEND_ME.add(sent);
+    pendSet(who,{hash:sent,name,lang:S.lang,at:Date.now()});
+    const h=sent;Promise.resolve(SENT.get(h)).then(x=>{if(x)pendNum(who,h,x.nonce);},()=>{});
     setLH(tx.hash); $('ltit').textContent=L3('Ждём сеть…','Waiting for the network…','等待网络确认…');
     log(`Tx: ${sh(tx.hash,10,6)}`);
     const rc=await waitTx(tx);
-    hideL(lv);
+    hideL(lv);PEND_ME.delete(sent);
+    if(rc){vlOwn(who);pendDrop(who,sent);}
+    pendTick().catch(()=>{});
+    if(!rc)refreshIB().catch(()=>{});
     if(!rc){ toast(t('tx_no_answer'),'warning',15000); log(t('tx_no_answer')+' '+C.EXP+'/tx/'+tx.hash,'warning'); return null; }
     toast(`✓ ${name}`,'success');
     log(`${L3('Успех','Done','成功')}: ${name}`,'success');
     return S.user===who?rc:null;             // пока ждали, открыли другой счёт: его страницу не трогаем
   }catch(e0){
     free();
+    if(sent){PEND_ME.delete(sent);vlOwn(who);pendDrop(who,sent);pendBar(null);}
     const e=await whyFail(e0).catch(()=>e0);
     if(lv)hideL(lv);
     let m=perr(e);
@@ -2655,7 +2876,7 @@ async function txc0(name,p,details){
     }
     if(!window.SecureWallet&&S.user&&!errName(e)&&!e?.net){
       const a=await accList();
-      if(a.length&&a[0]!==lcA(S.user))m+=`. ${t('acc_wrong_need')} ${sh(S.user,8,6)}`;
+      if(a.length&&a[0]!==lcA(S.user)&&!(ethP().isWalletConnect&&a.includes(lcA(S.user))))m+=`. ${t('acc_wrong_need')} ${sh(S.user,8,6)}`;
     }
     toast(m,'error',8000);
     log(`${L3('Ошибка','Error','错误')} «${name}»: ${m}`,'error');
@@ -2676,8 +2897,8 @@ const pultSigner=(prov,user)=>new (PULT_SIGNER=PULT_SIGNER||class extends ethers
       let n=0;
       const look=async()=>{
         await ensureRpcPool().catch(()=>{});
-        for(const r of RPC_POOL.slice(0,3)){
-          const x=await within(r.p.getTransaction(hash),5000).catch(()=>null);
+        for(const src of [...RPC_POOL.slice(0,3).map(r=>r.p),...(n>1&&S.prov?[S.prov]:[])]){      // узел кошелька — когда независимые молчат
+          const x=await within(src.getTransaction(hash),5000).catch(()=>null);
           if(x)return ok(block?x.replaceableTransaction(block):x);
         }
         if(++n<60)setTimeout(look,4000);
@@ -2707,10 +2928,9 @@ function waitTx(tx){
         await new Promise(r=>setTimeout(r,5000));
         if(over)return;
         await ensureRpcPool().catch(()=>{});
-        for(const r of RPC_POOL.slice(0,2)){
-          const rc=await within(r.p.getTransactionReceipt(tx.hash),5000).catch(()=>null);
-          if(rc)return fin(rc);
-        }
+        const from=[...RPC_POOL.slice(0,2).map(r=>r.p),...(S.prov?[S.prov]:[])];
+        const rc=(await Promise.all(from.map(p=>within(p.getTransactionReceipt(tx.hash),5000).catch(()=>null)))).find(Boolean);
+        if(rc)return fin(rc);
       }
       fin(null);
     })();
@@ -2734,7 +2954,7 @@ function togCon(){const c=$('con'),a=$('ca');c.classList.toggle('exp');a.textCon
    ================================================================ */
 async function ensureNet(){
   const chip=(ok,txt)=>{
-    S.netOK=ok;
+    S.netOK=ok;document.body.classList.toggle('badnet',!ok);
     $('ibn').className=ok?'ib ok':'ib warn'; $('ibv-n').textContent=txt;
     if($('nnet')) $('nnet').textContent=`${L3('Сеть','Network','网络')}: ${ok?NET_NAME:L3('другая','wrong','不正确')}`;
     return ok;
@@ -2769,8 +2989,18 @@ function wIcon(i){const s=String(i||'');return /^data:image\/(png|svg\+xml|webp|
 const WC_PROJECT_ID='dc5a66f9cb1bf6531864a2b51a03fb2a';
 const WC_ENTRY={info:{uuid:'walletconnect',name:'WalletConnect',rdns:'org.walletconnect',icon:''},provider:null,wc:true};
 let WC_LOADING=null;
+/* Библиотека WalletConnect шлёт в свою статистику адрес человека, адрес страницы и время. Входу это не нужно, поэтому не выпускаем. */
+const WC_STAT='https://pulse.walletconnect.org/';
+let WC_HUSH=false;
+function wcHush(){
+  if(WC_HUSH)return;WC_HUSH=true;
+  const no=u=>String(u&&u.url||u).startsWith(WC_STAT), ask=window.fetch.bind(window), tell=navigator.sendBeacon&&navigator.sendBeacon.bind(navigator);
+  window.fetch=(u,o)=>no(u)?Promise.resolve(new Response('{}',{status:200})):ask(u,o);
+  if(tell)navigator.sendBeacon=(u,d)=>no(u)||tell(u,d);
+}
 function wcLoad(){
   const g=()=>window['@walletconnect/ethereum-provider']&&window['@walletconnect/ethereum-provider'].EthereumProvider;
+  wcHush();
   if(g())return Promise.resolve(g());
   if(WC_LOADING)return WC_LOADING;
   WC_LOADING=new Promise((ok,no)=>{
@@ -2782,22 +3012,100 @@ function wcLoad(){
   });
   return WC_LOADING;
 }
-async function wcConnect(){
-  const EthProv=await wcLoad();
-  const prov=await EthProv.init({
+const WC_WAIT=20000;                   // QR не появился за это время — сервер пересылки не отвечает, дальше ждать незачем
+/* fresh — нужен новый сеанс, даже если прежний ещё числится */
+async function wcConnect(fresh){
+  const EthProv=await wcLoad(), late=e=>{throw /^timeout$/.test(e&&e.message)?Object.assign(new Error('WalletConnect relay'),{mute:true}):e;};
+  const prov=await within(EthProv.init({
     projectId:WC_PROJECT_ID,
     chains:[Number(C.CHAIN)||1],
     optionalChains:[Number(C.CHAIN)||1],
     optionalMethods:['eth_signTypedData_v4','eth_signTypedData'],
     showQrModal:true,
+    telemetryEnabled:false,
     metadata:{name:'AnchorVaultCoin Pulse',description:'Non-custodial vault panel',url:location.origin,icons:[]}
-  });
-  if(!prov.session)await prov.connect();
-  return prov;
+  }),WC_WAIT).catch(late);
+  // Сеанс с прошлого раза: телефон мог закрыть его, пока страницы не было. Весточка об этом приходит первой, даём ей время
+  if(prov.session&&!fresh)await new Promise(r=>{const h=setTimeout(r,2500);prov.on('disconnect',()=>{clearTimeout(h);r();});});
+  if(fresh||!prov.session){
+    let qr;const shown=new Promise(r=>{qr=r;}), conn=(prov.on('display_uri',qr),prov.connect());
+    conn.catch(()=>{});
+    try{await Promise.race([conn,within(shown,WC_WAIT)]);}
+    catch(e){try{prov.modal&&prov.modal.close();}catch(x){}late(e);}
+    await conn;
+  }
+  return wcGuard(prov);
+}
+/* Сеанс закрыли в телефоне: библиотека об ответе на запрос уже не скажет, а «Подтвердите в кошельке…» висело бы вечно. */
+const WC_TOLD=new WeakSet();
+function wcGuard(P){
+  const ask=P.request.bind(P);let cut,busy=0;
+  const gone=new Promise((_,no)=>{cut=no;});gone.catch(()=>{});
+  P.on('disconnect',()=>{if(busy)WC_TOLD.add(P);cut(new Error(t('w_wc_gone')));});
+  P.request=async a=>{
+    const by=/send|sign/i.test(a&&a.method||'')?1:0;busy+=by;
+    try{return await Promise.race([ask(a),gone]);}finally{busy-=by;}
+  };
+  return P;
+}
+/* Операция закончилась: сеанса уже нет — выходим и говорим об этом; открыт другой счёт — обычный вопрос. */
+function wcAfter(P){
+  if(EP!==P||!S.user)return;
+  if(ACC.hold){setTimeout(()=>wcAfter(P),400);return;}
+  if(P.session){accList().then(a=>onAccounts(a)).catch(()=>{});return;}
+  disco();
+  if(!WC_TOLD.has(P))toast(t('w_wc_gone'),'warning',12000);
+}
+/* Наше приложение на телефоне держит ключи сейфа само и берёт нужный по операции: счета менять не просим. */
+function wcApp(){
+  const P=ethP(), m=P&&P.isWalletConnect&&P.session&&P.session.peer&&P.session.peer.metadata||{};
+  return m.name==='AnchorVaultCoin'&&/wallet for the panel/.test(String(m.description||''));
+}
+/* Телефон отдаёт счета в своём порядке, и первым может стоять ключ сейфа. Тогда входим счётом, на котором открыт сам сейф. */
+async function wcOwner(P){
+  const l=(await P.request({method:'eth_accounts'})).map(lcA), key=l[0], home=lcA(keyHome(key));
+  if(l.length<2)return '';
+  if(home&&l.includes(home))return home;
+  const own=await Promise.all(l.slice(1,10).map(async a=>{
+    const n=Number(await readV(c=>c.userVaultCount(a)).catch(()=>0n));
+    for(let i=n;i>0&&i>n-8;i--){
+      const au=await readV(c=>c.getVaultAuth(a,i)).catch(()=>null);
+      if(au&&(sameA(au[1],key)||sameA(au[2],key)))return a;
+    }
+    return '';
+  }));
+  return own.find(a=>a)||'';
+}
+/* Сменить счёт в открытом сеансе телефон не умеет: заводим новый. Форма и начатая операция ждут, окно продолжит само. */
+let WC_NEW=false;
+async function wcAgain(addr,kind){
+  const old=EP, who=S.user;
+  if(WC_NEW||!old||!old.isWalletConnect||!who)return;
+  WC_NEW=true;
+  try{
+    if(old.session)await within(Promise.resolve(old.disconnect()),4000).catch(()=>{});
+    const P=await wcConnect(true);
+    if(EP!==old||S.user!==who){Promise.resolve(P.disconnect()).catch(()=>{});return;}      // пока соединялись, человек вышел
+    const l=(await P.request({method:'eth_accounts'}).catch(()=>[])).map(lcA);
+    await takeWallet(P,kind==='owner'&&l.includes(lcA(addr))?addr:who);S.provBad=0;
+    wcAfter(P);
+  }catch(e){
+    console.warn(e);toast(t(e&&e.mute?'w_wc_mute':'w_wc_fail'),'warning',e&&e.mute?15000:4500);
+    wcAfter(old);
+  }finally{WC_NEW=false;}
+}
+/* Кошелёк есть, а по-новому (EIP-6963) не объявился: показываем и его, иначе войти им было бы нельзя */
+const OLD_W=[['isRabby','Rabby','rabby'],['isOneKey','OneKey','onekey'],['isTrust','Trust Wallet','trust'],['isTrustWallet','Trust Wallet','trust'],['isCoinbaseWallet','Coinbase Wallet','coinbase'],['isBraveWallet','Brave Wallet','brave'],['isOkxWallet','OKX Wallet','okx'],['isPhantom','Phantom','phantom'],['isMetaMask','MetaMask','metamask']];
+function oldWallet(){
+  const P=window.ethereum;
+  if(!P||typeof P.request!=='function'||WALLETS.some(w=>w.provider===P))return[];
+  const k=OLD_W.find(([f])=>P[f]);
+  if(k&&WALLETS.some(w=>String(w.info.rdns||'').toLowerCase().includes(k[2])))return[];      // он же, объявился отдельно
+  return[{info:{name:k?k[1]:L3('Кошелёк браузера','Browser wallet','浏览器钱包'),rdns:'',icon:''},provider:P}];
 }
 function pickWallet(){
   return new Promise(res=>{
-    const LIST=WALLETS.concat([WC_ENTRY]);
+    const own=WALLETS.concat(oldWallet()), LIST=own.concat([WC_ENTRY]);
     $('kwz-title').textContent=t('w_pick_title');
     $('kwz-sub').textContent=t('w_wc_note');
     window.__wPick=i=>{
@@ -2806,13 +3114,13 @@ function pickWallet(){
       const fin=P=>{EP=P;listen(P);res(P);};
       if(w.wc){
         showL(t('loading'),'WalletConnect');
-        wcConnect().then(P=>{hideL();fin(P);}).catch(err=>{hideL();console.warn(err);toast(t('w_wc_fail'),'warning');res(null);});
+        wcConnect().then(P=>{hideL();fin(P);}).catch(err=>{hideL();console.warn(err);toast(t(err&&err.mute?'w_wc_mute':'w_wc_fail'),'warning',err&&err.mute?15000:4500);res(null);});
         return;
       }
       lsSet('av45w',w.info.rdns||'');fin(w.provider);
     };
     window.__wCancel=()=>{window.__wPick=window.__wCancel=null;$('kwz').classList.remove('show');res(null);};
-    $('kwz-body').innerHTML=`<div class="flex flex-col gap2 mb3">${LIST.map((w,i)=>{const ic=wIcon(w.info.icon);return `<button class="btn btnsm btnbl" style="display:flex;align-items:center;gap:8px;text-align:left" onclick="__wPick(${i})">${ic?`<img src="${ic}" alt="" style="width:20px;height:20px;border-radius:4px;flex-shrink:0">`:''}<span>${E(w.wc?t('w_wc'):(w.info.name||'Wallet'))}</span></button>`;}).join('')}</div><button class="btn btnsm" onclick="__wCancel()">${t('btn_back')}</button>`;
+    $('kwz-body').innerHTML=`${own.length?'':`<div class="nc nci mb3">${E(t('w_none'))}</div>`}<div class="flex flex-col gap2 mb3">${LIST.map((w,i)=>{const ic=wIcon(w.info.icon);return `<button class="btn btnsm btnbl" style="display:flex;align-items:center;gap:8px;text-align:left" onclick="__wPick(${i})">${ic?`<img src="${ic}" alt="" style="width:20px;height:20px;border-radius:4px;flex-shrink:0">`:''}<span>${E(w.wc?t('w_wc'):(w.info.name||'Wallet'))}</span></button>`;}).join('')}</div><button class="btn btnsm" onclick="__wCancel()">${t('btn_back')}</button>`;
     $('kwz').classList.add('show');
   });
 }
@@ -2824,10 +3132,19 @@ const ACC={hold:0,wake:null};
 const lcA=a=>String(a||'').toLowerCase();
 const sameA=(a,b)=>!!a&&lcA(a)===lcA(b);
 async function holdAcc(f){ACC.hold++;try{return await f();}finally{ACC.hold--;}}
+/* Какие счета показал каждый кошелёк: по ним видно, что ключ взят из него же. */
+const SAW=new WeakMap();
+const WC_OWN=new WeakMap();            // вход по QR: каким счётом из отданных телефоном работает страница
 async function accList(){
-  try{const a=await ethP().request({method:'eth_accounts'});return Array.isArray(a)?a.map(lcA):[];}
-  catch(e){return [];}
+  const w=ethP();
+  try{
+    const a=await w.request({method:'eth_accounts'});if(!Array.isArray(a))return [];
+    let l=a.map(lcA);if(!SAW.has(w))SAW.set(w,new Set());l.forEach(x=>SAW.get(w).add(x));
+    const h=WC_OWN.get(w);if(h&&l[0]===h.first&&l.includes(h.own))l=[h.own,...l.filter(x=>x!==h.own)];
+    return l;
+  }catch(e){return [];}
 }
+async function ownAcc(...ks){await accList();const s=SAW.get(ethP());return !!s&&ks.some(k=>s.has(lcA(k)));}
 /* Подпись получена и ждёт шага 2: перезагрузка её потеряет. */
 function sigReady(){
   if(Object.values(SIGN_CFG).some(c=>$(c.sig)&&$(c.sig).value))return true;
@@ -2877,11 +3194,12 @@ function listen(P){
   try{
     P.on('accountsChanged',l=>{if(ethP()===P)onAccounts(l);});
     P.on('chainChanged',()=>{if(ethP()===P)onChain();});
-    if(P.isWalletConnect)P.on('disconnect',()=>{if(EP===P&&S.user&&!ACC.hold)disco();});
+    if(P.isWalletConnect)P.on('disconnect',()=>wcAfter(P));
   }catch(e){}
 }
-async function takeWallet(P){
-  const prov=new ethers.BrowserProvider(P,'any'), user=await (await prov.getSigner()).getAddress(), sign=pultSigner(prov,user);
+async function takeWallet(P,want){
+  const prov=new ethers.BrowserProvider(P,'any'), user=want?ethers.getAddress(want):await (await prov.getSigner()).getAddress(), sign=pultSigner(prov,user);
+  if(P.isWalletConnect)WC_OWN.set(P,{own:lcA(user),first:lcA((await P.request({method:'eth_accounts'}).catch(()=>[]))[0])});
   EP=P;listen(P);
   S.prov=prov;S.sign=sign;S.user=user;S.out=false;
   S.vlt=new ethers.Contract(C.CONTRACT,ABI,sign);
@@ -2896,7 +3214,7 @@ async function swUser(n=0){
     if(!a.length&&!S.user)return;                  // кошелёк ещё не разрешил странице ни одного счёта
     dropUser();
     if(!a.length){route(S.route);return;}
-    try{await takeWallet(P);await afterConn(false);}
+    try{await takeWallet(P,P.isWalletConnect?a[0]:'');await afterConn(false);}
     catch(e){log(t('lg_autoconn')+perr(e),'warning');route(S.route);}
   });
   // Пока читали сеть, счёт могли сменить ещё раз
@@ -2966,29 +3284,39 @@ function keyHome(a){
 /* Окно «откройте нужный счёт». Закрывается само, как только счёт открыт. */
 function waitAccount(addr,kind,strict){
   return new Promise(res=>{
-    const own=kind==='owner',w=document.createElement('div'),op=lookOff();
+    const own=kind==='owner',wc=!!(ethP()&&ethP().isWalletConnect),w=document.createElement('div'),op=lookOff();
     w.id='accw';w.className='mbg show';w.style.zIndex='400';
     w.innerHTML=`<div class="mbox">
-      <div style="font-weight:700;font-size:13px;color:#d4a843;margin-bottom:8px">${E(t(own?'acc_own_title':'acc_key_title'))}</div>
-      <div style="font-size:11.5px;color:#94a3b8;margin-bottom:14px;line-height:1.6">${E(t(own?'acc_own_text':'acc_key_text'))}
+      <div style="font-weight:700;font-size:13px;color:#d4a843;margin-bottom:8px" id="accw-h">${E(t(own?'acc_own_title':'acc_key_title'))}</div>
+      <div style="font-size:11.5px;color:#94a3b8;margin-bottom:14px;line-height:1.6"><span id="accw-x">${E(t(wc?'acc_wc':own?'acc_own_text':'acc_key_text'))}</span>
         <div class="nc ncw mt2"><b>${E(t(own?'acc_own_need':kind==='main'?'key_main':'key_rec'))}</b><br><code style="font-size:10.5px;word-break:break-all">${E(addr)}</code></div>
         <div class="mt2">${E(t('acc_now'))} <code id="accw-now">…</code></div>
         <div class="mt2">${E(t('acc_calm'))}</div>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
         <button class="btn btnsm" id="accw-no">${E(L3('Отмена','Cancel','取消'))}</button>
-        <button class="btn btng btnsm" id="accw-pick">${E(t('acc_pick'))}</button>
+        <button class="btn btng btnsm" id="accw-pick">${E(t(wc?'acc_wc_go':'acc_pick'))}</button>
       </div></div>`;
     document.body.appendChild(w);
     let over=false,timer=0;
     const end=v=>{if(over)return;over=true;clearInterval(timer);ACC.wake=null;w.remove();if(v)lookOn(op);res(v);};
     const look=async()=>{
       const a=await accList();if(over)return;
+      if(wc){                                        // связь могла закрыться и до окна, и пока оно открыто
+        const off=!(ethP()&&ethP().session);
+        w.querySelector('#accw-h').textContent=t(off?'acc_off_title':own?'acc_own_title':'acc_key_title');
+        w.querySelector('#accw-x').textContent=t(off?'acc_wc_off':'acc_wc');
+        w.querySelector('#accw-now').parentNode.style.display=off?'none':'';
+      }
       const n=w.querySelector('#accw-now');if(n)n.textContent=a[0]?sh(a[0],8,6):t('acc_none');
-      if(strict?a[0]===lcA(addr):a.includes(lcA(addr)))end(true);
+      if((!own&&wcApp())||(strict&&!wc?a[0]===lcA(addr):a.includes(lcA(addr))))end(true);
     };
     w.querySelector('#accw-no').onclick=()=>end(false);
     w.querySelector('#accw-pick').onclick=async()=>{
+      if(wc){
+        const b=w.querySelector('#accw-pick');b.disabled=true;b.textContent=t('loading');
+        await wcAgain(addr,kind);b.disabled=false;b.textContent=t('acc_wc_go');look();return;
+      }
       try{await ethP().request({method:'wallet_requestPermissions',params:[{eth_accounts:{}}]});}
       catch(e){if(!isReject(e))toast(t('acc_pick_no'),'info',7000);}
       look();
@@ -2998,7 +3326,7 @@ function waitAccount(addr,kind,strict){
 }
 /* Нужный счёт доступен странице? Если нет, просим открыть и ждём. Вместе со счётом кошелёк мог сменить и сеть. */
 async function needAccount(addr,kind){
-  if(!(await accList()).includes(lcA(addr))&&!await waitAccount(addr,kind,false))throw new Error(t('op_cancelled'));
+  if(!(kind!=='owner'&&wcApp())&&!(await accList()).includes(lcA(addr))&&!await waitAccount(addr,kind,false))throw new Error(t('op_cancelled'));
   if(!await ensureNet()){
     await swNet().catch(()=>{});
     if(!await ensureNet())throw new Error(t('t_wrong_net_manual'));
@@ -3006,15 +3334,16 @@ async function needAccount(addr,kind){
 }
 /* Подпись именно этим счётом. Чужую подпись не принимаем: сейф её всё равно отклонит. */
 async function signByKey(addr,kind,dom,types,msg){
-  const sg=new ethers.JsonRpcSigner(S.sign.provider,ethers.getAddress(addr));
   for(let again=false;;again=true){
+    if(!S.sign)throw new Error(t('op_cancelled'));
+    const sg=new ethers.JsonRpcSigner(S.sign.provider,ethers.getAddress(wcApp()?S.user:addr));      // кошелёк могли подключить заново
     let who='',sig='',err=null;
     try{
       const raw=await sg.signTypedData(dom,types,msg);
       try{sig=ethers.Signature.from(raw).serialized;who=ethers.verifyTypedData(dom,types,msg,sig);}catch(e){who='';}
       if(sameA(who,addr))return sig;
     }catch(e){if(isReject(e))throw e;err=e;}
-    const open=(await accList())[0]===lcA(addr);
+    const l=await accList(), open=ethP()&&ethP().isWalletConnect?wcApp()||l.includes(lcA(addr)):l[0]===lcA(addr);
     if(again||open){
       if(err)throw err;
       throw new Error(who?`${t('acc_wrong')} ${sh(who,8,6)}. ${t('acc_wrong_need')} ${sh(addr,8,6)}`:t('acc_wrong_sig'));
@@ -3083,7 +3412,7 @@ async function connect0(){
       try{accs=await P.request({method:'eth_requestAccounts'});}finally{hideL();}
       if(!accs?.length){toast(t('t_no_metamask'),'warning');return;}
       dropUser();
-      await takeWallet(P);
+      await takeWallet(P,P.isWalletConnect?await wcOwner(P).catch(()=>''):'');
       S.out=false;try{sessionStorage.removeItem('av45out');}catch(e){}
     }
     await afterConn(true);
@@ -3100,7 +3429,8 @@ function dropUser(){
   S.isCr=S.isGd=S.netOK=false;S.provBad=0;
   S.vid=S.ibVid=0n;S.hasEm=null;S.vd=null;
   S.incomingTransfers=[];S.outgoingTransfers=[];S.accData=null;
-  accBar();headUp();
+  S.emAl=null;EMW.at=0;VLW.at=0;VLW.ids=[];emBar();pendBar(null);SYNC_AT=0;
+  accBar();headUp();document.body.classList.remove('badnet');
   ['ibv-n','ibv-s','ibv-a','ibv-l','ibv-e','ibv-v','ibv-ad'].forEach(id=>{$(id).textContent='—';});
   $('ibn').className='ib';$('ibs2').className='ib';
   $('irole').classList.add('hidden');$('irole-sep').style.display='none';
@@ -3111,7 +3441,7 @@ function dropUser(){
 function disco(){
   const P=EP;
   dropUser();
-  S.accDraft='';S.out=true;try{sessionStorage.setItem('av45out','1');}catch(e){}       // вышли сами: без нажатия не входим
+  S.accDraft='';S.trAdv=null;S.out=true;try{sessionStorage.setItem('av45out','1');}catch(e){}       // вышли сами: без нажатия не входим
   EP=null;
   if(P&&P.session&&typeof P.disconnect==='function')Promise.resolve(P.disconnect()).catch(()=>{});
   log(t('t_disconnected'),'warning');
@@ -3159,7 +3489,7 @@ function fmtLeft(sec){
 }
 
 function fmtWhen(ts){
-  try{ return new Date(ts*1000).toLocaleString(); }catch(e){ return '—'; }
+  try{ return fdMs(ts*1000); }catch(e){ return '—'; }
 }
 
 async function loadPendingRole(cr,gd){
@@ -3183,16 +3513,17 @@ async function loadPendingRole(cr,gd){
     readV(c=>c.GUARDIAN_COOLDOWN()).catch(()=>BigInt(2*DAY_S))
   ]);
 
+  const list=[];
   if(String(pc).toLowerCase()===me && String(pc).toLowerCase()!==zero){
-    S.pend={role:'creator',from:cr,at:Number(ca),cool:Number(cc),fn:'dAC'};
+    list.push({role:'creator',from:cr,at:Number(ca),cool:Number(cc),fn:'dAC'});
   }else if(String(pg).toLowerCase()===me && String(pg).toLowerCase()!==zero){
-    S.pend={role:'guardian',from:gd,at:Number(ga),cool:Number(gc),fn:'dAG'};
+    list.push({role:'guardian',from:gd,at:Number(ga),cool:Number(gc),fn:'dAG'});
   }
 
-  // Действующему владельцу — показать, что передача им запущена
-  if(!S.pend && S.isCr && String(pc).toLowerCase()!==zero){
-    S.pend={role:'creator-out',to:pc,at:Number(ca),cool:Number(cc)};
-  }
+  // Действующему Creator — показать запущенные им передачи: отменить их может только он
+  if(S.isCr && String(pc).toLowerCase()!==zero) list.push({role:'creator-out',to:pc,at:Number(ca),cool:Number(cc),off:'dCCT'});
+  if(S.isCr && String(pg).toLowerCase()!==zero) list.push({role:'guardian-out',to:pg,at:Number(ga),cool:Number(gc),off:'dCGT'});
+  S.pend=list.length?list:null;
 
   renderPendingRole();
 }
@@ -3201,32 +3532,31 @@ function renderPendingRole(){
   const box=$('prole');
   if(!box) return;
   if(PROLE_TIMER){ clearInterval(PROLE_TIMER); PROLE_TIMER=null; }
-  const p=S.pend;
-  if(!p){ box.classList.add('hidden'); box.innerHTML=''; return; }
+  const L=S.pend;
+  if(!L){ box.classList.add('hidden'); box.innerHTML=''; return; }
 
-  const draw=()=>{
+  const card=p=>{
     const ready = p.at>0 && chainNow() >= p.at+p.cool;
     const left  = p.at>0 ? (p.at+p.cool-chainNow()) : 0;
     const when  = p.at>0 ? fmtWhen(p.at+p.cool) : '—';
     const title = p.role==='creator' ? '👑 Вам передают роль Creator'
                 : p.role==='guardian'? '🛡 Вам передают роль Guardian'
-                : '⏳ Передача роли Creator запущена';
+                : '⏳ Передача роли '+(p.role==='creator-out'?'Creator':'Guardian')+' запущена';
 
-    if(p.role==='creator-out'){
-      box.innerHTML =
+    if(p.off){
+      return ''+
         '<div class="card" style="border-color:#b45309;background:#1c1710">'+
           '<div style="font-weight:700;margin-bottom:4px">'+title+'</div>'+
           '<div class="hint mb2">Кому: <span class="mono">'+E(String(p.to||'—'))+'</span></div>'+
           '<div class="hint mb2">'+(ready
             ? 'Кулдаун истёк — получатель может принять роль в любой момент.'
             : 'Получатель сможет принять через <b>'+E(fmtLeft(left))+'</b> — с '+E(when)+'.')+
-            ' До приёма вы остаётесь Creator.</div>'+
-          '<button class="btn btnsm" onclick="dCCT()">Отменить передачу</button>'+
+            (p.role==='creator-out'?' До приёма вы остаётесь Creator.':' До приёма Guardian остаётся прежним.')+'</div>'+
+          '<button class="btn btnsm" onclick="'+p.off+'()">Отменить передачу</button>'+
         '</div>';
-      return;
     }
 
-    box.innerHTML =
+    return ''+
       '<div class="card" style="border-color:'+(ready?'#15803d':'#b45309')+';background:'+(ready?'#0f1a12':'#1c1710')+'">'+
         '<div style="font-weight:700;margin-bottom:4px">'+title+'</div>'+
         '<div class="hint mb2">От: <span class="mono">'+E(String(p.from||'—'))+'</span></div>'+
@@ -3237,6 +3567,8 @@ function renderPendingRole(){
             '<button class="btn btnsm" disabled>Принять роль</button>')+
       '</div>';
   };
+
+  const draw=()=>{ box.innerHTML=L.map(card).join('<div style="height:8px"></div>'); };
 
   draw();
   box.classList.remove('hidden');
@@ -3299,9 +3631,8 @@ async function chkEm(){
 /* Аварийным адресом контракт принимает только обычный кошелёк: адрес с кодом сеть отклонит. Скажем об этом до отправки. */
 async function emPlain(a){
   const code=await readP(p=>p.getCode(a)).catch(()=>'0x');
-  if(code==='0x')return true;
-  toast(t('t_em_code'),'warning',15000);
-  return false;
+  if(code!=='0x'){toast(t('t_em_code'),'warning',15000);return false;}
+  return !await ownAcc(a)||await cdlg(t('same_em_t'),t('same_em_q'),t('same_yes'),t('same_no'));
 }
 function showGEM(){
   const m=$('gem'); m.classList.add('show');
@@ -3503,17 +3834,50 @@ let ROUTE_N=0;
 const pageWait=()=>`<div style="text-align:center;padding:40px;color:#7c8aa0;font-size:12px">${E(t('loading'))}</div>`;
 /* Раздел не прочитался: спокойно и с кнопкой, а не красным «Ошибка». */
 const errCard=(e,name)=>`<div class="card" style="max-width:540px;margin:0 auto"><div class="nc ncw mb3">${E(perr(e))}</div><button class="btn btnsm" onclick="route('${E(name)}')">${E(t('btn_retry'))}</button></div>`;
+/* Кнопка «Назад» браузера возвращает в прошлый раздел, а не уводит с сайта. Адрес страницы не меняется. */
+let HIST=-1,HIST_ON=true;                               // номер записи истории, на которой стоим; false — пришли из истории
+function histPut(name){
+  if(!HIST_ON)return;
+  try{
+    const st=history.state||{};
+    if(HIST<0){HIST=Number(st.i)||0;history.replaceState({av:name,i:HIST},'');}
+    else if(st.av!==name){HIST++;history.pushState({av:name,i:HIST},'');}
+  }catch(e){}
+}
+/* Верхнее открытое окно: возвращает то, что закрывает его как «Отмена» */
+function topWin(){
+  const L=[...document.querySelectorAll('.mbg.show')];
+  if(!L.length)return $('sidebar').classList.contains('open')?()=>$('sbb').onclick():null;
+  const z=w=>Number(getComputedStyle(w).zIndex)||0, w=L.reduce((a,b)=>z(b)>=z(a)?b:a);
+  return{cm:()=>$('cmn').click(),gem:()=>$('ge-cancel').click(),kwz:()=>closeKW(),accw:()=>w.querySelector('#accw-no').click(),txConfirmModal:()=>txConfirmReject(),swSetup:()=>w.classList.remove('show')}[w.id]||null;
+}
+window.addEventListener('popstate',ev=>{
+  const s=ev.state;
+  if(!s||!s.av||s.i===HIST)return;                      // не наша запись или вернулись на своё же место
+  const shut=topWin();
+  // Открыто окно или идёт операция: «Назад» закрывает окно, а раздел остаётся
+  if(shut||$('lov').classList.contains('show')){history.go(HIST-s.i);if(shut)shut();return;}
+  if(S.route==='open')keepOpen();
+  HIST=s.i;HIST_ON=false;
+  try{route(s.av);}finally{HIST_ON=true;}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||e.isComposing)return;
+  const shut=topWin();if(shut){e.preventDefault();shut();}
+});
 function route(name){
   if(!Object.prototype.hasOwnProperty.call(ROUTES,name))name='home';
   const n=++ROUTE_N;
   S.route=name;S.vid=0n;S.vd=null;                 // номер сейфа ставит сам раздел, и только пока он на экране
+  histPut(name);
   document.body.classList.toggle('v2-home', name==='home'&&!!S.user);
   document.querySelectorAll('.ni[data-r]').forEach(el=>el.classList.toggle('active',el.dataset.r===name));
   // Каждой странице свой лист: ответ, опоздавший к прежней странице, попадёт в её старый лист, а не на экран
   const old=$('page'),p=old.cloneNode(false);
   p.innerHTML=pageWait();
   old.replaceWith(p);
-  let job;try{job=Promise.resolve(ROUTES[name]());}catch(e){job=Promise.reject(e);}
+  emBar();if(S.user&&['home','ops','em','emgr'].includes(name)&&Date.now()-EMW.at>5000)emWatch().catch(()=>{});
+  let job;try{job=Promise.resolve(ROUTES[name]()).then(()=>{if(n===ROUTE_N)emBar();});}catch(e){job=Promise.reject(e);}
   job.catch(e=>{
     if(n!==ROUTE_N)return;
     console.error(e);log(perr(e),'warning');
@@ -3524,6 +3888,7 @@ function route(name){
 async function doneGo(rc,name,n){
   if(!rc)return;
   await refreshIB().catch(()=>{});
+  if(name==='emgr'){EMW.at=0;await emWatch().catch(()=>{});}
   if(ROUTE_N===n||!uiBusy())route(name);
 }
 /* Сумма из поля. На русской клавиатуре телефона вместо точки запятая: «0,5» — это половина. */
@@ -3596,9 +3961,9 @@ async function rHome(){
   const vaultsHtml=vaultRows.map(r=>`
         <div class="vault hm-v" data-k="${E(r.key)}" onclick="hmSel('${E(r.key)}')">${hmIcon(r.sym)}
           <div class="m"><b>${E(t('hm_vault_n').replace('{n}',String(r.vid)))}</b><span class="tag ${LT[r.level]}">${E(LN[r.level])}</span><small class="mono">${E(r.sym)} · ${E(sh(r.token,6,4))}</small></div>
-          <div class="v mono">${tr(fu(r.amount,r.dec))} ${E(r.sym)}<div class="hm-usd" data-px="${E(r.sym)}" data-amt="${E(fu(r.amount,r.dec))}" data-novault="1"></div></div>
+          <div class="v mono">${tr(fu(r.amount,r.dec))} ${E(r.sym)}<div class="hm-usd" data-px="${E(r.sym)}" data-amt="${E(fu(r.amount,r.dec))}"></div></div>
           <svg class="i muted"><use href="#chev"/></svg></div>`).join('')
-    || `<div class="vempty">${E(t(miss.length?'home_unread':'home_novaults'))}</div>`;
+    || `<div class="vempty">${E(t(miss.length?'home_unread':'home_novaults'))}${S.tokFail?`<div class="mt2" style="font-size:10.5px">${E(t('home_tokfail'))}</div>`:''}</div>`;
   const balHtml=balRows.map(b=>`
     <div class="tok${b.sym==='ANCR'?' on':''}" data-sym="${E(b.sym)}">${hmIcon(b.sym)}
       <span class="n">${E(b.sym)}${b.vault?'':`<small>${E(t('home_only_transfer'))}</small>`}</span>
@@ -3609,7 +3974,7 @@ async function rHome(){
   // три колонки (активы | сейфы | карточка сейфа). На узком экране — одна колонка.
   p.innerHTML=`
     <div class="v2h${S.hmView==='compact'?' compact':''}">
-      ${missHtml}
+      ${missHtml}${pauseNote().replace(' mb3','')}
       ${S.hasEm===false?`<div class="nc ncw">${t('open_need_reserve')} <button class="btn btnw btnsm" style="margin-left:6px" onclick="showGEM()">${t('home_set_reserve_btn')}</button></div>`:''}
       <div class="v2top">
         <div class="pill wallet" onclick="cpA()"><span class="coin" role="img" aria-label="AnchorVaultCoin"></span><span class="muted">›</span><span class="addr mono">${E(sh(S.user,6,4))}</span><svg class="i muted"><use href="#copy"/></svg></div>
@@ -3619,7 +3984,7 @@ async function rHome(){
       </div>
       <div class="card status">
         <span class="pill ${S.paused==null?'':S.paused?'bad':'ok'}">${E(t('home_lbl_status'))} <b>${S.paused==null?'—':S.paused?t('status_paused'):t('status_active')}</b></span>
-        <span class="pill ${S.hasEm==null?'':S.hasEm?'ok':'bad'}">${E(t('home_lbl_reserve'))} <b>${S.hasEm==null?'—':S.hasEm?t('word_yes_set'):t('word_no_set')}</b></span>
+        <span class="pill ${S.hasEm==null?'':S.hasEm?'ok':'bad'}">${E(t('home_lbl_reserve'))} <b id="hm-em">${S.hasEm==null?'—':S.hasEm?t('word_yes_set'):t('word_no_set')}</b></span>
         <span class="vsep"></span>
         <span class="pill">${E(t('hm_bal_ancr'))} <b class="gold mono">${ancr&&ancr.bal!==null?tr(fu(ancr.bal,ancr.dec)):'—'}</b></span>
         <span class="pill hide-s">${E(t('hm_in_vaults'))} <b class="gold">${miss.length&&!vaultRows.length?'—':vaultRows.length}</b></span>
@@ -3652,6 +4017,7 @@ async function rHome(){
         <section class="card vcard hm-card" id="hv-card"></section>
       </div>
     </div>`;
+  vlSeen(vaultRows);
   hmCard(vaultRows.length?(vaultRows.find(r=>r.key===S.hmSel)||vaultRows[0]).key:null);
   pxHome();
 }
@@ -3688,11 +4054,12 @@ const PX_FEEDS={
   AAVE:['0x547a514d5e3769680ce22b2361c10ea13619e8a9',3600],
   USDE:['0xa569d910839ae8865da8f8e70fffb0cba869f961',86400],
   RPL:['0x4e155ed98afe9034b7a5962f6c84c86d869daa9d',86400],
+  LINK:['0x2c1d072e956affc0d435cb7ac38ef18d24d9127c',3600],
   WBTC_BTC:['0xfdfd9c85ad200c506cf9e21f1fd8dd01932fbb23',86400],
   RETH_ETH:['0x536218f9e9eb48863970252233c8f271f554c2d0',86400],
 };
 // Символ пульта → цепочка фидов (цена = произведение): WETH = ETH, WBTC = WBTC/BTC × BTC/USD.
-const PX_MAP={ETH:['ETH'],WETH:['ETH'],BTC:['BTC'],USDC:['USDC'],USDT:['USDT'],DAI:['DAI'],stETH:['STETH'],UNI:['UNI'],AAVE:['AAVE'],USDe:['USDE'],RPL:['RPL'],WBTC:['WBTC_BTC','BTC'],rETH:['RETH_ETH','ETH']};
+const PX_MAP={ETH:['ETH'],WETH:['ETH'],BTC:['BTC'],USDC:['USDC'],USDT:['USDT'],DAI:['DAI'],stETH:['STETH'],UNI:['UNI'],AAVE:['AAVE'],USDe:['USDE'],RPL:['RPL'],LINK:['LINK'],WBTC:['WBTC_BTC','BTC'],rETH:['RETH_ETH','ETH']};
 const PX={at:0,v:null,busy:null,prov:null,fail:false};
 async function pxLoad(){
   if(PX.v&&Date.now()-PX.at<120000) return PX.v;
@@ -3778,7 +4145,7 @@ async function hmCard(key){
   const keysHtml=`<div class="keys">${keyBox('','key',t('ky_main'),au&&au[1],true)}${keyBox('','key',t('ky_rec'),au&&au[2],true)}${keyBox(' em','lifebuoy',t('ky_em'),em,true)}</div>`;
   const tlHtml=`<div class="tl"><svg class="i"><use href="#lock"/></svg><small>${E(t('hm_delay'))} · ${E(t('hm_lock'))}</small>
       <span class="left">${lock>now?E(t('hm_left').replace('{t}',t('hm_days').replace('{d}',String(d)).replace('{h}',String(h)))):E(t('hm_nolock'))}</span>
-      <b>${hrs===null?'—':hrs+(S.lang==='ru'?' ч':' h')}${lock>now?' · '+E(new Date(lock*1000).toLocaleDateString()):''}</b>${lock>now?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}</div>`;
+      <b>${hrs===null?'—':hrs+(S.lang==='ru'?' ч':' h')}${lock>now?' · '+E(new Date(lock*1000).toLocaleDateString(LOC(),DAY)):''}</b>${lock>now?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}</div>`;
   const actHtml=`<div class="actions">
       <button class="act-btn primary" onclick="hmGo('${r.key}','deposit')"><svg class="i"><use href="#down"/></svg>${E(t('ops_tab_deposit').replace(/^\S+\s/,''))}</button>
       <button class="act-btn" onclick="hmGo('${r.key}','withdraw')"><svg class="i"><use href="#up"/></svg>${E(t('ops_tab_withdraw').replace(/^\S+\s/,''))}</button>
@@ -3806,6 +4173,7 @@ async function hmCard(key){
   const held=r.status===1;
   box.innerHTML=`<div class="vhead">${hmIcon(r.sym)}<div><h2>${E(t('hm_vault_n').replace('{n}',String(r.vid)))} <span class="tag ${LT[r.level]||''}">${E(LN[r.level]||'')}</span></h2><small class="mono" onclick="copyTxt('${E(r.token)}')">${E(r.sym)} · ${E(sh(r.token,6,4))} <svg class="i" style="width:12px"><use href="#copy"/></svg></small></div>
       <div class="prot${held?' held':''}"><svg class="i" style="width:20px;height:20px"><use href="#shieldok"/></svg><div>${E(t('hm_protected'))}<small>${E(t(held?'hm_held':'hm_active'))}</small></div></div></div>
+    ${heldNote(r).replace(' mb3','')}
     <div class="vtabs">${['ov','ops','keys','set'].map(k=>`<button class="${S.hmVTab===k?'on':''}" onclick="hmVTab('${k}')">${E(t('hm_vt_'+k))}</button>`).join('')}</div>
     ${tabs[S.hmVTab]||ovHtml}`;
   pxHome();
@@ -3837,7 +4205,7 @@ async function rOpen(){
   S.hasEm=!!em&&em!==ZERO_A;
   if(!S.hasEm){p.innerHTML=`<div class="card" style="max-width:480px;margin:0 auto"><div class="nc ncw mb2">${t('open_need_reserve')}</div><button class="btn btnw btnsm" onclick="showGEM()">${t('home_set_reserve_btn')}</button></div>`;return;}
   const vt=vaultTokens();
-  const tokOpts=Object.keys(vt).map(k=>`<option value="${k}" ${k===S.selTok?'selected':''}>${k} · ${sh(vt[k].address,6,4)}</option>`).join('');
+  const tokOpts=Object.keys(vt).filter(k=>!vt[k].off).map(k=>`<option value="${k}" ${k===S.selTok?'selected':''}>${k} · ${sh(vt[k].address,6,4)}</option>`).join('');
   const pickTok=()=>{$('optok').onchange=e=>{keepOpen();S.selTok=e.target.value;fillTokSel();route('open');};};
   if(S.vid&&S.vid!==0n){
     p.innerHTML=`<div class="card" style="max-width:480px;margin:0 auto"><div class="nc ncw">${t('open_already')}</div>
@@ -3855,7 +4223,7 @@ async function rOpen(){
       <div class="mb3">
         <label class="lbl">${t('open_token')}${tip('tip_token')}</label>
         <select id="optok">${tokOpts}</select>
-        <div class="hint">${t('open_token_hint')}</div>
+        <div class="hint">${t('open_token_hint')}</div>${stNote(tk.address)}
       </div>
       <div class="mb3">
         <label class="lbl">${t('open_level')}${tip('tip_level')}</label>
@@ -3880,7 +4248,7 @@ async function rOpen(){
         </div>
         <div>
           <label class="lbl">${t('open_amount')} (<span id="opsym">${tk.symbol}</span>)${tip('tip_amount')}</label>
-          <input id="opa" type="text" inputmode="decimal" placeholder="0.01">
+          <input id="opa" type="text" inputmode="decimal" placeholder="0.0103">
           <div class="hint">${t('open_amount_hint')}</div>
         </div>
         <div id="oppv" class="st" style="display:none"><div class="stl">${t('open_receive')}</div><div class="stv g" id="oppvv">—</div></div>
@@ -3930,12 +4298,22 @@ async function apprTk(tk,a,w){
   }
   return txc(name,()=>erc.approve(C.CONTRACT,w),txDetails({[t('open_amount')]: a+' '+tk.symbol}));
 }
+/* Минимум контракта — 0.01 токена, и сверяет он его с тем, что останется после комиссии уровня */
+const minDep=dec=>(10n**BigInt(dec)+99n)/100n;
+function tooLow(w,dec,sym,lvl){
+  const b=[50n,150n,200n][lvl]||200n,m=minDep(dec);
+  if(w-w*b/10000n>=m)return false;
+  const s=10n**BigInt(Math.max(0,Number(dec)-4)),n=(m*10000n/(10000n-b)+s)/s*s;      // подсказка с запасом до 4-го знака
+  toast(t('t_below_min').replace('{m}',tr(fu(m,dec))+' '+sym).replace('{n}',tr(fu(n,dec))+' '+sym),'warning',9000);
+  return true;
+}
 window.doApr=async function(){
   const a=amtOf('opa');
   if(!a){toast(t('t_enter_amount'),'warning');return;}
   const tk=curTok();
   let w;try{w=ethers.parseUnits(a,tk.decimals);}catch{toast(t('t_bad_amount'),'warning');return;}
   if(w<=0n){toast(t('t_bad_amount'),'warning');return;}
+  if(tooLow(w,tk.decimals,tk.symbol,parseInt($('oplv')?.value||'0')))return;
   // Проверяем баланс
   const ok=await checkBalance(tk.address,tk.decimals,tk.symbol,w);
   if(!ok)return;
@@ -3968,9 +4346,12 @@ window.doOpen=async function(){
     if(sameA(mk,em)||sameA(rk,em)){
       toast(t('t_keys_res'),'warning',6000);return;
     }
+    if(await keyDead(mk,rk)){toast(t('t_key_notkey'),'warning',9000);return;}
+    if(await ownAcc(mk,rk)&&!await cdlg(t('same_t'),t('same_q'),t('same_yes'),t('same_no')))return;
   }catch(e){ log('globalEmergency: '+perr(e),'warning'); unverified.push(t('chk_emerg')); }
   let w;try{w=ethers.parseUnits(amt,tk.decimals);}catch{toast(t('t_bad_amt'),'warning');return;}
-  if(w<ethers.parseUnits('0.01',tk.decimals)){toast(t('t_min_dep')+tk.symbol,'warning');return;}
+  if(w<=0n){toast(t('t_bad_amt'),'warning');return;}
+  if(tooLow(w,tk.decimals,tk.symbol,lvl))return;
   // проверка поддержки токена контрактом + баланс + allowance
   try{
     const sup=await readV(c=>c.supportedTokens(tk.address));
@@ -3983,14 +4364,6 @@ window.doOpen=async function(){
   }catch(e){log(t('lg_bal_chk')+perr(e),'warning'); unverified.push(t('chk_balance'));}
   const feeBps=[50n,150n,200n][lvl];
   const feeAmt=(w*feeBps)/10000n, netAmt=w-feeAmt;
-  // Минимум вклада контракт хранит приватно, но задаёт его по фиксированной
-  // формуле: 1% от единицы токена, а для ANCR — 0.01 в его единицах.
-  // Сверяем с остатком ПОСЛЕ комиссии — контракт проверяет именно его.
-  const minDep=(10n**BigInt(tk.decimals)+99n)/100n;
-  if(netAmt<minDep){
-    toast(t('t_below_min').replace('{m}',tr(fu(minDep,tk.decimals))+' '+tk.symbol),'warning',9000);
-    return;
-  }
   const ok=await cdlg(t('t_open_vault_op'),`
     <div style="display:flex;flex-direction:column;gap:4px;font-size:11.5px">
       <div>${t('ib_token')}: <b>${E(tk.symbol)}</b></div>
@@ -4000,7 +4373,7 @@ window.doOpen=async function(){
       <div>${t('open_net')}: <b style="color:#4ade80">${tr(fu(netAmt,tk.decimals))} ${E(tk.symbol)}</b></div>
       <div>${t('key_main')}: <code style="font-size:10px;word-break:break-all">${E(mk)}</code></div>
       <div>${t('key_backup')}: <code style="font-size:10px;word-break:break-all">${E(rk)}</code></div>
-      <div class="nc ncw mt2">${t('open_keys_warn')}</div>
+      <div class="nc ncw mt2">${t('open_keys_warn')}</div>${stNote(tk.address)}
       ${unverified.length?`<div class="nc ncw mt2">${E(t('open_unverified').replace('{list}',unverified.join(', ')))}</div>`:''}
     </div>`);
   if(!ok)return;
@@ -4042,10 +4415,11 @@ async function rOps(){
         <div class="g3">
           <div class="st"><div class="stl">${t('ops_lbl_balance')}</div><div class="stv g">${tr(fu(v.amount,v.dec))} ${v.sym}</div></div>
           <div class="st"><div class="stl">${t('ib_token')}</div><div class="stv">${v.sym}</div></div>
-          <div class="st"><div class="stl">${t('set_delay_title').replace('⏱ ','')}</div><div class="stv">${v.timelockHours}${S.lang==='ru'?'ч':'h'}</div></div>
+          <div class="st"><div class="stl">${t('set_delay_title').replace('⏱ ','')}</div><div class="stv">${v.timelockHours}${S.lang==='ru'?'ч':S.lang==='zh'?' 小时':'h'}</div>${v.timelockHours?`<div style="font-size:9.5px;color:#94a3b8">${delayEnd(v)>chainNow()?tDate('lk_tile_on',delayEnd(v)):t('lk_tile_off')}</div>`:''}</div>
         </div>
       </div>
-      ${heldNote(v)}
+      ${pauseNote()}${heldNote(v)}
+      ${frozenTo(v)?`<div class="nc nci mb3">${tDate('lk_frozen',frozenTo(v))}</div>`:''}
       <div class="tabs v2tabs">
         <div class="tab ${tab==='deposit'?'active':''}" data-t="deposit" onclick="soTab('deposit')">${t('ops_tab_deposit')}</div>
         <div class="tab ${tab==='withdraw'?'active':''}" data-t="withdraw" onclick="soTab('withdraw')">${t('ops_tab_withdraw')}</div>
@@ -4071,12 +4445,13 @@ async function rSend(){
   p.innerHTML=`<div style="max-width:540px;margin:0 auto"><div id="otab"></div></div>`;
   $('otab').innerHTML=ercFrm(); ercTokChg();
 }
+const stNote=a=>sameA(a,'0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84')?`<div class="nc ncw mb3">${t('steth_note')}</div>`:'';
 function depFrm(v){
   return `<div class="card">
     <div class="ct mb2">${t('ops_tab_deposit')} · ${v.sym}</div>
-    <div class="nc nci mb3">${t('dep_note')}</div>
+    ${stNote(v.token)}<div class="nc nci mb3">${t('dep_note')}</div>
     <div style="display:flex;flex-direction:column;gap:8px">
-      <div><label class="lbl">${t('ops_lbl_amount')} ${v.sym}${tip('tip_amount')}</label><input id="da" type="text" inputmode="decimal" placeholder="0.01" oninput="depPreview()"></div>
+      <div><label class="lbl">${t('ops_lbl_amount')} ${v.sym}${tip('tip_amount')}</label><input id="da" type="text" inputmode="decimal" placeholder="0.0103" oninput="depPreview()"></div>
       <div id="dppv" class="st" style="display:none"><div class="stl">${t('open_receive')}</div><div class="stv g" id="dppvv">—</div></div>
     </div>
     <div class="flex gap2 mt3">
@@ -4103,6 +4478,7 @@ window.dDA=async function(){
   const tk={address:S.vd.token,decimals:S.vd.dec,symbol:S.vd.sym};
   let w;try{w=ethers.parseUnits(a,tk.decimals);}catch{toast(t('t_bad_amount'),'warning');return;}
   if(w<=0n){toast(t('t_bad_amount'),'warning');return;}
+  if(tooLow(w,tk.decimals,tk.symbol,Number(S.vd.level)))return;
   // Проверяем баланс
   const ok=await checkBalance(tk.address,tk.decimals,tk.symbol,w);
   if(!ok)return;
@@ -4114,6 +4490,7 @@ window.dDep=async function(vid){
   const tk={address:S.vd.token,decimals:S.vd.dec,symbol:S.vd.sym}, who=S.user, n=ROUTE_N;
   let w;try{w=ethers.parseUnits(a,tk.decimals);}catch{toast(t('t_bad_amount'),'warning');return;}
   if(w<=0n){toast(t('t_bad_amount'),'warning');return;}
+  if(tooLow(w,tk.decimals,tk.symbol,Number(S.vd.level)))return;
   if(!await checkBalance(tk.address,tk.decimals,tk.symbol,w))return;
   // Без разрешения сеть откажет: говорим об этом до кошелька. Не ответила сеть — решит контракт.
   const have=await readT(tk.address,c=>c.allowance(who,C.CONTRACT)).catch(()=>null);
@@ -4124,9 +4501,10 @@ function wdFrm(v){
   const dl=chainNow()+3600;
   return `<div class="card">
     <div class="ct mb2">${t('ops_tab_withdraw')} · ${v.sym}</div>
+    ${v.status===0&&shutTo(v)?`<div class="nc ncw mb3">${tDate('lk_wd',shutTo(v))}</div>`:''}
     <div class="nc nci mb3">${t('wd_note')}</div>
     <div style="display:flex;flex-direction:column;gap:8px">
-      <div><label class="lbl">${t('ops_lbl_amount')} ${v.sym}${tip('tip_amount')}</label><input id="wa" type="text" inputmode="decimal" placeholder="0.01"></div>
+      <div><div class="flex justify-between items-center"><label class="lbl">${t('ops_lbl_amount')} ${v.sym}${tip('tip_wd_amount')}</label>${v.status===0?`<button type="button" class="btn btnxs" style="margin-bottom:4px" onclick="wdAll()">${t('wd_all')}</button>`:''}</div><input id="wa" type="text" inputmode="decimal" placeholder="0.01"></div>
       <div><label class="lbl">${t('ops_lbl_to')}${tip('tip_recipient')}</label><input id="wto" class="mono" placeholder="0x…" value="${S.user}"></div>
       <input type="hidden" id="wsg"><input type="hidden" id="wdl" value="${dl}">
     </div>
@@ -4134,10 +4512,14 @@ function wdFrm(v){
     <button class="btn btng btnsm btnbl mt2" onclick="dWd('${v.id}')">${t('sign_step2')}${t('wd_btn')}</button>
   </div>`;
 }
+/* Показанная сумма округлена, поэтому «Всё» ставит точное число: иначе в сейфе осталась бы пыль */
+window.wdAll=()=>{const v=S.vd,x=$('wa');if(!v||!x)return;x.value=fu(v.amount,v.dec).replace(/\.0$/,'');x.dispatchEvent(new Event('input',{bubbles:true}));};
 window.dWd=async function(vid){
   if(!S.vd)return;
   const v=S.vd,f=formOf('Withdraw');if(!f)return;
-  const ok=await cdlg(t('wd_btn'),payBox({...payRows(v,BigInt(f.amount),50,'pay_out','pay_in'),[t('lbl_where')]:f.to})+(BigInt(f.amount)===BigInt(v.amount)?`<div>${t('pay_close')}</div>`:''));
+  const left=BigInt(v.amount)-BigInt(f.amount);
+  const ok=await cdlg(t('wd_btn'),payBox({...payRows(v,BigInt(f.amount),50,'pay_out','pay_in'),[t('lbl_where')]:f.to,...(left>0n?{[t('wd_left')]:fu(left,v.dec).replace(/\.0$/,'')+' '+v.sym}:{})})
+    +(left===0n?`<div>${t('pay_close')}</div>`:left>0n&&left<minDep(v.dec)?`<div class="nc ncw mt2">${t('wd_dust')}</div>`:''));
   if(!ok)return;
   await doneGo(await txc(t('wd_btn'),()=>S.vlt.withdrawFromVault(BigInt(vid),BigInt(f.amount),f.to,f.dl,f.sig),false),'ops',f.n);
 };
@@ -4151,15 +4533,16 @@ function trFrm(v){
     <div id="tr-body"></div>
   </div>`;
 }
-const heldNote=v=>v.status===1?`<div class="nc ncw mb3">${t('tr_locked_now')}</div>`:'';
+const heldNote=v=>v.status===1?`<div class="nc ncw mb3">${t('tr_locked_now')}<div class="mt2"><button class="btn btnsm" onclick="route('trout')">${t('nav_tr_out')}</button></div></div>`:'';
+const pauseNote=()=>S.paused?`<div class="nc ncw mb3">${t('pause_note')}</div>`:'';
 // Быстрая передача: отправитель подписывает, получатель подтверждает на своей стороне.
 function trFrmFast(v){
   const dl=chainNow()+3600;
   return `<div class="nc ncw mb3">${t('tr_fast_note')}</div>
     <div style="display:flex;flex-direction:column;gap:8px">
       <div><label class="lbl">${t('tr_recipient')}${tip('tip_tr_to')}</label><input id="stto" class="mono" placeholder="0x…"></div>
-      <div><label class="lbl">${t('tr_newmain')}${tip('tip_tr_newmain')}</label><input id="stnm" class="mono" placeholder="0x…"><button class="btn btnsm mt1" style="font-size:10px;padding:3px 8px" onclick="openKW('stnm','${t('kw_field_main').replace(/'/g,'')}')">🔑</button></div>
-      <div><label class="lbl">${t('tr_newrec')}${tip('tip_tr_newrec')}</label><input id="stnr" class="mono" placeholder="0x…"><button class="btn btnsm mt1" style="font-size:10px;padding:3px 8px" onclick="openKW('stnr','${t('kw_field_rec').replace(/'/g,'')}')">🔑</button></div>
+      <div><label class="lbl">${t('tr_newmain')}${tip('tip_tr_newmain')}</label><input id="stnm" class="mono" placeholder="0x…"></div>
+      <div><label class="lbl">${t('tr_newrec')}${tip('tip_tr_newrec')}</label><input id="stnr" class="mono" placeholder="0x…"></div>
       <input type="hidden" id="stsg"><input type="hidden" id="stdl" value="${dl}">
     </div>
     <button class="btn btnsm btnbl mt3" onclick="signOp('InitSecureTransfer')">${t('sign_btn')}</button>
@@ -4171,8 +4554,8 @@ function trFrmAdv(v){
   return `<div class="nc ncw mb3">${t('tr_adv_note')}</div>
     <div style="display:flex;flex-direction:column;gap:8px">
       <div><label class="lbl">${t('tr_recipient')}${tip('tip_tr_to')}</label><input id="tto" class="mono" placeholder="0x…"></div>
-      <div><label class="lbl">${t('tr_newmain')}${tip('tip_tr_newmain')}</label><input id="tnm" class="mono" placeholder="0x…"><button class="btn btnsm mt1" style="font-size:10px;padding:3px 8px" onclick="openKW('tnm','${t('kw_field_main').replace(/'/g,'')}')">🔑</button></div>
-      <div><label class="lbl">${t('tr_newrec')}${tip('tip_tr_newrec')}</label><input id="tnr" class="mono" placeholder="0x…"><button class="btn btnsm mt1" style="font-size:10px;padding:3px 8px" onclick="openKW('tnr','${t('kw_field_rec').replace(/'/g,'')}')">🔑</button></div>
+      <div><label class="lbl">${t('tr_newmain')}${tip('tip_tr_newmain')}</label><input id="tnm" class="mono" placeholder="0x…"></div>
+      <div><label class="lbl">${t('tr_newrec')}${tip('tip_tr_newrec')}</label><input id="tnr" class="mono" placeholder="0x…"></div>
       <input type="hidden" id="tsg"><input type="hidden" id="tdl" value="${dl}">
     </div>
     <button class="btn btnsm btnbl mt3" onclick="signOp('TransferVault')">${t('tr_adv_step1')}</button>
@@ -4190,6 +4573,7 @@ window.trMode=function(m){
   const v=S.vd; if(!v)return;
   const b=$('tr-body'); if(!b)return;
   b.innerHTML = m==='adv' ? trFrmAdv(v) : trFrmFast(v);
+  if(m==='adv')backAdv();
   const f=$('trm-fast'), a=$('trm-adv');
   if(f) f.className='btn btnsm flex-1'+(m==='fast'?' btng':'');
   if(a) a.className='btn btnsm flex-1'+(m==='adv'?' btng':'');
@@ -4204,10 +4588,15 @@ window.dTr=async function(vid){
   if(!f)return;
   if(!asig){toast(t('t_need_acceptsig'),'warning',7000);return;}
   if(!/^0x[0-9a-fA-F]{130}$/.test(asig)){toast(t('t_bad_acceptsig'),'warning',7000);return;}
+  // Ответ получателя проверяем сами: контракт сказал бы только «подпись не подошла»
+  let by='';try{by=ethers.verifyTypedData({name:C.DOM_NAME,version:C.DOM_VER,chainId:C.CHAIN,verifyingContract:C.CONTRACT},{AcceptVaultTransfer:T712.AcceptVaultTransfer},{from:S.user,vaultId:String(vid),to:f.to,newMainKey:f.newMainKey,newRecoveryKey:f.newRecoveryKey,deadline:String(f.dl)},asig);}catch(e){}
+  if(!by||!sameA(by,f.to)){toast(t('t_acc_other'),'warning',12000);return;}
   if(!await rcpReady(f.to,tokAddr,false))return;
   const ok=await cdlg(t('tr_btn'),payBox({...(S.vd?payRows(S.vd,S.vd.amount,50,'em_invault','pay_in_rcp'):{}),[t('tr_recipient')]:f.to}));
   if(!ok)return;
-  await doneGo(await txc(t('tr_btn'),()=>S.vlt.transferVault(BigInt(vid),f.to,f.newMainKey,f.newRecoveryKey,f.dl,f.sig,asig),false),'home',f.n);
+  const rc=await txc(t('tr_btn'),()=>S.vlt.transferVault(BigInt(vid),f.to,f.newMainKey,f.newRecoveryKey,f.dl,f.sig,asig),false);
+  if(rc)S.trAdv=null;
+  await doneGo(rc,'home',f.n);
 };
 /* Готов ли получатель: ровно те условия, на которых контракт откажет. Сеть молчит — решит контракт. */
 async function rcpReady(to,tok,fast){
@@ -4293,8 +4682,10 @@ window.dErc=async function(){
   const tk={...ERC_TOK}, who=S.user;
   let w;try{w=ethers.parseUnits(a,tk.decimals);}catch{toast(t('t_bad_amt'),'warning');return;}
   if(w<=0n){toast(t('t_amt_zero'),'warning');return;}
+  if(tk.isEth?sameA(to,C.CONTRACT):adrSink(to)){toast(t('ad_sink'),'warning',9000);return;}
   const name=`${t('send_btn')} ${a} ${tk.symbol}`;
-  const det=txDetails({[t('ops_lbl_to')]:to});
+  // Название токена может быть любым, поэтому у токена, введённого вручную, показываем и адрес
+  const det=txDetails({[t('ops_lbl_to')]:to,[t('ib_token')]:$('etk')?.value==='__custom'?tk.address:''});
   if(tk.isEth){
     // Нельзя отправить весь баланс: без ETH на комиссию кошелёк «замирает»
     try{
@@ -4463,11 +4854,11 @@ function notifGet(){ try{ return JSON.parse(localStorage.getItem(LS_NOTIF) || '[
 function notifSave(a){ try{ localStorage.setItem(LS_NOTIF, JSON.stringify(a.slice(-60))); }catch(e){} }
 
 /* Главная точка входа. kind — для иконки, key — защита от дублей. */
-function notify(kind, title, text, key){
+function notify(kind, title, text, key, to){
   if(!notifEnabled()) return;
   const list = notifGet();
   if(key && list.some(n => n.key === key)) return;      // уже показывали
-  list.push({ kind, title, text, key: key || '', ts: Date.now(), unread: 1 });
+  list.push({ kind, title, text, key: key || '', to: to || '', ts: Date.now(), unread: 1 });
   notifSave(list);
   notifBadge();
   try{ toast(title, kind === 'warn' ? 'warning' : 'success', 6000); }catch(e){}
@@ -4502,7 +4893,7 @@ function notifRender(){
       <div style="flex:1;min-width:0">
         <div style="font-size:11.5px;font-weight:700;color:#e2e8f0">${E(n.title)}</div>
         <div style="font-size:10.5px;color:#94a3b8;word-break:break-word">${E(n.text || '')}</div>
-        <div style="font-size:9px;color:#64748b;margin-top:2px">${new Date(n.ts).toLocaleString()}</div>
+        <div style="font-size:9px;color:#64748b;margin-top:2px">${fdMs(n.ts)}</div>
       </div>
     </div>`).join('');
 }
@@ -4521,6 +4912,7 @@ window.notifPanelToggle = function(ev){
 };
 /* Нажатие на уведомление открывает то, о чём оно. */
 function notifRoute(n){
+  if(n.to && Object.prototype.hasOwnProperty.call(ROUTES, n.to)) return n.to;
   if(n.kind === 'transfer') return 'trin';
   if(n.kind === 'deposit') return 'ops';
   if(n.kind === 'token') return 'send';
@@ -4664,6 +5056,27 @@ function trTimeLeft(st){
 
 // Читаем один перевод целиком: контракт не отдаёт токен, поэтому токен
 // приходит снаружи (из цикла по реестру) либо берётся из сейфа отправителя.
+/* Ключи, которые отправитель назначил сейфу, и номер запроса, держащего сейф, контракт функцией не отдаёт, но они лежат
+   в его памяти на постоянных местах (контракт не меняется). Место сверяем по отправителю и получателю: не сошлось — ключей не
+   показываем и честно говорим, что прочитать не удалось. */
+const slotOf=(key,base)=>BigInt(ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode(['uint256','uint256'],[BigInt(key),BigInt(base)])));
+const wordOf=(p,slot)=>p.getStorage(C.CONTRACT,slot).then(BigInt);
+const wordA=w=>ethers.getAddress(ethers.toBeHex(BigInt(w)&((1n<<160n)-1n),20));
+const sureOf=got=>(most(got)||(got.length===1?got[0]:null))?.v;
+const TR_KEYS={};
+async function trKeys(x){
+  if(TR_KEYS[x.id])return TR_KEYS[x.id];
+  const b=slotOf(x.id,10), w=sureOf(await askAll(p=>Promise.all([0n,1n,3n,4n].map(i=>wordOf(p,b+i)))));
+  if(!w||!sameA(wordA(w[0]),x.from)||!sameA(wordA(w[1]),x.to))return null;
+  return TR_KEYS[x.id]=[wordA(w[2]),wordA(w[3])];
+}
+async function heldTr(who,vid){
+  const b=slotOf(vid,slotOf(who,5)), w=sureOf(await askAll(async p=>[(await wordOf(p,b+2n))>>128n&((1n<<64n)-1n)]));
+  return w?BigInt(w[0]):0n;
+}
+const trKeyBox=k=>k?`<div>${t('tr_keys_q')}</div>
+    <div class="mt1">${t('key_main')}: <code style="word-break:break-all">${E(k[0])}</code></div>
+    <div>${t('key_backup')}: <code style="word-break:break-all">${E(k[1])}</code></div>`:`<div>${t('tr_keys_unread')}</div>`;
 async function trFetch(id, tokenHint){
   const r=await readV(c=>c.getSecureTransfer(BigInt(id)));
   const o={id:String(id),from:r[0],to:r[1],vaultId:r[2],expiresAt:Number(r[3]),status:Number(r[4]),token:tokenHint||null,amount:null,dec:18,sym:'?'};
@@ -4689,7 +5102,7 @@ async function trScanIncoming(){
     const ids=await Promise.all(toks.map(k=>readV(c=>c.pendingIncomingTransfer(who,k.address)).then(id=>({id,a:k.address}),()=>{miss=true;return null;})));
     for(const x of ids){
       if(!x||!x.id)continue;                         // 0 = входящих нет
-      try{const st=await trFetch(x.id,x.a);if(st.status===TR_ST.PENDING)found.push(st);}catch(e){miss=true;}
+      try{const st=await trFetch(x.id,x.a);if(st.status===TR_ST.PENDING){st.keys=await trKeys(st).catch(()=>null);found.push(st);}}catch(e){miss=true;}
     }
     if(S.user!==who)return;
     // Сеть ответила не про всё — прежние строки не выбрасываем: молчание не значит «перевода нет»
@@ -4707,7 +5120,12 @@ async function trScanIncoming(){
 
 window.trPollStart=function(){
   if(S.trPollTimer){clearInterval(S.trPollTimer);S.trPollTimer=null;}   // защита от двух интервалов
-  const go=()=>trScanIncoming().catch(e=>log('incoming: '+perr(e),'warning'));
+  const go=()=>{
+    trScanIncoming().catch(e=>log('incoming: '+perr(e),'warning'));
+    if(Date.now()-EMW.at>55000)emWatch().catch(()=>{});
+    pendTick().catch(()=>{});
+    if(Date.now()-VLW.at>6e4)vlWatch();
+  };
   go();
   S.trPollTimer=setInterval(go,15000);
 };
@@ -4746,7 +5164,9 @@ window.trAccept=async function(id){
     if(!em||em===ZERO_A){toast(t('t_need_emerg'),'warning',8000);route('emgr');return;}
     if(x.token&&await vidOf(who,x.token)){toast(t('t_tr_slot_busy'),'warning',8000);return;}
   }catch(e){log('accept precheck: '+perr(e),'warning');}
-  const rc=await txc(t('tr_accept'),()=>S.vlt.confirmSecureTransfer(BigInt(id)),txDetails({[t('tr_from')]:x.from,...(x.amount===null?{}:payRows(x,x.amount,50,'em_invault','pay_in_you'))}));
+  const keys=await trKeys(x).catch(()=>null);
+  if(keys&&await keyDead(...keys)){toast(t('t_tr_deadkeys'),'warning',12000);return;}
+  const rc=await txc(t('tr_accept'),()=>S.vlt.confirmSecureTransfer(BigInt(id)),txDetails({[t('tr_from')]:x.from,...(x.amount===null?{}:payRows(x,x.amount,50,'em_invault','pay_in_you'))})+`<div class="nc ncw mt2">${trKeyBox(keys)}</div>`);
   if(rc)trGone(id);
   await doneGo(rc,'home',n);
 };
@@ -4776,12 +5196,19 @@ window.trReclaim=async function(id){
 // читаем журнал событий SecureTransferInitiated по своему адресу.
 /* Номера переводов идут подряд, поэтому спрашиваем сам контракт, а не журнал событий: журнал публичные узлы отдают
    не всегда и не за всё время, и человек с удержанным сейфом увидел бы «пока ничего нет». */
-async function trScanOutgoing(){
+async function trScanOutgoing(part){
   const who=S.user, out=[];
   if(!who){S.outgoingTransfers=[];return out;}
+  // Запрос, из-за которого сейф удержан, записан в самом сейфе: он найдётся, сколько бы чужих запросов ни было после него
+  const held=(await Promise.all(Object.values(vaultTokens()).map(async k=>{
+    const vid=await vidOf(who,k.address);
+    return vid&&Number((await readV(c=>c.getVaultCore(who,vid)))[3])===1?heldTr(who,vid).then(Number):0;
+  }))).filter(Boolean);
+  for(const id of held){const x=await trFetch(id);if(sameA(x.from,who))out.push(x);}
+  if(part)part(out.slice());
   const next=Number(await readV(c=>c.nextSecureTransferId()));
   for(let hi=next-1;hi>0&&next-hi<600;hi-=30){
-    const ids=[];for(let i=hi;i>0&&i>hi-30;i--)ids.push(i);
+    const ids=[];for(let i=hi;i>0&&i>hi-30;i--)if(!held.includes(i))ids.push(i);
     const part=await Promise.all(ids.map(id=>readV(c=>c.getSecureTransfer(BigInt(id)))));
     for(let k=0;k<ids.length;k++)if(sameA(part[k][0],who))out.push(await trFetch(ids[k]));
   }
@@ -4806,7 +5233,7 @@ async function rTrIn(){
     ${rows?`<div style="overflow-x:auto"><table class="tb"><thead><tr>
       <th>${t('tr_from')}</th><th>${t('ib_token')}</th><th>${t('open_amount')}</th>
       <th>${t('tr_expires')}</th><th>${t('tr_status')}</th><th></th></tr></thead>
-      <tbody>${rows}</tbody></table></div>`:S.trMiss?'':`<div class="hint">${t('tr_none')}</div>`}
+      <tbody>${rows}</tbody></table></div>${(S.incomingTransfers||[]).filter(x=>x.status===TR_ST.PENDING&&!trIsExpired(x)).map(x=>`<div class="nc ncw mt3" style="font-size:11px;line-height:1.7"><b>${sh(x.from,6,4)} · ${E(x.sym)}</b>${trKeyBox(x.keys)}</div>`).join('')}`:S.trMiss?'':`<div class="hint">${t('tr_none')}</div>`}
     <button class="btn btnsm mt3" onclick="this.disabled=true;trScanIncoming().catch(()=>{}).then(()=>{if(S.route==='trin')route('trin');})">${t('btn_refresh')}</button>
   </div>`;
   if(p.trHtml===html)return;                          // ничего не изменилось — кнопки под пальцем не дёргаем
@@ -4817,8 +5244,10 @@ async function rTrOut(){
   const p=$('page'), who=S.user;
   if(!who){p.innerHTML=nwc();return;}
   await netClock().catch(()=>{});
-  const list=await trScanOutgoing();
-  if(!p.isConnected||S.user!==who)return;
+  const gone=()=>!p.isConnected||S.user!==who;
+  let shown=-1;
+  const draw=(list,more)=>{
+  shown=list.length;
   const rows=list.map(x=>{
     const exp=trIsExpired(x), pend=x.status===TR_ST.PENDING;
     let act='—';
@@ -4836,11 +5265,17 @@ async function rTrOut(){
     ${rows?`<div style="overflow-x:auto"><table class="tb"><thead><tr>
       <th>${t('tr_to')}</th><th>${t('ib_token')}</th><th>${t('open_amount')}</th>
       <th>${t('tr_expires')}</th><th>${t('tr_status')}</th><th></th></tr></thead>
-      <tbody>${rows}</tbody></table></div>`:`<div class="hint">${t('tr_none')}</div>`}
+      <tbody>${rows}</tbody></table></div>`:more?'':`<div class="hint">${t('tr_none')}</div>`}
+    ${more?`<div class="hint mt2" id="tro-more">${t('tr_more')}</div>`:''}
     <label class="flex gap2 mt3" style="align-items:center;font-size:11px">
       <input type="checkbox" id="tr-snd" ${trSoundOn()?'checked':''} onchange="trSoundToggle(this)"> ${t('tr_sound')}</label>
     <button class="btn btnsm mt2" onclick="route('trout')">${t('btn_refresh')}</button>
   </div>`;
+  };
+  const list=await trScanOutgoing(l=>{if(!gone())draw(l,true);});
+  if(gone())return;
+  if(list.length&&list.length===shown)$('tro-more')?.remove();      // нового не нашлось: строки не трогаем, чтобы не сбить нажатие
+  else draw(list,false);
 }
 
 // Быстрая передача — отправитель
@@ -4856,7 +5291,8 @@ window.dInitTr=async function(vid){
 };
 
 // Расширенная передача — сторона получателя: подписывает согласие.
-window.trParseHandoff=function(){
+window.trParseHandoff=()=>trParse0();
+async function trParse0(){
   const raw=($('acc-in')?.value||'').trim();
   if(!raw){toast(t('t_fill_all'),'warning');return;}
   S.accData=null;$('acc-details').innerHTML='';$('acc-sign-wrap').style.display='none';$('acc-out-wrap').style.display='none';
@@ -4869,18 +5305,24 @@ window.trParseHandoff=function(){
   if(!sameA(s('to'),S.user)){toast(t('t_acc_not_you'),'warning',9000);return;}
   if(sameA(s('from'),S.user)){toast(t('t_bad_payload'),'warning');return;}
   if(Number(d.deadline)<=chainNow()){toast(t('t_acc_expired'),'warning',8000);return;}
+  if(Number(d.deadline)>chainNow()+90000){toast(t('t_acc_far'),'warning',12000);return;}      // пульт даёт 12 часов; вечная подпись — ловушка
   // Ключи чужие или одинаковые контракт не примет — лучше сказать сейчас, чем после отправки
   const bad=badKeys(s('newMainKey'),s('newRecoveryKey'),S.user);
   if(bad){toast(bad,'warning',8000);return;}
-  S.accData=d;
+  const who=S.user, box=$('acc-details');let v,no;
+  try{[v,no]=await Promise.all([trCore(d.from,d.vaultId),keyTrouble(who,d.newMainKey,d.newRecoveryKey)]);}catch(e){toast(perr(e),'warning',8000);return;}
+  if(S.user!==who||!box?.isConnected||($('acc-in')?.value||'').trim()!==raw)return;
+  if(!v){toast(t('t_acc_novault'),'warning',9000);return;}
+  if(no){toast(no,'warning',9000);return;}
+  d.v=v;S.accData=d;
   const ad=a=>`<code style="word-break:break-all">${E(a)}</code>`;
-  $('acc-details').innerHTML=`<div class="nc ncw" style="font-size:11px;line-height:1.8">
+  $('acc-details').innerHTML=payBox({[t('ib_token')]:v.sym+' · '+sh(v.token,6,4),[t('open_level')]:[t('lvl_name_safe'),t('lvl_name_vault'),t('lvl_name_fortress')][v.level],...payRows(v,v.amount,50,'em_invault','pay_in_you')})+`<div class="nc ncw" style="font-size:11px;line-height:1.8">
     <div>${t('tr_from')}: ${ad(d.from)}</div>
     <div>${t('ib_vault')} #${E(d.vaultId)}</div>
     <div>${t('key_main')}: ${ad(d.newMainKey)}</div>
     <div>${t('key_backup')}: ${ad(d.newRecoveryKey)}</div>
-    <div>${t('tr_sig_valid')}: ${new Date(Number(d.deadline)*1000).toLocaleString()}</div>
-    <div class="mt2">${t('tr_acc_warn')}</div></div>`;
+    <div>${t('tr_sig_valid')}: ${fd(d.deadline)}</div>
+    <div class="mt2">${t('tr_acc_warn')}</div><div class="mt1">${t('tr_acc_sum')}</div></div>`;
   $('acc-sign-wrap').style.display='block';
 };
 
@@ -4890,7 +5332,10 @@ async function trSignAccept0(){
   // Кошелёк мог смениться между разбором данных и подписью.
   if(!sameA(d.to,S.user)){toast(t('t_acc_not_you'),'warning',9000);return;}
   if(Number(d.deadline)<=chainNow()){toast(t('t_acc_expired'),'warning',8000);return;}
-  const ok=await cdlg(t('tr_acc_sign'),t('tr_acc_sign_q'));
+  let v;try{v=await trCore(d.from,d.vaultId);}catch(e){toast(perr(e),'warning',8000);return;}
+  if(!v){toast(t('t_acc_novault'),'warning',9000);return;}
+  if(v.amount!==d.v.amount||v.status!==d.v.status){await trParse0();toast(t('t_acc_changed'),'warning',9000);return;}
+  const ok=await cdlg(t('tr_acc_sign'),payBox(payRows(v,v.amount,50,'em_invault','pay_in_you'))+`<div>${t('tr_acc_sign_q')}</div>`);
   if(!ok)return;
   try{
     if(!window.SecureWallet)await needAccount(S.user,'owner');
@@ -4916,6 +5361,14 @@ window.trCopyAccept=function(){
   copyTxt(el.value,'t_copied');
 };
 
+/* Что лежит в сейфе отправителя сейчас; null — такого сейфа нет. */
+async function trCore(from,vid){
+  let co;try{co=await readV(c=>c.getVaultCore(from,BigInt(vid)));}catch(e){if(isRevert(e))return null;throw e;}
+  if(Number(co[3])===2)return null;
+  const m=tokByAddr(co[1])||await readTokenMeta(co[1]);
+  if(!m)throw netDown();
+  return{token:co[1],amount:co[2],status:Number(co[3]),level:Number(co[4]),dec:m.decimals,sym:m.symbol};
+}
 async function rTrAccept(){
   const p=$('page');
   if(!S.user){p.innerHTML=nwc();return;}
@@ -4961,6 +5414,7 @@ const SIGN_CFG={
     const amt=amtOf('wa'),to=($('wto')?.value||'').trim();
     if(!S.vd||!amt||!to)return{err:t('t_fill_all')};
     if(!okAddr(to))return{err:t('t_bad_address')};
+    if(adrSink(to))return{err:t('ad_sink')};
     let w;try{w=ethers.parseUnits(amt,S.vd.dec);}catch{return{err:t('t_bad_amount')};}
     if(w<=0n)return{err:t('t_bad_amount')};
     if(w>S.vd.amount)return{err:t('t_amount_gt_balance')+` (${tr(fu(S.vd.amount,S.vd.dec))} ${S.vd.sym})`};
@@ -4974,6 +5428,7 @@ const SIGN_CFG={
     const to=($('eat')?.value||'').trim();
     if(!to)return{err:t('t_fill_all')};
     if(!okAddr(to))return{err:t('t_bad_address')};
+    if(adrSink(to))return{err:t('ad_sink')};
     return{msg:{to}};
   }},
   RotateAuthKeys:{key:'rec',sig:'rs',dl:'rd',build:()=>{
@@ -4995,6 +5450,21 @@ const SIGN_CFG={
   }},
 };
 /* Новые ключи: разные, не нулевые и не сам кошелёк — иначе контракт откажет уже после подписи. */
+/* Адрес контракта сейфа или токена — не кошелёк: отправленное туда не вернуть. */
+const adrSink=a=>[C.CONTRACT,ERC_TOK&&ERC_TOK.address,...Object.values(allTokens()).map(x=>x.address)].some(x=>x&&sameA(x,a));
+/* Ключом может быть только обычный счёт: контракт и «пустой» адрес (почти одни нули, dead…) подписать не могут.
+   Сеть молчит — не мешаем: остальное уже проверено. */
+async function keyDead(...ks){
+  if(ks.some(k=>adrSink(k)||new Set(lcA(k).slice(2)).size<6))return true;
+  const codes=await Promise.all(ks.map(k=>readP(p=>p.getCode(k)).catch(()=>'0x')));
+  return codes.some(c=>c!=='0x'&&!/^0xef0100/i.test(c));      // 0xef0100… — обычный счёт в режиме smart account, он подписывает
+}
+/* who — чей будет сейф: ключ не должен совпадать и с его аварийным адресом. */
+async function keyTrouble(who,...ks){
+  if(await keyDead(...ks))return t('t_key_notkey');
+  const em=await emOf(who).catch(()=>null);
+  return ks.some(k=>sameA(k,em))?t('t_keys_res'):'';
+}
 function badKeys(nm,nr,owner){
   if(!okAddr(nm)||!okAddr(nr))return t('t_bad_address');
   if(sameA(nm,nr))return t('t_keys_differ');
@@ -5012,18 +5482,78 @@ function newOwner(a,b,c){
   return{msg:{to,newMainKey:nm,newRecoveryKey:nr}};
 }
 window.signOp=op=>holdAcc(()=>signOp0(op));
+/* Когда откроется обычный вывод: задержка считается от открытия сейфа, заморозка — до своей даты. 0 — ничто не держит. */
+const delayEnd=v=>v.timelockHours?Number(v.depositedAt)+v.timelockHours*3600:0;
+const frozenTo=v=>Number(v.voluntaryLockUntil)>chainNow()?Number(v.voluntaryLockUntil):0;
+const shutTo=v=>Math.max(frozenTo(v),delayEnd(v)>chainNow()?delayEnd(v):0);
+const tDate=(k,x)=>t(k).replace('{date}',fd(x));
+/* Контракт всё равно откажет, но только после подписи: говорим сразу и с датой. */
+function whyShut(op,v,m){
+  const f=frozenTo(v),e=shutTo(v),until=Number(m.lockUntil);
+  if(op==='Withdraw'&&e)return tDate('lk_wd',e);
+  if((op==='TransferVault'||op==='InitSecureTransfer')&&e)return tDate('lk_tr',e);
+  if(op==='EarlyClose'&&f)return tDate('lk_early',f);
+  if(op==='SetVoluntaryLock'&&f&&until<=f)return tDate('lk_shorter',f);
+  if(op==='SetVoluntaryLock'&&until>chainNow()+5*365*86400)return t('lk_max');
+  return'';
+}
+/* Поля больше не совпадают с подписанным: подпись снимаем сразу и говорим об этом */
+function watchSig(op){
+  const cfg=SIGN_CFG[op],mark=m=>sigMark(S.user,S.vid,m);
+  (SIGN_WATCH[op]||[]).forEach(fid=>{
+    const el=$(fid);if(!el||el.dataset.sigWatch)return;
+    el.dataset.sigWatch='1';
+    const chk=()=>{
+      const sg=$(cfg.sig);if(!sg||!sg.value)return;
+      const fresh=cfg.build();
+      if(!fresh.err&&mark(fresh.msg)===sg.dataset.paramsHash)return;
+      sg.value='';sg.dataset.paramsHash='';
+      if(op==='TransferVault'&&$('tr-handoff'))$('tr-handoff').style.display='none';      // данные для получателя тоже устарели
+      toast(t('sign_form_changed'),'warning',5000);
+      log(t('lg_sig_reset'),'warning');
+    };
+    el.addEventListener('input',chk);el.addEventListener('change',chk);
+  });
+}
+/* Ответа получателя ждут часами: форма и подпись переживают уход из раздела. Только в памяти открытой страницы. */
+const ADV_SIG=['tasg','tsg','tdl','tr-payload'], ADV_IN=['tto','tnm','tnr'];
+function keepAdv(){
+  if(!S.user||!S.vid||!$('tto'))return;
+  const g=$('tsg');
+  S.trAdv={who:lcA(S.user),vid:String(S.vid),mark:g.dataset.paramsHash||'',nonce:g.dataset.nonce||'',f:Object.fromEntries([...ADV_IN,...ADV_SIG].map(id=>[id,$(id)?.value||'']))};
+}
+function backAdv(){
+  const a=S.trAdv;
+  if(!a||!$('tto')||!S.vd||a.who!==lcA(S.user)||a.vid!==String(S.vid))return;
+  for(const id of ADV_IN)$(id).value=a.f[id];
+  // Подпись ещё годится: срок не вышел, и сейф с тех пор ничего другого не подписывал
+  if(!a.f.tsg||a.nonce!==String(S.vd.nonce)||Number(a.f.tdl)<=chainNow()+60)return;
+  for(const id of ADV_SIG)$(id).value=a.f[id];
+  Object.assign($('tsg').dataset,{paramsHash:a.mark,nonce:a.nonce});
+  $('tr-handoff').style.display='block';
+  attachSigBadge('tsg','tdl');watchSig('TransferVault');
+}
+document.addEventListener('input',e=>{if(e.target&&(ADV_IN.includes(e.target.id)||e.target.id==='tasg'))setTimeout(keepAdv,0);});
 async function signOp0(op){
   const who=S.user,vid=S.vid;
   if(!who||!vid||vid===0n){toast(t('t_fill_all'),'warning');return;}
   const cfg=SIGN_CFG[op];if(!cfg)return;
   const built=cfg.build();
-  if(built.err){toast(built.err,'warning');return;}
-  let au,co;try{[au,co]=await readV(c=>Promise.all([c.getVaultAuth(who,vid),c.getVaultCore(who,vid)]));}catch(e){toast(perr(e),'warning',7000);return;}
+  if(built.err){toast(built.err,'warning',built.err.length>70?9000:5000);return;}
+  let au,co,ti;try{[[au,co,ti]]=await Promise.all([readV(c=>Promise.all([c.getVaultAuth(who,vid),c.getVaultCore(who,vid),c.getVaultTimings(who,vid)])),within(netClock(),3000).catch(()=>{})]);}catch(e){toast(perr(e),'warning',7000);return;}
   if(Number(co[3])===1){toast(t('tr_locked_now'),'warning',9000);return;}
+  const shut=whyShut(op,{depositedAt:ti[0],voluntaryLockUntil:ti[1],timelockHours:Number(ti[2])},built.msg);
+  if(shut){toast(shut,'warning',12000);return;}
+  if(built.msg.newMainKey){
+    const no=await keyTrouble(built.msg.to||who,built.msg.newMainKey,built.msg.newRecoveryKey);
+    if(no){toast(no,'warning',9000);return;}
+    const ks=[built.msg.newMainKey,built.msg.newRecoveryKey], mine=await ownAcc(...ks);
+    if(built.msg.to?(mine||ks.some(k=>sameA(k,au[1])||sameA(k,au[2])))&&!await cdlg(t('rk_t'),t('rk_q'),t('same_yes'),t('same_no')):mine&&!await cdlg(t('same_t'),t('same_q'),t('same_yes'),t('same_no')))return;
+  }
   const nonce=au[0], kAddr=cfg.key==='main'?au[1]:au[2];
   keyNote(who,au[1],au[2]);
   const note=cfg.key==='main'?t('sign_switch_main'):t('sign_switch_rec');
-  const ok=await cdlg(t('sign_btn'),`<div class="nc ncw mb2">${note}<br><code style="font-size:10.5px;word-break:break-all">${E(kAddr)}</code><br><br>${t('sign_addr_note')}</div>`);
+  const ok=await cdlg(t('sign_btn'),`<div class="nc ncw mb2">${note}<br><code style="font-size:10.5px;word-break:break-all">${E(kAddr)}</code><br><br>${t(wcApp()?'sign_phone':'sign_addr_note')}</div>`);
   if(!ok)return;
   try{
     showL(t('l_check'),'');
@@ -5032,7 +5562,7 @@ async function signOp0(op){
     if(!window.SecureWallet)await needAccount(kAddr,cfg.key);
     if(S.user!==who)throw new Error(t('op_cancelled'));
     // Срок считаем, когда ключ уже открыт. Расширенная передача требует обмена подписями
-    // между двумя людьми: часа не хватает, поэтому 12 часов (потолок контракта — 24).
+    // между двумя людьми: часа не хватает, поэтому 12 часов (предела в самом контракте нет).
     const dl=chainNow()+(op==='TransferVault'?43200:3600);
     const msg={owner:who,vaultId:vid.toString(),...built.msg,nonce:nonce.toString(),deadline:String(dl)};
     const dom=await buildDom();
@@ -5051,7 +5581,7 @@ async function signOp0(op){
     const now=cfg.build(), sg=$(cfg.sig);
     if(!sg||S.vid!==vid||now.err||mark(now.msg)!==mark(built.msg)){toast(t('sign_form_gone'),'warning',9000);return;}
     sg.value=sig;
-    sg.dataset.paramsHash=mark(built.msg);
+    sg.dataset.paramsHash=mark(built.msg);sg.dataset.nonce=String(nonce);
     if($(cfg.dl)){$(cfg.dl).value=String(dl);}
     // Расширенная передача: собираем данные, которые получатель подпишет у себя.
     if(op==='TransferVault'){
@@ -5059,6 +5589,7 @@ async function signOp0(op){
       if(hw){
         const b=built.msg;
         $('tr-payload').value=JSON.stringify({from:who,vaultId:String(vid),to:b.to,newMainKey:b.newMainKey,newRecoveryKey:b.newRecoveryKey,deadline:String(dl)});
+        if($('tasg'))$('tasg').value='';                 // прежний ответ получателя к новым данным не подойдёт
         hw.style.display='block';
       }
     }
@@ -5066,23 +5597,8 @@ async function signOp0(op){
     attachSigBadge(cfg.sig, cfg.dl);
     toast(t(op==='TransferVault'?'sign_ready_tr':'sign_ready'),'success',7000);
     log(L3(`Подпись ${op} готова`,`${op}: signature ready`,`${op}：签名已就绪`),'success');
-    // Привязываем слушатели на поля чтобы при изменении показать предупреждение
-    const watched = SIGN_WATCH[op] || [];
-    watched.forEach(fid=>{
-      const el=$(fid);if(!el||el.dataset.sigWatch)return;
-      el.dataset.sigWatch='1';
-      const chk=()=>{
-        const sigEl=$(cfg.sig);if(!sigEl||!sigEl.value)return;
-        // Сравниваем новые параметры с зафиксированными в отпечатке
-        const fresh=cfg.build();
-        if(!fresh.err&&mark(fresh.msg)===sigEl.dataset.paramsHash)return;
-        sigEl.value='';
-        sigEl.dataset.paramsHash='';
-        toast(t('sign_form_changed'),'warning',5000);
-        log(t('lg_sig_reset'),'warning');
-      };
-      el.addEventListener('input',chk);el.addEventListener('change',chk);
-    });
+    watchSig(op);
+    if(op==='TransferVault')keepAdv();
   }catch(e){
     const m=perr(e), no=isReject(e)||e?.message===t('op_cancelled');
     toast(m,no?'info':'error',no?3500:8000);log(t('lg_sig_pre')+m,no?'info':'error');
@@ -5182,6 +5698,8 @@ async function rEmEth(host){
         </div>
       </div>
 
+      ${emNormal(v)}
+
       <!-- PANIC -->
       <div class="card" style="border-color:rgba(91,163,201,.5)">
         <div class="ct mb2">${t('em_panic_title')}${tip('tip_panic')}</div>
@@ -5225,7 +5743,8 @@ window.dPanic=async function(vid){
   const n=ROUTE_N;
   const ok=await cdlg(t('em_panic_btn'),`<div class="nc ncw">${t('em_panic_note')}</div>`);
   if(!ok)return;
-  const ok2=await cdlg(t('btn_confirm'),payAll(2000,await emOf(S.user).catch(()=>null))+t('em_panic_confirm'));
+  await emWatch().catch(()=>{});
+  const ok2=await cdlg(t('btn_confirm'),payAll(2000,await emOf(S.user).catch(()=>null))+emNote()+t('em_panic_confirm'));
   if(!ok2)return;
   await doneGo(await txc(t('em_panic_btn'),()=>S.vlt.panicWithdraw(BigInt(vid)),false),'home',n);
 };
@@ -5236,7 +5755,8 @@ window.dEC=async function(vid){
 };
 window.dRS=async function(vid){
   const f=formOf('RecoverToSafe');if(!f)return;
-  const ok=await cdlg(t('em_recover_short'),payAll(1000,await emOf(S.user).catch(()=>null))||t('em_fee10'));if(!ok)return;
+  await emWatch().catch(()=>{});
+  const ok=await cdlg(t('em_recover_short'),(payAll(1000,await emOf(S.user).catch(()=>null))||t('em_fee10'))+emNote());if(!ok)return;
   await doneGo(await txc(t('em_recover_short'),()=>S.vlt.recoverToSafe(BigInt(vid),f.dl,f.sig),false),'home',f.n);
 };
 window.dEA=async function(vid){
@@ -5257,8 +5777,9 @@ async function rSet(){
   if(!await pickVid(p,curTok().address)){p.innerHTML=nvc();return;}
   const v=await ldV();
   if(!p.isConnected)return;
+  S.vd=v;
   const dl=chainNow()+3600;
-  const mlvl=[0,72,168][v.level];
+  const mlvl=[0,72,168][v.level], frz=frozenTo(v), dEnd=delayEnd(v), mEnd=Number(v.depositedAt)+mlvl*3600;
   p.innerHTML=`
     <div style="max-width:540px;margin:0 auto;display:flex;flex-direction:column;gap:10px">
       ${heldNote(v)}
@@ -5277,7 +5798,8 @@ async function rSet(){
 
       <div class="card">
         <div class="ct mb2">${t('set_delay_title')}${tip('tip_delay')}</div>
-        <div class="nc nci mb2">${t('set_delay_note')} ${S.lang==='ru'?'Макс':S.lang==='zh'?'最大':'Max'}: ${mlvl}${S.lang==='ru'?'ч':'h'}.</div>
+        <div class="nc nci mb2">${t('set_delay_note')} ${S.lang==='ru'?'Макс':S.lang==='zh'?'最大':'Max'}: ${mlvl}${S.lang==='ru'?'ч':S.lang==='zh'?' 小时':'h'}.</div>
+        ${mlvl&&mEnd<=chainNow()?`<div class="nc ncw mb2">${tDate('lk_delay_no',mEnd)}</div>`:dEnd?`<div class="nc nci mb2">${tDate(dEnd>chainNow()?'lk_delay_on':'lk_delay_off',dEnd)}</div>`:''}
         <div style="display:flex;flex-direction:column;gap:7px">
           <div><label class="lbl">${t('set_delay_hours')}</label><input id="tlh" type="number" min="0" max="${mlvl}" value="${v.timelockHours}"></div>
           <input type="hidden" id="tls"><input type="hidden" id="tld" value="${dl}">
@@ -5288,6 +5810,7 @@ async function rSet(){
 
       <div class="card">
         <div class="ct mb2">${t('set_freeze_title')}${tip('tip_freeze')}</div>
+        ${frz?`<div class="nc nci mb2"><b>${tDate('lk_frozen',frz)}</b></div>`:''}
         <div class="nc ncw mb2">${t('set_freeze_note')}</div>
         <div style="display:flex;flex-direction:column;gap:7px">
           <div><label class="lbl">${t('set_freeze_until')}</label><input id="vld" type="datetime-local"></div>
@@ -5308,17 +5831,70 @@ window.dRK=async function(vid){
 };
 window.dTL=async function(vid){
   const f=formOf('SetTimelock');if(!f)return;
-  await doneGo(await txc(t('set_delay_btn'),()=>S.vlt.setTimelock(BigInt(vid),BigInt(f.hoursVal),f.dl,f.sig),txDetails({[t('set_delay_hours')]:String(f.hoursVal)})),'set',f.n);
+  const dEnd=S.vd?Number(S.vd.depositedAt)+Number(f.hoursVal)*3600:0;
+  await doneGo(await txc(t('set_delay_btn'),()=>S.vlt.setTimelock(BigInt(vid),BigInt(f.hoursVal),f.dl,f.sig),txDetails({[t('set_delay_hours')]:String(f.hoursVal),...(Number(f.hoursVal)&&S.vd?{[t('lk_row')]:tDate(dEnd>chainNow()?'lk_row_on':'lk_row_off',dEnd)}:{})})),'set',f.n);
 };
 window.dVL=async function(vid){
   const f=formOf('SetVoluntaryLock');if(!f)return;
-  const ok=await cdlg(t('set_freeze_btn'),`<div class="nc ncw">${t('set_freeze_note')}<br><br>${new Date(Number(f.lockUntil)*1000).toLocaleString()}</div>`);if(!ok)return;
+  const ok=await cdlg(t('set_freeze_btn'),`<div class="nc ncw">${t('set_freeze_note')}<br><br>${fd(f.lockUntil)}</div>`);if(!ok)return;
   await doneGo(await txc(t('set_freeze_btn'),()=>S.vlt.setVoluntaryLock(BigInt(vid),BigInt(f.lockUntil),f.dl,f.sig),false),'set',f.n);
 };
 
 /* ================================================================
    EMERGENCY MANAGER
    ================================================================ */
+/* ── Аварийный адрес может сменить любой, кто вошёл в кошелёк: ключи сейфа для этого не нужны. Страница читает адрес у нескольких узлов
+   и предупреждает о смене, которую начали не здесь. Помним два адреса: em — действующий, next — назначенный на этой странице. ── */
+const EMW={run:null,at:0,html:''};
+const emKey=u=>'av45em:'+lcA(C.CONTRACT).slice(2,10)+':'+lcA(u);
+function emMine(u){try{const o=JSON.parse(lsGet(emKey(u),'{}'));return o&&typeof o==='object'?o:{};}catch(e){return{};}}
+const emOwn=(u,o)=>lsSet(emKey(u),JSON.stringify({...emMine(u),...o}));
+function emAlarm(m,[em,to,at]){
+  if(em!==ZERO_A&&m.em&&!sameA(em,m.em)&&!sameA(em,m.next))return{kind:'done',to:em,was:ethers.isAddress(m.em)?ethers.getAddress(m.em):'',at:0};
+  return to!==ZERO_A&&!sameA(to,m.next)?{kind:'plan',to,was:em,at:Number(at)}:null;
+}
+async function emLook(){
+  const u=S.user;if(!u)return;
+  EMW.at=Date.now();
+  const got=await askAll(async p=>{const c=new ethers.Contract(C.CONTRACT,ABI,p),[em,ch]=await Promise.all([c.globalEmergency(u),c.globalEmergencyChange(u)]);return[em,ch.pending,ch.unlocksAt];});
+  if(S.user!==u||!got.length)return;                         // сеть молчит: прежнее предупреждение остаётся
+  const m=emMine(u), win=most(got);
+  const a=win?emAlarm(m,win.v):got.map(g=>emAlarm(m,g.v)).find(Boolean)||null;      // узлы разошлись — верим тревожному
+  // Запоминаем только то, что подтвердило большинство: адрес увидели впервые или сменили его сами
+  if(win&&!a&&win.v[0]!==ZERO_A&&!sameA(win.v[0],m.em))emOwn(u,sameA(win.v[0],m.next)?{em:lcA(win.v[0]),next:''}:{em:lcA(win.v[0])});
+  S.emAl=a;emBar();
+  if(a)notify('warn',t(`ew_${a.kind}_t`),t(`ew_${a.kind}`).replace('{date}',fd(a.at)),['em',lcA(u),a.kind,lcA(a.to),a.at].join(':'));
+}
+const emWatch=()=>EMW.run=EMW.run||emLook().finally(()=>{EMW.run=null;});
+function emBar(){
+  const b=$('emw'),a=S.user?S.emAl:null;if(!b)return;
+  const row=(l,x)=>`<div class="mt2">${E(l)}:<br><b class="mono" style="word-break:break-all">${E(x)}</b></div>`, plan=a&&a.kind==='plan';
+  const html=!a?'':`<div class="card mb3" style="border-color:#dc2626;background:#2a0f12;font-size:12px;line-height:1.6">
+    <div style="font-weight:800;font-size:13px">${E(t(`ew_${a.kind}_t`))}</div>
+    ${a.was?row(t(plan?'emgr_current':'ew_was'),a.was):''}${row(t('emgr_new_addr'),a.to)}
+    <div class="mt2">${E(t(`ew_${a.kind}`).replace('{date}',fd(a.at)))}</div>
+    <div class="mt1">${E(t(`ew_${a.kind}_no`).replace('{any}',t('em_any_short')).replace('{date}',fd(a.at)))}</div>
+    <div class="flex gap2 mt3" style="flex-wrap:wrap"><button class="btn btnd btnsm" onclick="emOut()">${E(t('ew_out'))}</button><button class="btn btnsm" onclick="route('em')">${E(t('nav_emergency'))}</button>${
+      plan?`<button class="btn btnsm" onclick="dCXC()">${E(t('ew_cancel'))}</button>`:''}<button class="btn btnsm" onclick="emYes()">${E(t('ew_yes'))}</button></div></div>`;
+  const h=$('hm-em');if(h&&a){h.textContent='⚠ '+t('ew_tile');h.style.color='#f87171';}
+  if(html===EMW.html)return;                                 // кнопка не меняется под пальцем
+  EMW.html=html;b.innerHTML=html;
+}
+window.emOut=async function(){
+  const vt=vaultTokens(),ks=Object.keys(vt),ids=await Promise.all(ks.map(k=>vidOf(S.user,vt[k].address).catch(()=>null))),have=ks.filter((k,i)=>ids[i]);
+  lsSet('av45ot','withdraw');
+  const now=S.vd&&ks.find(k=>sameA(vt[k].address,S.vd.token));
+  return goVault(now&&have.includes(now)?now:have.includes(S.selTok)||!have.length?S.selTok:have[0]);
+};
+window.emYes=async function(){
+  const a=S.emAl,u=S.user;if(!a||!u)return;
+  if(!await cdlg(t('ew_yes'),`<b style="word-break:break-all">${E(a.to)}</b><div class="mt2">${E(t('ew_ask'))}</div>`)||S.user!==u)return;
+  emOwn(u,a.kind==='plan'?{next:lcA(a.to)}:{em:lcA(a.to)});
+  S.emAl=null;emBar();if(S.route==='home'&&!uiBusy())route('home');
+  await emWatch().catch(()=>{});
+};
+/* Деньги уходят на аварийный адрес, а его недавно сменили не здесь: говорим об этом прямо в вопросе. */
+const emNote=()=>S.emAl&&S.emAl.kind==='done'?`<div class="nc ncd mt2">${E(t('ew_notyours').replace('{any}',t('em_any_short')))}</div>`:'';
 async function rEmgr(){
   const p=$('page'), who=S.user;
   if(!who){p.innerHTML=nwc();return;}
@@ -5369,10 +5945,15 @@ window.dPEC=async function(){
   if(!await emPlain(a))return;
   const name=t('reserve_change_title').replace(/^\S+\s/,'');
   const ok=await cdlg(name,`<b style="word-break:break-all">${E(a)}</b><br>${t('txc_note7d')}`);if(!ok)return;
+  emOwn(S.user,{next:lcA(a)});                       // назначаем сами: об этом адресе не предупреждаем
   await doneGo(await txc(name,()=>S.vlt.proposeGlobalEmergencyChange(a),false),'emgr',n);
 };
 window.dCEC=async function(){
-  const n=ROUTE_N, ok=await cdlg(t('btn_confirm'),t('reserve_confirm_q'));if(!ok)return;
+  const n=ROUTE_N, who=S.user;
+  let ch;try{ch=await readV(c=>c.globalEmergencyChange(who));}catch(e){toast(perr(e),'warning',7000);return;}
+  if(ch.pending===ZERO_A){toast(t('ew_none'),'info',7000);route('emgr');return;}
+  const ok=await cdlg(t('emgr_change_title'),`<div>${t('reserve_confirm_q')}</div><div class="mt2"><b style="word-break:break-all">${E(ch.pending)}</b></div>`);if(!ok)return;
+  emOwn(who,{next:lcA(ch.pending)});
   await doneGo(await txc(t('emgr_change_title'),()=>S.vlt.confirmGlobalEmergencyChange(),false),'emgr',n);
 };
 window.dCXC=async function(){
@@ -5408,7 +5989,8 @@ async function rCreator(){
   ]);
 
   // 3. По каждому supported токену — все его пулы + заявки
-  const now=Math.floor(Date.now()/1000);
+  await netClock().catch(()=>{});
+  const now=chainNow();
   const rows=await Promise.all(supKeys.map(async k=>{
     const t=allTokens()[k]; const addr=t.address;
     const [cf,sr,rp,cwTo,cwAmt,cwUn,rwTo,rwAmt,rwUn]=await Promise.all([
@@ -5591,7 +6173,7 @@ async function rCreator(){
     if(S.route !== 'creator' || !document.querySelector('#page .ptbl')){
       clearInterval(window.__crCdTimer); window.__crCdTimer=null; return;
     }
-    const t=Math.floor(Date.now()/1000);
+    const t=chainNow();
     document.querySelectorAll('[data-cd]').forEach(el=>{
       const un=Number(el.getAttribute('data-cd'));
       const left=un-t;
@@ -5615,30 +6197,38 @@ window.prT=function(id){
   r.classList.toggle('open');
 };
 // Заявка по токену из таблицы
+/* Что записано в заявке на вывод: показываем перед подтверждением */
+async function crReq(kind,k){
+  const tk=allTokens()[k], a=tk.address, cf=kind==='cf';
+  const [to,amt]=await Promise.all([readV(c=>cf?c.creatorWithdrawalTo(a):c.reserveWithdrawalTo(a)),readV(c=>cf?c.creatorWithdrawalAmount(a):c.reserveWithdrawalAmount(a))]).catch(()=>[]);
+  return txDetails({'Токен':k,'Адрес токена':a,'Сумма':to?fu(amt,tk.decimals)+' '+k:'','Кому':to||''});
+}
 window.dRCFT=async function(k){
-  const t=allTokens()[k]; if(!t)return;
+  const tk=allTokens()[k]; if(!tk)return;
   const to=($(`cfa_${k}`)?.value||'').trim();
   const v =($(`cfv_${k}`)?.value||'').trim();
   if(!ethers.isAddress(to)){toast(t('t_bad_addr'),'warning');return;}
   if(!v){toast(t('t_need_amt'),'warning');return;}
-  let wei; try{wei=ethers.parseUnits(v,t.decimals);}catch{toast(t('t_bad_amt'),'warning');return;}
-  const rc=await txc(`Заявка комиссий ${k}`, ()=>S.vlt.requestCreatorWithdraw(t.address,to,wei));
+  let wei; try{wei=ethers.parseUnits(v,tk.decimals);}catch{toast(t('t_bad_amt'),'warning');return;}
+  const rc=await txc(`Заявка комиссий ${k}`, ()=>S.vlt.requestCreatorWithdraw(tk.address,to,wei),
+    txDetails({'Токен':k,'Адрес токена':tk.address,'Сумма':fu(wei,tk.decimals)+' '+k,'Кому':ethers.getAddress(to),'Забрать можно':'через 7 дней'}));
   if(rc) route('creator');
 };
 window.dRRVT=async function(k){
-  const t=allTokens()[k]; if(!t)return;
+  const tk=allTokens()[k]; if(!tk)return;
   const to=($(`rva_${k}`)?.value||'').trim();
   const v =($(`rvv_${k}`)?.value||'').trim();
   if(!ethers.isAddress(to)){toast(t('t_bad_addr'),'warning');return;}
   if(!v){toast(t('t_need_amt'),'warning');return;}
-  let wei; try{wei=ethers.parseUnits(v,t.decimals);}catch{toast(t('t_bad_amt'),'warning');return;}
-  const rc=await txc(`Заявка резерва ${k}`, ()=>S.vlt.requestReserveWithdraw(t.address,to,wei));
+  let wei; try{wei=ethers.parseUnits(v,tk.decimals);}catch{toast(t('t_bad_amt'),'warning');return;}
+  const rc=await txc(`Заявка резерва ${k}`, ()=>S.vlt.requestReserveWithdraw(tk.address,to,wei),
+    txDetails({'Токен':k,'Адрес токена':tk.address,'Сумма':fu(wei,tk.decimals)+' '+k,'Кому':ethers.getAddress(to),'Забрать можно':'через 7 дней'}));
   if(rc) route('creator');
 };
 window.dW1=async function(kind,k){
   const t=allTokens()[k]; if(!t)return;
   const fn = kind==='cf' ? ()=>S.vlt.withdrawCreatorFees(t.address) : ()=>S.vlt.withdrawStrategicReserve(t.address);
-  const rc=await txc(`Забрать ${kind==='cf'?'комиссии':'резерв'} ${k}`, fn);
+  const rc=await txc(`Забрать ${kind==='cf'?'комиссии':'резерв'} ${k}`, fn, await crReq(kind,k));
   if(rc) route('creator');
 };
 window.dX1=async function(kind,k){
@@ -5646,7 +6236,7 @@ window.dX1=async function(kind,k){
   const ok=await cdlg('Отменить заявку?',`Заявка ${kind==='cf'?'комиссий':'резерва'} по ${k} будет отменена.`);
   if(!ok)return;
   const fn = kind==='cf' ? ()=>S.vlt.cancelCreatorWithdraw(t.address) : ()=>S.vlt.cancelReserveWithdraw(t.address);
-  const rc=await txc('Отмена заявки', fn);
+  const rc=await txc('Отмена заявки', fn, await crReq(kind,k));
   if(rc) route('creator');
 };
 window.dWAll=async function(){
@@ -5660,13 +6250,13 @@ window.dWAll=async function(){
         S.vlt.creatorWithdrawalUnlock(t.address).catch(()=>0n),
         S.vlt.reserveWithdrawalUnlock(t.address).catch(()=>0n),
       ]);
-      const now=Math.floor(Date.now()/1000);
+      const now=chainNow();
       if(Number(cwUn)>0 && now>=Number(cwUn)){
-        const rc=await txc(`Забрать комиссии ${k}`, ()=>S.vlt.withdrawCreatorFees(t.address));
+        const rc=await txc(`Забрать комиссии ${k}`, ()=>S.vlt.withdrawCreatorFees(t.address), await crReq('cf',k));
         if(rc)ok++;else err++;
       }
       if(Number(rwUn)>0 && now>=Number(rwUn)){
-        const rc=await txc(`Забрать резерв ${k}`, ()=>S.vlt.withdrawStrategicReserve(t.address));
+        const rc=await txc(`Забрать резерв ${k}`, ()=>S.vlt.withdrawStrategicReserve(t.address), await crReq('rv',k));
         if(rc)ok++;else err++;
       }
     }catch(e){err++;}
@@ -5679,18 +6269,19 @@ window.crChg=function(k){CR_TOK=k;route('creator');};
 function crTokObj(){return TOKENS[CR_TOK]||TOKENS.ANCR;}
 window.dAddReg=async function(k){
   const ctk=allTokens()[k];if(!ctk)return;
-  const rc=await txc(`Add ${k}`,()=>S.vlt.addSupportedToken(ctk.address));
+  const rc=await txc(`Add ${k}`,()=>S.vlt.addSupportedToken(ctk.address),txDetails({'Токен':k,'Адрес':ctk.address}));
   if(rc){ await syncChainTokens(true); route('creator'); }
 };
 window.dATk=async function(){
   const a=($('ctk')?.value||'').trim();
   if(!ethers.isAddress(a)){toast(t('t_bad_address'),'warning');return;}
+  let sym='',d=0;
   try{
     const e=new ethers.Contract(a,ERC20,S.prov);
-    const d=Number(await e.decimals());
+    d=Number(await e.decimals());sym=String(await e.symbol().catch(()=>'')).slice(0,40);
     if(d<6||d>18){toast(`${d} decimals — поддерживаются токены с 6–18 знаками`,'warning',6000);return;}
   }catch{toast(t('t_bad_address'),'warning');return;}
-  const rc=await txc('Add token',()=>S.vlt.addSupportedToken(a));
+  const rc=await txc('Add token',()=>S.vlt.addSupportedToken(a),txDetails({'Токен':sym||'без названия','Адрес':ethers.getAddress(a),'Знаков после запятой':d}));
   if(rc){
     // Запоминаем сразу: так токен найдётся даже если RPC не отдаст логи
     try{
@@ -5706,14 +6297,14 @@ window.dRTk=async function(){
   if(!ethers.isAddress(a)){toast(t('t_bad_address'),'warning');return;}
   if(a.toLowerCase()===C.ANCR.toLowerCase()){toast('ANCR',('warning'));return;}
   const ok=await cdlg(t('btn_remove'),t('btn_confirm')+'?');if(!ok)return;
-  const rc=await txc('Remove token',()=>S.vlt.removeSupportedToken(a));
+  const rc=await txc('Remove token',()=>S.vlt.removeSupportedToken(a),txDetails({'Токен':(tokByAddr(a)||{}).symbol||'','Адрес':ethers.getAddress(a),'Что изменится':'Новый сейф в этом токене открыть будет нельзя. Открытые сейфы работают как прежде.'}));
   if(rc){ await syncChainTokens(true); route('creator'); }
 };
 window.dSWB=async function(){
   const a=($('wba')?.value||'').trim(),m=parseInt($('wbm2')?.value||'0');
   let w;try{w=ethers.parseUnits(a||'0',18);}catch{toast(t('t_bad_amount'),'warning');return;}
   const ok=await cdlg('Welcome Bonus',`${tr(fu(w))} ANCR · ${m}`);if(!ok)return;
-  await txc('Set Welcome Bonus',()=>S.vlt.setWelcomeBonus(w,BigInt(m)));
+  await txc('Set Welcome Bonus',()=>S.vlt.setWelcomeBonus(w,BigInt(m)),txDetails({'Размер бонуса':fu(w)+' ANCR','Выдач не больше':m}));
 };
 window.dRCF=async function(){
   const to=($('cfa')?.value||'').trim(),a=($('cfv')?.value||'').trim();const ctk=crTokObj();
@@ -5731,7 +6322,7 @@ window.dRRV=async function(){
 };
 window.dXRV=async function(){const ctk=crTokObj();await txc('Cancel Reserve Withdraw',()=>S.vlt.cancelReserveWithdraw(ctk.address));};
 window.dWRV=async function(){const ctk=crTokObj();const ok=await cdlg(t('btn_confirm'),'?');if(!ok)return;await txc('Withdraw Reserve',()=>S.vlt.withdrawStrategicReserve(ctk.address));};
-window.dUP=async function(){const ok=await cdlg('Снять паузу','Продолжить?');if(!ok)return;const rc=await txc('Unpause',()=>S.vlt.unpause());if(rc){S.paused=false;await refreshIB();}};
+window.dUP=async function(){const ok=await cdlg('Снять паузу','Продолжить?');if(!ok)return;const rc=await txc('Unpause',()=>S.vlt.unpause(),txDetails({'Что изменится':'Снова можно открывать, пополнять и передавать сейфы'}));if(rc){S.paused=false;await refreshIB();route('creator');}};
 window.dTC=async function(){
   const a=($('nca')?.value||'').trim();
   if(!ethers.isAddress(a)){toast(t('t_bad_addr'),'warning');return;}
@@ -5769,6 +6360,13 @@ window.dTG=async function(){
             txDetails({'Операция':'Передача роли Guardian','Новый Guardian':a,'Кулдаун':'2 дня','Приём':'получателем вручную'}));
   await loadRoles().catch(()=>{});
 };
+window.dCGT=async function(){
+  const ok=await cdlg('Отменить передачу Guardian','Заявка будет снята, роль останется у нынешнего Guardian. Отсчёт 2 дней обнулится.');
+  if(!ok)return;
+  await txc('Cancel Guardianship Transfer',()=>S.vlt.cancelGuardianshipTransfer(),
+            txDetails({'Операция':'Отмена передачи роли Guardian'}));
+  await loadRoles().catch(()=>{});
+};
 window.dAC=async function(){
   await txc('Accept Creatorship',()=>S.vlt.acceptCreatorship(),
             txDetails({'Операция':'Принять роль Creator','Адрес':S.user||'—'}));
@@ -5788,15 +6386,15 @@ const FAQ_GROUPS = [
     },
     {
       q:{ru:'Чем это отличается от обычного кошелька?',en:'How is this different from a regular wallet?',zh:'这与普通钱包有什么不同？'},
-      a:{ru:'В обычном кошельке всё держится на одной секретной фразе: узнал её посторонний — забрал всё. Здесь деньги лежат отдельным слоем: чтобы их вывести, кроме кошелька нужна подпись ключа, который вы храните отдельно и не используете каждый день.',
-         en:'In an ordinary wallet everything rests on one secret phrase: once a stranger learns it, everything is gone. Here the money sits in a separate layer: besides the wallet, a withdrawal needs the signature of a key you keep apart and do not use every day.',
-         zh:'普通钱包的一切都依赖一句助记词：外人一旦知道，资产就全没了。在这里，资金存放在独立的一层：除了钱包之外，提款还需要您单独保管、日常不使用的密钥签名。'}
+      a:{ru:'В обычном кошельке всё держится на одной секретной фразе: узнал её посторонний — забрал всё. Здесь деньги лежат отдельным слоем: чтобы их вывести, кроме кошелька нужна подпись ключа, который вы храните отдельно и не используете каждый день. Ключ возьмите от другой секретной фразы: у счетов одного кошелька фраза общая.',
+         en:'In an ordinary wallet everything rests on one secret phrase: once a stranger learns it, everything is gone. Here the money sits in a separate layer: besides the wallet, a withdrawal needs the signature of a key you keep apart and do not use every day. Take the key from another secret phrase: accounts of one wallet share the same phrase.',
+         zh:'普通钱包的一切都依赖一句助记词：外人一旦知道，资产就全没了。在这里，资金存放在独立的一层：除了钱包之外，提款还需要您单独保管、日常不使用的密钥签名。请使用另一组助记词的密钥：同一钱包中的账户共用一组助记词。'}
     },
     {
       q:{ru:'Сколько нужно денег, чтобы начать?',en:'How much do I need to start?',zh:'开始需要多少资金？'},
-      a:{ru:'Минимальный вклад в сейф — 0.01 токена. Плюс небольшая сумма ETH на комиссию сети за каждую операцию — она уходит не сервису, а самой сети Ethereum.',
-         en:'The minimum deposit into a vault is 0.01 token. Plus a small amount of ETH to cover the network fee for each operation — that fee goes to the Ethereum network itself, not to the service.',
-         zh:'存入保险库的最低金额为 0.01 个代币，另需少量 ETH 支付每笔操作的网络费用——该费用支付给以太坊网络本身，而非本服务。'}
+      a:{ru:'В сейф кладут от 0.0103 токена: после комиссии за вклад в нём должно остаться не меньше 0.01. Плюс небольшая сумма ETH на комиссию сети за каждую операцию — она уходит не сервису, а самой сети Ethereum.',
+         en:'Put at least 0.0103 of a token into a vault: after the deposit fee no less than 0.01 must stay in it. Plus a small amount of ETH to cover the network fee for each operation — that fee goes to the Ethereum network itself, not to the service.',
+         zh:'存入保险库的数量至少为 0.0103 个代币：扣除存款手续费后，库内不得少于 0.01。另需少量 ETH 支付每笔操作的网络费用——该费用支付给以太坊网络本身，而非本服务。'}
     },
     {
       q:{ru:'Какие монеты можно хранить?',en:'Which coins can I store?',zh:'可以存放哪些代币？'},
@@ -5861,9 +6459,9 @@ const FAQ_GROUPS = [
     },
     {
       q:{ru:'Украли доступ к моему кошельку. Деньги в сейфе в опасности?',en:'Someone stole access to my wallet. Is the money in the vault at risk?',zh:'有人盗取了我的钱包访问权限，保险库里的钱有危险吗？'},
-      a:{ru:'Сразу забрать их вор не может: для обычного вывода нужна подпись отдельного ключа, а «Мгновенный вывод» отправляет деньги только на ваш аварийный адрес. Но откладывать нельзя. Из украденного кошелька можно подать заявку на смену аварийного адреса, и через 7 дней она вступит в силу. Спокойно создайте новый кошелёк на чистом устройстве и выведите на него деньги обычным выводом, комиссия 0.5%. На старый кошелёк ничего не отправляйте.',
-         en:'The thief cannot take it right away: the normal withdrawal needs the signature of a separate key, and “Instant withdrawal” sends money only to your emergency address. But do not put it off. From a stolen wallet one can request a change of the emergency address, and it takes effect after 7 days. Calmly create a new wallet on a clean device and move the money there with the normal withdrawal, the fee is 0.5%. Send nothing to the old wallet.',
-         zh:'小偷无法立即取走：常规提款需要独立密钥的签名，“即时提款”只会把资金转到您的紧急地址。但请不要拖延。利用被盗的钱包可以申请更改紧急地址，7 天后生效。请冷静地在干净的设备上创建新钱包，并用常规提款把资金转到新钱包，手续费 0.5%。不要向旧钱包转入任何资金。'}
+      a:{ru:'Сразу забрать их вор не может: для обычного вывода нужна подпись отдельного ключа, а «Мгновенный вывод» отправляет деньги только на ваш аварийный адрес. Но откладывать нельзя. Из украденного кошелька можно подать заявку на смену аварийного адреса, и через 7 дней она вступит в силу. Спокойно создайте новый кошелёк на чистом устройстве и выведите на него деньги обычным выводом, комиссия 0.5%. На старый кошелёк ничего не отправляйте, кроме небольшой суммы ETH, если её там нет: из неё сеть возьмёт плату за вывод. Отправьте её перед самым выводом, иначе вор может забрать её первым. И не ждите: вор может нажать «Мгновенный вывод», деньги придут на ваш аварийный адрес, но 20% пропадёт.',
+         en:'The thief cannot take it right away: the normal withdrawal needs the signature of a separate key, and “Instant withdrawal” sends money only to your emergency address. But do not put it off. From a stolen wallet one can request a change of the emergency address, and it takes effect after 7 days. Calmly create a new wallet on a clean device and move the money there with the normal withdrawal, the fee is 0.5%. Send nothing to the old wallet except a small amount of ETH if there is none: the network takes the withdrawal cost from it. Send it right before the withdrawal, otherwise the thief may take it first. And do not wait: the thief can press “Instant withdrawal”, the money will come to your emergency address, but 20% will be lost.',
+         zh:'小偷无法立即取走：常规提款需要独立密钥的签名，“即时提款”只会把资金转到您的紧急地址。但请不要拖延。利用被盗的钱包可以申请更改紧急地址，7 天后生效。请冷静地在干净的设备上创建新钱包，并用常规提款把资金转到新钱包，手续费 0.5%。不要向旧钱包转入任何资金，除非其中没有 ETH：此时只转入少量 ETH，用于支付提款的网络费用。请在提款前一刻再转入，否则可能被小偷先取走。也不要等待：小偷可能点击“即时提款”，资金会到您的紧急地址，但会损失 20%。'}
     },
     {
       q:{ru:'Где хранить ключи и секретные фразы?',en:'Where should I keep keys and secret phrases?',zh:'密钥和助记词该如何保管？'},
@@ -5909,9 +6507,9 @@ const FAQ_GROUPS = [
     },
     {
       q:{ru:'Чем отличаются быстрая и расширенная передача?',en:'What is the difference between quick and advanced transfer?',zh:'快速转移和高级转移有什么区别？'},
-      a:{ru:'Быстрая — если получатель тоже пользуется этим приложением. Вы отправляете запрос, у него появляется уведомление, он нажимает «Принять» — и всё. Расширенная нужна, когда получатель сидит в другом кошельке: тогда вы обмениваетесь подписями вручную через мессенджер, а транзакцию отправляете вы сами. Результат одинаковый, отличается только способ договориться.',
-         en:'Quick works when the recipient also uses this app. You send a request, they get a notification, they press Accept — done. Advanced is for when the recipient uses a different wallet: you exchange signatures by hand through a messenger and you send the transaction yourself. The result is the same, only the way you agree differs.',
-         zh:'如果接收方也使用本应用，就用快速转移。您发送请求，对方收到通知，点击「接收」即可。若接收方使用其他钱包，则需要高级转移：双方通过聊天工具手动交换签名，再由您发送交易。结果相同，只是达成一致的方式不同。'}
+      a:{ru:'Быстрая: вы отправляете запрос, получатель видит его на этой же странице и нажимает «Принять». На это ему нужно немного ETH, а сейф до ответа удерживается. Расширенная: вы обмениваетесь подписями в переписке, а транзакцию отправляете вы сами. Получатель только подписывает, сейф до последнего шага не удерживается, но уложиться надо за 12 часов. В обоих случаях получатель заранее задаёт свой аварийный адрес. Результат одинаковый.',
+         en:'Quick: you send a request, the recipient sees it on this same page and presses “Accept”. They need a little ETH for that, and the vault is held until they reply. Advanced: you exchange signatures in a chat, and you send the transaction yourself. The recipient only signs, and the vault is not held until the last step, but it all must be done within 12 hours. In both cases the recipient sets their own emergency address first. The result is the same.',
+         zh:'快速：您发送请求，接收方在本页面看到后点击“接受”。为此对方需要少量 ETH，且在回应之前保险库处于锁定状态。高级：双方通过聊天交换签名，由您自己发送交易。接收方只需签名，保险库在最后一步之前不会被锁定，但须在 12 小时内完成。两种方式都要求接收方事先设置自己的紧急地址。结果相同。'}
     },
     {
       q:{ru:'Что нужно спросить у получателя перед передачей?',en:'What should I ask the recipient before transferring?',zh:'转移前需要向接收方索取什么？'},
@@ -5927,9 +6525,9 @@ const FAQ_GROUPS = [
     },
     {
       q:{ru:'Пока идёт передача, я могу пользоваться сейфом?',en:'Can I use the vault while a transfer is pending?',zh:'转移进行期间我还能使用保险库吗？'},
-      a:{ru:'Нет. С момента отправки запроса сейф удерживается — ни пополнить, ни вывести. Так сделано, чтобы получатель принял ровно ту сумму, которую видел. Как только вы отзовёте запрос или он истечёт, сейф снова станет обычным.',
-         en:'No. From the moment you send the request the vault is held — no deposits, no withdrawals. This is so the recipient accepts exactly the amount they were shown. As soon as you cancel the request or it expires, the vault becomes normal again.',
-         zh:'不能。自发送请求起，保险库处于锁定状态 — 既不能存入也不能提取。这样可确保接收方收到的正是其看到的金额。一旦您撤回请求或请求过期，保险库即恢复正常。'}
+      a:{ru:'Нет. С момента отправки запроса сейф удерживается — ни пополнить, ни вывести. Так сделано, чтобы получатель принял ровно ту сумму, которую видел. Отзовите запрос, и сейф сразу станет обычным. Если получатель не ответил за 48 часов, запрос истекает, но сам сейф не освобождается: откройте «Исходящие переводы» и нажмите «Вернуть себе». Деньги всё это время на месте.',
+         en:'No. From the moment you send the request the vault is held — no deposits, no withdrawals. This is so the recipient accepts exactly the amount they were shown. Cancel the request and the vault becomes normal at once. If the recipient does not reply within 48 hours, the request expires, but the vault is not released by itself: open “Outgoing transfers” and press “Reclaim”. Your money stays in place all this time.',
+         zh:'不能。自发送请求起，保险库处于锁定状态 — 既不能存入也不能提取。这样可确保接收方收到的正是其看到的金额。撤回请求后，保险库立即恢复正常。如果接收方 48 小时内未回应，请求会过期，但保险库不会自动解除锁定：请打开“发出的转移”并点击“取回”。期间资金始终安全无恙。'}
     },
     {
       q:{ru:'Мне передают сейф. Что я должен сделать?',en:'Someone is transferring a vault to me. What do I do?',zh:'有人向我转移保险库，我该怎么做？'},
@@ -5992,9 +6590,9 @@ const FAQ_GROUPS = [
   {id:'usage', t:{ru:'⚙ Как пользоваться',en:'⚙ How to use it',zh:'⚙ 使用方法'}, items:[
     {
       q:{ru:'Как открыть первый сейф — по шагам',en:'Opening your first vault — step by step',zh:'开设第一个保险库——分步说明'},
-      a:{ru:'Шаг первый: подключите кошелёк. Второй: задайте аварийный адрес — без него сейф не откроется, укажите холодный кошелёк, к которому у вас точно есть доступ. Третий: заготовьте два новых адреса — они станут основным и запасным ключом; ни один не должен совпадать с кошельком или аварийным адресом. Четвёртый: выберите токен и уровень. Пятый: укажите сумму, не меньше 0.01. Шестой: подтвердите операцию в кошельке и дождитесь, пока она пройдёт в сети. Сейф появится на главной странице.',
-         en:'Step one: connect your wallet. Two: set the emergency address — a vault will not open without it, so point it at a cold wallet you are certain you can reach. Three: prepare two fresh addresses — they become your main and backup keys; neither may match your wallet or the emergency address. Four: pick a token and a level. Five: enter an amount, at least 0.01. Six: confirm in your wallet and wait for the network to process it. The vault then appears on the main page.',
-         zh:'第一步：连接钱包。第二步：设置紧急地址——没有它无法开设保险库，请指向您确定能访问的冷钱包。第三步：准备两个新地址——它们将成为主密钥和备用密钥；两者都不得与钱包或紧急地址相同。第四步：选择代币和等级。第五步：输入金额，不少于 0.01。第六步：在钱包中确认并等待网络处理。保险库随后会出现在主页上。'}
+      a:{ru:'Шаг первый: подключите кошелёк. Второй: задайте аварийный адрес — без него сейф не откроется, укажите холодный кошелёк, к которому у вас точно есть доступ. Третий: заготовьте два новых адреса, лучше от другой секретной фразы или аппаратного кошелька. Они станут основным и запасным ключом; ни один не должен совпадать с кошельком или аварийным адресом. Четвёртый: выберите токен и уровень. Пятый: укажите сумму, от 0.0103. Шестой: подтвердите операцию в кошельке и дождитесь, пока она пройдёт в сети. Сейф появится на главной странице.',
+         en:'Step one: connect your wallet. Two: set the emergency address — a vault will not open without it, so point it at a cold wallet you are certain you can reach. Three: prepare two fresh addresses, preferably from another secret phrase or a hardware wallet. They become your main and backup keys; neither may match your wallet or the emergency address. Four: pick a token and a level. Five: enter an amount, at least 0.0103. Six: confirm in your wallet and wait for the network to process it. The vault then appears on the main page.',
+         zh:'第一步：连接钱包。第二步：设置紧急地址——没有它无法开设保险库，请指向您确定能访问的冷钱包。第三步：准备两个新地址，最好来自另一组助记词或硬件钱包——它们将成为主密钥和备用密钥；两者都不得与钱包或紧急地址相同。第四步：选择代币和等级。第五步：输入金额，不少于 0.0103。第六步：在钱包中确认并等待网络处理。保险库随后会出现在主页上。'}
     },
     {
       q:{ru:'Как добавить денег в уже открытый сейф?',en:'How do I add money to a vault I already have?',zh:'如何向已开设的保险库追加资金？'},
@@ -6083,12 +6681,16 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 async function rGuardian(){
   const p=$('page');
   if(!S.user||!S.isGd){p.innerHTML=`<div class="card"><div class="nc ncd">${S.lang==='ru'?'Только для Guardian.':S.lang==='zh'?'仅限守护者。':'Guardian only.'}</div></div>`;return;}
-  const pau=await S.vlt.paused().catch(()=>false);
+  const who=S.user;
+  const [pau,at]=await Promise.all([readV(c=>c.paused()).catch(()=>null),readV(c=>c.pauseTimestamp()).catch(()=>0n),netClock().catch(()=>{})]);
+  if(S.user!==who||S.route!=='guardian')return;
+  const on=Number(at), due=on>0&&chainNow()>=on;
   p.innerHTML=`
     <div style="max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:10px">
       <div class="card" style="border-color:rgba(91,163,201,.4)">
         <div class="ch"><div class="ct">${t('guardian_title')}</div></div>
-        <div class="st mb3"><div class="stl">${t('ib_status')}</div><div class="stv ${pau?'w':'ok'}">${pau?t('status_paused'):t('status_active')}</div></div>
+        <div class="st mb3"><div class="stl">${t('ib_status')}</div><div class="stv ${pau?'w':pau===null?'':'ok'}">${pau===null?'—':pau?t('status_paused'):t('status_active')}</div></div>
+        ${on?`<div class="nc ${due?'ncw':'nci'} mb3" id="gd-req">${E(t(due?'gd_due':'gd_wait').replace('{d}',fd(on)))}</div>`:''}
         <div class="nc ncw mb3">${t('guardian_note')}</div>
         <div class="g2">
           <button class="btn btnsm" onclick="dRP()">${t('guardian_req_pause')}</button>
@@ -6103,10 +6705,10 @@ async function rGuardian(){
       </div>
     </div>`;
 }
-window.dRP=async function(){const ok=await cdlg(t('guardian_req_pause'),t('guardian_note'));if(!ok)return;await txc('Request Pause',()=>S.vlt.requestPause());};
-window.dEP=async function(){const ok=await cdlg(t('guardian_emerg_pause'),t('em_panic_confirm'));if(!ok)return;const rc=await txc('Emergency Pause',()=>S.vlt.emergencyPause());if(rc){S.paused=true;await refreshIB();}};
-window.dCP=async function(){await txc('Cancel Pause',()=>S.vlt.cancelPauseRequest());};
-window.dExP=async function(){const ok=await cdlg(t('guardian_exec_pause'),t('btn_confirm'));if(!ok)return;const rc=await txc('Execute Pause',()=>S.vlt.executePause());if(rc){S.paused=true;await refreshIB();}};
+window.dRP=async function(){const n=ROUTE_N,ok=await cdlg(t('guardian_req_pause'),t('guardian_note'));if(!ok)return;await doneGo(await txc('Request Pause',()=>S.vlt.requestPause(),txDetails({[t('gd_do')]:t('gd_do_req')})),'guardian',n);};
+window.dEP=async function(){const n=ROUTE_N,ok=await cdlg(t('guardian_emerg_pause'),t('guardian_note'));if(!ok)return;const rc=await txc('Emergency Pause',()=>S.vlt.emergencyPause(),txDetails({[t('gd_do')]:t('gd_do_on')}));if(rc)S.paused=true;await doneGo(rc,'guardian',n);};
+window.dCP=async function(){const n=ROUTE_N;await doneGo(await txc('Cancel Pause',()=>S.vlt.cancelPauseRequest(),txDetails({[t('gd_do')]:t('gd_do_off')})),'guardian',n);};
+window.dExP=async function(){const n=ROUTE_N,ok=await cdlg(t('guardian_exec_pause'),t('guardian_note'));if(!ok)return;const rc=await txc('Execute Pause',()=>S.vlt.executePause(),txDetails({[t('gd_do')]:t('gd_do_on')}));if(rc)S.paused=true;await doneGo(rc,'guardian',n);};
 window.dAG=async function(){
   await txc('Accept Guardianship',()=>S.vlt.acceptGuardianship(),
             txDetails({'Операция':'Принять роль Guardian','Адрес':S.user||'—'}));
@@ -6121,7 +6723,7 @@ function nvc(){return `<div class="card" style="max-width:380px;margin:40px auto
 /* Сейф, открытый в разделе. Все три ответа с одного узла, чтобы не смешать разное время. */
 async function ldV(vid=S.vid){
   const who=S.user;
-  const[co,ti,au]=await readV(c=>Promise.all([c.getVaultCore(who,vid),c.getVaultTimings(who,vid),c.getVaultAuth(who,vid)]));
+  const[[co,ti,au]]=await Promise.all([readV(c=>Promise.all([c.getVaultCore(who,vid),c.getVaultTimings(who,vid),c.getVaultAuth(who,vid)])),within(netClock(),1500).catch(()=>{})]);
   const tm=tokByAddr(co[1])||await readTokenMeta(co[1]);
   if(!tm)throw netDown();                                 // без числа знаков суммы были бы неверны
   keyNote(who,au[1],au[2]);
@@ -6169,7 +6771,16 @@ function loadEthersLocal(){
   });
 }
 
+/* Чужой сайт мог бы вставить пульт в рамку и подложить под щелчки свою картинку: в рамке не работаем */
+const FRAMED=(()=>{try{return window.top!==window.self;}catch(e){return true;}})();
 async function boot(){
+  if(FRAMED){
+    const d=document.createElement('div');
+    d.style.cssText='position:fixed;inset:0;background:#0b1020;color:#e2e8f0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:14px;line-height:1.6';
+    d.innerHTML=`<div style="max-width:420px">${E(t('frame_t'))}</div><a class="btn btng" href="${E(location.href)}" target="_blank" rel="noopener noreferrer">${E(t('frame_go'))}</a>`;
+    document.body.replaceChildren(d);window.__up=true;
+    return;
+  }
   if(typeof ethers==='undefined'){
     try{ await loadEthersLocal(); }catch(e){ /* сообщим ниже */ }
   }
@@ -6215,7 +6826,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 /* Открыто окно или заставка, а кнопку под ними нажали ещё раз (Enter: выделение остаётся на ней) — вторую такую же операцию не начинаем. */
 const under=()=>{const b=window.event&&window.event.target,L=[...document.querySelectorAll('.mbg.show,#lov.show')];return L.length>0&&!!b&&b.nodeType===1&&!L.some(w=>w.contains(b));};
 /* Все кнопки операций: видно, что нажатие принято; второй щелчок, пока идёт сверка, ничего не запускает. */
-for(const n of 'doApr doOpen dDA dDep dWd dTr dInitTr dPanic dEC dRS dEA dRK dTL dVL dSE dPEC dCEC dCXC dErc signOp trSignAccept trAccept trReject trCancel trReclaim dRCFT dRRVT dW1 dX1 dWAll dAddReg dATk dRTk dSWB dRCF dXCF dWCF dRRV dXRV dWRV dUP dTC dCCT dTG dAC dRP dEP dCP dExP dAG'.split(' ')){const f=window[n];window[n]=(...a)=>under()?undefined:LOOK&&Date.now()-LOOK.at<20000?lookAgain():seen(()=>f(...a));}
+for(const n of 'doApr doOpen dDA dDep dWd dTr dInitTr dPanic dEC dRS dEA dRK dTL dVL dSE dPEC dCEC dCXC dErc signOp trParseHandoff trSignAccept trAccept trReject trCancel trReclaim dRCFT dRRVT dW1 dX1 dWAll dAddReg dATk dRTk dSWB dRCF dXCF dWCF dRRV dXRV dWRV dUP dTC dCCT dTG dCGT dAC dRP dEP dCP dExP dAG'.split(' ')){const f=window[n];window[n]=(...a)=>under()?undefined:LOOK&&Date.now()-LOOK.at<20000?lookAgain():seen(()=>f(...a));}
 </script>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
@@ -6583,9 +7194,13 @@ function payRows(v,amount,bps,lblOut,lblIn){
 }
 const payBox=rows=>`<div style="background:#0f1318;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:12px;line-height:1.8;color:#94a3b8">${txDetails(rows)}</div>`;
 // Экстренные пути забирают весь сейф и закрывают его
+/* Обычный вывод открыт — в вопросе экстренного показываем, сколько пришло бы им. */
+const cheaper=v=>v.status===0&&!shutTo(v)?`<div class="mt2">${E(t('em_cheaper').replace('{x}',tr(fu(v.amount-v.amount*50n/10000n,v.dec),8)+' '+v.sym))}</div>`:'';
+const emNormal=v=>v.status!==0?'':shutTo(v)?`<div class="nc nci">${tDate('em_normal_shut',shutTo(v))}</div>`
+  :`<div class="nc nci">${t('em_normal')}<br><button class="btn btng btnsm mt2" onclick="emOut()">${t('em_normal_btn')}</button></div>`;
 function payAll(bps,to){
   const v=S.vd;if(!v)return'';
-  return payBox({...payRows(v,v.amount,bps,'em_invault','pay_in'),[t('lbl_where')]:to||L3('ваш аварийный адрес','your emergency address','您的紧急地址')})+`<div>${t('pay_close')}</div>`;
+  return payBox({...payRows(v,v.amount,bps,'em_invault','pay_in'),[t('lbl_where')]:to||L3('ваш аварийный адрес','your emergency address','您的紧急地址')})+`<div>${t('pay_close')}</div>`+cheaper(v);
 }
 function txDetails(obj) {
   // Всё экранируется здесь: адреса, суммы, имена токенов — ничего не попадает в страницу как разметка.
