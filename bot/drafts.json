@@ -1,21 +1,5 @@
 [
   {
-    "source": "CoinDesk",
-    "title": "The $6.3 billion Binance hack paradox: Centralization made the hack possible, but also saved $3 billion",
-    "link": "https://www.coindesk.com/business/2026/10/31/the-usd6-3-billion-binance-hack-paradox-centralization-made-the-hack-possible-but-also-saved-usd3-billion",
-    "date": "Sat, 31 Oct 2026 12:00:00 +0000",
-    "collected": "2026-11-01",
-    "used": false
-  },
-  {
-    "source": "Cointelegraph",
-    "title": "Binance says phase one of withdrawals opens after $6.3B hack",
-    "link": "https://cointelegraph.com/news/binance-says-phase-one-of-withdrawals-opens-after-63b-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "date": "Sun, 01 Nov 2026 09:41:08 +0000",
-    "collected": "2026-11-01",
-    "used": false
-  },
-  {
     "source": "Cointelegraph",
     "title": "FBI blames North Korea for record $6.3B Binance hack",
     "link": "https://cointelegraph.com/news/fbi-blames-north-korea-for-record-63b-binance-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -1597,6 +1581,22 @@
     "link": "https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "date": "Mon, 28 Dec 2026 06:33:01 +0000",
     "collected": "2026-12-28",
+    "used": false
+  },
+  {
+    "source": "The Hacker News",
+    "title": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
+    "link": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+    "date": "Tue, 29 Dec 2026 08:47:05 +0530",
+    "collected": "2026-12-29",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "Aave approves up to $63M to settle Kelp exploit debt on Ethereum",
+    "link": "https://cointelegraph.com/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Mon, 28 Dec 2026 21:51:15 +0000",
+    "collected": "2026-12-29",
     "used": false
   }
 ]
