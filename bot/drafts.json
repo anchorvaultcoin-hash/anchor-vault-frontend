@@ -1,37 +1,5 @@
 [
   {
-    "source": "Cointelegraph",
-    "title": "FBI blames North Korea for record $6.3B Binance hack",
-    "link": "https://cointelegraph.com/news/fbi-blames-north-korea-for-record-63b-binance-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "date": "Sun, 01 Nov 2026 07:49:19 +0000",
-    "collected": "2026-11-01",
-    "used": false
-  },
-  {
-    "source": "Cointelegraph",
-    "title": "Binance says 90% of stolen assets replenished, targets Sunday withdrawals",
-    "link": "https://cointelegraph.com/news/binance-hack-90-percent-replenished?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "date": "Sat, 31 Oct 2026 16:27:13 +0000",
-    "collected": "2026-11-01",
-    "used": false
-  },
-  {
-    "source": "Cointelegraph",
-    "title": "Bitcoin held up better than expected after Binance hack, Strive CEO says",
-    "link": "https://cointelegraph.com/markets/bitcoin-binance-hack-strive-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "date": "Sat, 31 Oct 2026 15:32:44 +0000",
-    "collected": "2026-11-01",
-    "used": false
-  },
-  {
-    "source": "Decrypt",
-    "title": "Binance Hack: Everything You Need to Know About the Biggest Crypto Heist in History",
-    "link": "https://decrypt.co/382306/binance-hack-everything-you-need-to-know",
-    "date": "Sat, 31 Oct 2026 15:01:02 +0000",
-    "collected": "2026-11-01",
-    "used": false
-  },
-  {
     "source": "The Defiant",
     "title": "Binance Begins Reopening Withdrawals With Bitcoin After $6.3 Billion Hack",
     "link": "https://thedefiant.io/news/hacks/binance-begins-reopening-withdrawals-with-bitcoin-after-6-3-billion-hack",
@@ -1597,6 +1565,38 @@
     "link": "https://cointelegraph.com/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "date": "Mon, 28 Dec 2026 21:51:15 +0000",
     "collected": "2026-12-29",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "Bittensor stops producing blocks amid suspected crypto exploit",
+    "link": "https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Wed, 30 Dec 2026 10:19:48 +0000",
+    "collected": "2026-12-30",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "Solana lender Save to shut down after exploit, citing AI security risks",
+    "link": "https://cointelegraph.com/news/solana-lender-save-shut-down-exploit-ai-security-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Tue, 29 Dec 2026 22:18:24 +0000",
+    "collected": "2026-12-30",
+    "used": false
+  },
+  {
+    "source": "The Defiant",
+    "title": "Aave Clears Kelp Exploit Bad Debt on Ethereum",
+    "link": "https://thedefiant.io/news/defi/aave-clears-kelp-exploit-bad-debt-on-ethereum",
+    "date": "Wed, 30 Dec 2026 13:01:45 GMT",
+    "collected": "2026-12-30",
+    "used": false
+  },
+  {
+    "source": "The Defiant",
+    "title": "Binance Says Security Reviews Continue After $6.34B Hack",
+    "link": "https://thedefiant.io/news/cefi/binance-says-security-reviews-continue-after-6-34b-hack",
+    "date": "Wed, 30 Dec 2026 12:55:20 GMT",
+    "collected": "2026-12-30",
     "used": false
   }
 ]
