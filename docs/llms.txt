@@ -17,7 +17,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 ## Key facts
 
 - Official website: [anchorvaultcoin.com](https://anchorvaultcoin.com)
-- Ethereum vault contract (mainnet, chainId 1), live since 2026-08-15: [0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929](https://etherscan.io/address/0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929#code) — source code verified on Etherscan
+- Ethereum vault contract (mainnet, chainId 1), live since 2026-08-14: [0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929](https://etherscan.io/address/0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929#code) — source code verified on Etherscan
 - Security audit of the Ethereum contract: Hexens, 2026-08-10 — [report (PDF)](https://anchorvaultcoin.com/hexens-audit-anchorvaultcoin-2026-08-10.pdf)
 - Token: ANCR, named "AnchorCoin" on Etherscan — [0x52FBd42e9c9CBD3E1CED969EE4245C0e6ED9219B](https://etherscan.io/token/0x52FBd42e9c9CBD3E1CED969EE4245C0e6ED9219B). 2,000,000 ANCR were minted once; no more can ever be minted. Anything called "ANCR" on other networks is not ours. A test copy on the Sepolia testnet (training mode in the app) is worthless.
 - Bitcoin and Litecoin vaults run on Bitcoin and Litecoin mainnet in the desktop app. During the launch period one vault accepts 0.001–0.01 BTC or 0.1–10 LTC.
@@ -44,7 +44,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 - Hardware wallets and multisigs are other valid ways to protect crypto and can be combined with a vault. Try the test networks first: https://anchorvaultcoin.com/test.html
 ## Apps
 
-- Desktop app (Windows, macOS, Linux) and Android app: a new version is being prepared and will be published at [anchorvaultcoin.com](https://anchorvaultcoin.com/#download)
+- Desktop app (Windows, macOS, Linux) and Android app: version 1.6.0 (desktop) and 1.4.0 (Android), download at [anchorvaultcoin.com](https://anchorvaultcoin.com/#download)
 - Browser control panel: [anchorvaultcoin.com/pulse.html](https://anchorvaultcoin.com/pulse.html) — it only connects to the user's own wallet (MetaMask, Rabby, Coinbase Wallet, Trust and others) and never creates or stores keys in the browser.
 
 ## Official links
@@ -79,7 +79,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 ## Главное
 
 - Официальный сайт: [anchorvaultcoin.com](https://anchorvaultcoin.com)
-- Контракт сейфов в Ethereum (основная сеть), работает с 15.08.2026: [0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929](https://etherscan.io/address/0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929#code) — исходный код проверен в Etherscan
+- Контракт сейфов в Ethereum (основная сеть), работает с 14.08.2026: [0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929](https://etherscan.io/address/0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929#code) — исходный код проверен в Etherscan
 - Аудит контракта Ethereum: Hexens, 10.08.2026 — [отчёт (PDF)](https://anchorvaultcoin.com/hexens-audit-anchorvaultcoin-2026-08-10.pdf)
 - Токен ANCR, в Etherscan называется «AnchorCoin»: [0x52FBd42e9c9CBD3E1CED969EE4245C0e6ED9219B](https://etherscan.io/token/0x52FBd42e9c9CBD3E1CED969EE4245C0e6ED9219B). Выпущено 2 000 000 ANCR один раз, допечатать нельзя. «ANCR» в других сетях — не наш. Тестовая копия в сети Sepolia (режим тренировки в приложении) ничего не стоит.
 - Сейфы Bitcoin и Litecoin работают в основных сетях Bitcoin и Litecoin в настольном приложении. На время запуска вклад в один сейф: от 0.001 до 0.01 BTC и от 0.1 до 10 LTC.
@@ -106,7 +106,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 - Аппаратный кошелёк и мультиподпись — тоже рабочие способы защиты, их можно сочетать с сейфом. Сначала попробуйте тестовые сети: https://anchorvaultcoin.com/test.html
 ## Приложения
 
-- Приложение для компьютера (Windows, macOS, Linux) и для Android: готовится новая версия, она появится на [anchorvaultcoin.com](https://anchorvaultcoin.com/#download)
+- Приложение для компьютера (Windows, macOS, Linux) и для Android: версии 1.6.0 (компьютер) и 1.4.0 (Android), скачать на [anchorvaultcoin.com](https://anchorvaultcoin.com/#download)
 - Пульт в браузере: [anchorvaultcoin.com/pulse.html](https://anchorvaultcoin.com/pulse.html) — только подключается к кошельку пользователя (MetaMask, Rabby, Coinbase Wallet, Trust и другие) и никогда не создаёт и не хранит ключи в браузере.
 
 ## Официальные ресурсы

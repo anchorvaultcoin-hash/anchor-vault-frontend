@@ -62,7 +62,7 @@
 <li>Non-custodial: the project never holds user keys or funds and cannot freeze or seize them.</li></ul></section>
 
 <section class="pg-sec v2box"><h2 id="eth">3. Ethereum vault contract</h2>
-<p>The vault contract runs on Ethereum mainnet (chain ID 1) since 15 August 2026. Its source code is verified on Etherscan: <a href="https://etherscan.io/address/0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929#code" target="_blank" rel="noopener"><code>0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929</code></a>.</p>
+<p>The vault contract runs on Ethereum mainnet (chain ID 1) since 14 August 2026. Its source code is verified on Etherscan: <a href="https://etherscan.io/address/0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929#code" target="_blank" rel="noopener"><code>0xAc362D7bFCe7a4475873C37A0A96F2CE5C00E929</code></a>.</p>
 <ul class="v2ok"><li><b>Two keys per vault.</b> The Main key signs everyday operations (withdrawal, transfer). The Recovery key signs emergency operations. Both must differ from the owner's wallet address.</li>
 <li><b>Replay protection.</b> Each signature is bound to the vault ID, a per-vault nonce, a deadline and the EIP-712 domain (chain ID and contract address); each operation type has its own type hash.</li>
 <li><b>Any ERC-20 token.</b> A vault can hold any supported ERC-20 token with <code>decimals()</code> — for example USDC, USDT, DAI, WETH and ANCR. Fees are taken in the same token.</li>
