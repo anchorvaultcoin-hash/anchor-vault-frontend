@@ -11,7 +11,8 @@
     en: { ribbon: `Happy New Year ${YEAR}!`, news: `🎄 Happy New Year ${YEAR}! May your coins always rest in a vault`, off: 'Turn the snow off', on: 'Turn the snow on' },
     zh: { ribbon: `${YEAR} 新年快乐！`, news: `🎄 ${YEAR} 新年快乐！愿您的币始终安放在保险库中`, off: '关闭雪花', on: '开启雪花' },
   };
-  const lang = () => { const l = (document.documentElement.lang || 'ru').slice(0, 2); return TX[l] ? l : 'ru'; };
+  // Язык — по адресу страницы. Атрибут lang не годится: переводчик браузера ставит в него свой язык.
+  const lang = () => { const m = location.pathname.match(/^\/(en|zh)\//); return m ? m[1] : 'ru'; };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ── рисунки ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -92,12 +93,12 @@
     `.ny-b{position:fixed;right:10px;bottom:112px;z-index:47;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(8,18,36,.8);color:#e8f3ff;font:600 15px/1 system-ui;cursor:pointer;padding:0}.ny-b:hover{border-color:#ffd25e}` +
     `.ny-off #nyCv,.ny-off .ny-s,.ny-off .ny-m{display:none}.ny-off .ny-b{bottom:10px;opacity:.75}@media(max-width:700px){.ny-s{filter:none}.ny-m{width:54px}.ny-m.l{left:2px}.ny-m.r{right:2px}.ny-b{bottom:70px;right:6px}}@media print{#nyCv,.ny-s,.ny-m,.ny-b{display:none}}`;
   document.head.appendChild(css);
-  const add = (tag, cls, html, to = document.body) => { const e = document.createElement(tag); e.className = cls; if (html) e.innerHTML = html; to.appendChild(e); return e; };
+  const add = (tag, cls, html, to = document.body) => { const e = document.createElement(tag); e.className = cls; e.translate = false; if (html) e.innerHTML = html; to.appendChild(e); return e; };
 
   // поздравление — первой строкой новостей
   const box = document.querySelector('#v2news .v2news-w');
   const hello = box && document.createElement('span');
-  if (hello) { hello.className = 'v2news-i'; box.insertBefore(hello, box.firstChild); }
+  if (hello) { hello.className = 'v2news-i'; hello.translate = false; box.insertBefore(hello, box.firstChild); }
   if (still) { const put = () => { if (hello) hello.textContent = TX[lang()].news; }; put(); new MutationObserver(put).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); return; }
 
   const cv = document.createElement('canvas'); cv.id = 'nyCv'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
