@@ -1,10 +1,10 @@
 # AnchorVaultCoin
 
-**Desktop 1.6.0**
+**Desktop 1.6.1**
 
-- Windows 10+: [installer .exe](https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo/releases/download/desktop-v1.6.0/AnchorVaultCoin-UTXO-1.6.0-win-x64.exe) · [.zip, no installation](https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo/releases/download/desktop-v1.6.0/AnchorVaultCoin-UTXO-1.6.0-win-x64.zip)
-- macOS 13+: [Apple Silicon .dmg](https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo/releases/download/desktop-v1.6.0/AnchorVaultCoin-UTXO-1.6.0-mac-arm64.dmg) · [Intel .dmg](https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo/releases/download/desktop-v1.6.0/AnchorVaultCoin-UTXO-1.6.0-mac-x64.dmg)
-- Linux x64: [.deb](https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo/releases/download/desktop-v1.6.0/anchorvaultcoin-utxo_1.6.0_amd64.deb) · [.AppImage](https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo/releases/download/desktop-v1.6.0/AnchorVaultCoin-UTXO-1.6.0.AppImage)
+- Windows 10+: [installer .exe](https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo/releases/download/desktop-v1.6.1/AnchorVaultCoin-UTXO-1.6.1-win-x64.exe) · [.zip, no installation](https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo/releases/download/desktop-v1.6.1/AnchorVaultCoin-UTXO-1.6.1-win-x64.zip)
+- macOS 13+: [Apple Silicon .dmg](https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo/releases/download/desktop-v1.6.1/AnchorVaultCoin-UTXO-1.6.1-mac-arm64.dmg) · [Intel .dmg](https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo/releases/download/desktop-v1.6.1/AnchorVaultCoin-UTXO-1.6.1-mac-x64.dmg)
+- Linux x64: [.deb](https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo/releases/download/desktop-v1.6.1/anchorvaultcoin-utxo_1.6.1_amd64.deb) · [.AppImage](https://github.com/anchorvaultcoin-hash/anchorvaultcoin-utxo/releases/download/desktop-v1.6.1/AnchorVaultCoin-UTXO-1.6.1.AppImage)
 
 **Android 1.4.0** (Android 6+): [.apk](https://github.com/anchorvaultcoin-hash/anchor-vault-frontend/raw/desktop-downloads/AnchorVaultCoin-Android-1.4.0.apk)
 
