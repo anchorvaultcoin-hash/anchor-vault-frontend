@@ -44,7 +44,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 - Hardware wallets and multisigs are other valid ways to protect crypto and can be combined with a vault. Try the test networks first: https://anchorvaultcoin.com/test.html
 ## Apps
 
-- Desktop app (Windows, macOS, Linux) and Android app: version 1.6.0 (desktop) and 1.4.0 (Android), download at [anchorvaultcoin.com](https://anchorvaultcoin.com/#download)
+- Desktop app (Windows, macOS, Linux) and Android app: version 1.6.1 (desktop) and 1.4.0 (Android), download at [anchorvaultcoin.com](https://anchorvaultcoin.com/#download)
 - Browser control panel: [anchorvaultcoin.com/pulse.html](https://anchorvaultcoin.com/pulse.html) — it only connects to the user's own wallet (MetaMask, Rabby, Coinbase Wallet, Trust and others) and never creates or stores keys in the browser.
 
 ## Official links
@@ -106,7 +106,7 @@ AnchorVaultCoin is not affiliated with any project named "AnchorVault" — that 
 - Аппаратный кошелёк и мультиподпись — тоже рабочие способы защиты, их можно сочетать с сейфом. Сначала попробуйте тестовые сети: https://anchorvaultcoin.com/test.html
 ## Приложения
 
-- Приложение для компьютера (Windows, macOS, Linux) и для Android: версии 1.6.0 (компьютер) и 1.4.0 (Android), скачать на [anchorvaultcoin.com](https://anchorvaultcoin.com/#download)
+- Приложение для компьютера (Windows, macOS, Linux) и для Android: версии 1.6.1 (компьютер) и 1.4.0 (Android), скачать на [anchorvaultcoin.com](https://anchorvaultcoin.com/#download)
 - Пульт в браузере: [anchorvaultcoin.com/pulse.html](https://anchorvaultcoin.com/pulse.html) — только подключается к кошельку пользователя (MetaMask, Rabby, Coinbase Wallet, Trust и другие) и никогда не создаёт и не хранит ключи в браузере.
 
 ## Официальные ресурсы
