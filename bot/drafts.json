@@ -1,21 +1,5 @@
 [
   {
-    "source": "The Defiant",
-    "title": "Binance Begins Reopening Withdrawals With Bitcoin After $6.3 Billion Hack",
-    "link": "https://thedefiant.io/news/hacks/binance-begins-reopening-withdrawals-with-bitcoin-after-6-3-billion-hack",
-    "date": "Sun, 01 Nov 2026 06:25:43 GMT",
-    "collected": "2026-11-01",
-    "used": false
-  },
-  {
-    "source": "The Defiant",
-    "title": "FBI Attributes $6 Billion-Plus Binance Hack to North Korea",
-    "link": "https://thedefiant.io/news/hacks/fbi-attributes-6-billion-plus-binance-hack-to-north-korea",
-    "date": "Sat, 31 Oct 2026 21:46:33 GMT",
-    "collected": "2026-11-01",
-    "used": false
-  },
-  {
     "source": "BleepingComputer",
     "title": "FBI links $6.3 billion Binance crypto heist to North Korean hackers",
     "link": "https://www.bleepingcomputer.com/news/security/fbi-links-63-billion-binance-crypto-heist-to-north-korean-hackers/",
@@ -1597,6 +1581,22 @@
     "link": "https://thedefiant.io/news/cefi/binance-says-security-reviews-continue-after-6-34b-hack",
     "date": "Wed, 30 Dec 2026 12:55:20 GMT",
     "collected": "2026-12-30",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "A serial hacker? Bittensor attacker’s wallets linked to 19 incidents",
+    "link": "https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Thu, 31 Dec 2026 13:24:59 +0000",
+    "collected": "2026-12-31",
+    "used": false
+  },
+  {
+    "source": "Decrypt",
+    "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software",
+    "link": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
+    "date": "Wed, 30 Dec 2026 16:36:58 +0000",
+    "collected": "2026-12-31",
     "used": false
   }
 ]
