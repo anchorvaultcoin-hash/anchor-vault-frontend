@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-30",
+  "kind": "Ошибка в смарт-контракте",
+  "amount": "$87,5 млн",
+  "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software",
+  "source": "Decrypt",
+  "link": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
+  "root": "в коде контракта нашлась проверка, которую можно обойти.",
+  "arg": "контракт сейфа построен на модулях OpenZeppelin с защитой от повторного входа (ReentrancyGuard), без прокси и обновляемого кода. Код прошёл внешний аудит Hexens, отчёт опубликован на сайте."
+ },
+ {
   "date": "2026-12-11",
   "kind": "Манипуляция ценой",
   "amount": "$9,9 млн",

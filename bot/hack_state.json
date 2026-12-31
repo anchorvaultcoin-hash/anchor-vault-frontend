@@ -1,6 +1,17 @@
 {
-  "posted": [],
-  "history": [],
+  "posted": [
+    "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug"
+  ],
+  "history": [
+    {
+      "key": "coinbase confirms christmas day hack cost it 87 5 million bl",
+      "link": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
+      "at": "2026-12-31 21:10",
+      "to": [
+        "telegram"
+      ]
+    }
+  ],
   "skip": [
     "hylo",
     "apechain",
