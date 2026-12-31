@@ -4,6 +4,10 @@
   "skip": [
     "hylo",
     "apechain",
-    "hydration"
+    "hydration",
+    "bittensor",
+    "brasil bitcoin",
+    "paribu",
+    "butter network"
   ]
 }
