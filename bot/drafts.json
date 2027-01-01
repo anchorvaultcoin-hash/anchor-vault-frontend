@@ -1,13 +1,5 @@
 [
   {
-    "source": "BleepingComputer",
-    "title": "FBI links $6.3 billion Binance crypto heist to North Korean hackers",
-    "link": "https://www.bleepingcomputer.com/news/security/fbi-links-63-billion-binance-crypto-heist-to-north-korean-hackers/",
-    "date": "Sun, 01 Nov 2026 14:57:53 -0500",
-    "collected": "2026-11-02",
-    "used": false
-  },
-  {
     "source": "CoinDesk",
     "title": "No proof of AI in North Korean hackers move of stolen Binance funds",
     "link": "https://www.coindesk.com/tech/2026/11/02/no-proof-of-ai-in-north-korean-hackers-move-of-stolen-binance-funds-through-thousands-of-wallets",
@@ -1597,6 +1589,14 @@
     "link": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
     "date": "Wed, 30 Dec 2026 16:36:58 +0000",
     "collected": "2026-12-31",
+    "used": false
+  },
+  {
+    "source": "The Hacker News",
+    "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+    "link": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+    "date": "Fri, 01 Jan 2027 12:24:38 +0530",
+    "collected": "2027-01-01",
     "used": false
   }
 ]
