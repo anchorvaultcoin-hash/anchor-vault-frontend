@@ -1,7 +1,8 @@
 {
   "posted": [
     "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
-    "https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss"
+    "https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss",
+    "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
   ],
   "history": [
     {
@@ -16,6 +17,14 @@
       "key": "coinbase hacker prepped for 19 months stole 87 million analy",
       "link": "https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss",
       "at": "2027-01-01 15:30",
+      "to": [
+        "telegram"
+      ]
+    },
+    {
+      "key": "zapier breach exposes customer records and may have compromi",
+      "link": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+      "at": "2027-01-01 21:32",
       "to": [
         "telegram"
       ]
