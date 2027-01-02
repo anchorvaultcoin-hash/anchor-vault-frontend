@@ -1,14 +1,6 @@
 [
   {
     "source": "CoinDesk",
-    "title": "No proof of AI in North Korean hackers move of stolen Binance funds",
-    "link": "https://www.coindesk.com/tech/2026/11/02/no-proof-of-ai-in-north-korean-hackers-move-of-stolen-binance-funds-through-thousands-of-wallets",
-    "date": "Mon, 02 Nov 2026 11:57:45 +0000",
-    "collected": "2026-11-02",
-    "used": false
-  },
-  {
-    "source": "CoinDesk",
     "title": "Binance hack fallout, U.S. midterms and jobs report: Crypto Week Ahead",
     "link": "https://www.coindesk.com/markets/2026/11/02/binance-hack-fallout-u-s-midterms-and-jobs-report-crypto-week-ahead",
     "date": "Mon, 02 Nov 2026 09:04:49 +0000",
@@ -1597,6 +1589,14 @@
     "link": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
     "date": "Fri, 01 Jan 2027 12:24:38 +0530",
     "collected": "2027-01-01",
+    "used": false
+  },
+  {
+    "source": "Cointelegraph",
+    "title": "December crypto hack losses fall 25% to $206M, PeckShield says",
+    "link": "https://cointelegraph.com/news/december-crypto-hack-losses-fall-25-to-206m-peckshield-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "date": "Sat, 02 Jan 2027 09:11:46 +0000",
+    "collected": "2027-01-02",
     "used": false
   }
 ]
