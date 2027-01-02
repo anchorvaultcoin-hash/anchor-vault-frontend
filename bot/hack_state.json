@@ -2,7 +2,8 @@
   "posted": [
     "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
     "https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss",
-    "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+    "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+    "https://cointelegraph.com/news/december-crypto-hack-losses-fall-25-to-206m-peckshield-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
   ],
   "history": [
     {
@@ -25,6 +26,14 @@
       "key": "zapier breach exposes customer records and may have compromi",
       "link": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
       "at": "2027-01-01 21:32",
+      "to": [
+        "telegram"
+      ]
+    },
+    {
+      "key": "december crypto hack losses fall 25 to 206m peckshield says",
+      "link": "https://cointelegraph.com/news/december-crypto-hack-losses-fall-25-to-206m-peckshield-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "at": "2027-01-02 14:12",
       "to": [
         "telegram"
       ]

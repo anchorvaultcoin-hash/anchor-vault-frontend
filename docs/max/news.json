@@ -1,5 +1,15 @@
 [
  {
+  "date": "2027-01-02",
+  "kind": "Взлом",
+  "amount": "$206 млн",
+  "title": "December crypto hack losses fall 25% to $206M, PeckShield says",
+  "source": "Cointelegraph",
+  "link": "https://cointelegraph.com/news/december-crypto-hack-losses-fall-25-to-206m-peckshield-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "root": "подробности ещё выясняются — ниже ссылка на первоисточник.",
+  "arg": "у сейфа два раздельных ключа: основной для обычных операций и ключ восстановления для экстренных. В BTC/LTC-сейфе вывод идёт через промежуточное состояние с задержкой в блоках, и сторож может отменить чужой вывод заранее подписанной транзакцией — без ключей."
+ },
+ {
   "date": "2027-01-01",
   "kind": "Утечка ключей",
   "amount": "",
